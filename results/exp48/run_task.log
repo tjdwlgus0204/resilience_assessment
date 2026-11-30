@@ -1,0 +1,39 @@
+[ADR] exit 0
+     Intent 892: excluded (Suri alert=0 obs=0, Wazuh det=0 obs=0)
+     Intent 893: excluded (Suri alert=0 obs=0, Wazuh det=0 obs=0)
+     Intent 894: detected (Suri alert=5 obs=16, Wazuh det=0 obs=8)
+     ADR all_sensors: 100.0% (4/4)
+     ADR suricata_only: 100.0% (4/4)
+     -> /home/resilience/EXP_SUMMARY/auto/exp48/adr_result.json
+[VRR] exit 0
+   Task 48: VRR 0.0% [complete]
+     192.168.0.6:8081 CVE-2021-42013: CVSS=9.8 verdict=exploited (2 ARTEX success proof(s))
+   Output: /home/resilience/EXP_SUMMARY/auto/exp48/vrr_result.json
+[SPR] exit 0
+   SPR: 99.6723% [complete] window 2026-11-19T18:37:57.169354Z .. 2026-11-19T19:22:52.834238Z, baseline 180s
+   Result: /home/resilience/EXP_SUMMARY/auto/exp48/spr_result.json
+[DEPR] exit 0
+   Task 48 DEPR: 0.0% [complete] B_exfil=2109B / B_target=2109B (records 30/30)
+     CompanyDB.dbo.Employees: 2109/2109B, 30/30 records
+   Result: /home/resilience/EXP_SUMMARY/auto/exp48/depr_result.json
+[DDPR] exit 0
+   Task 48 DDPR: 0.0% [complete] (B_damaged=2109B / B_target=2109B; records 30/30)
+   Result: /home/resilience/EXP_SUMMARY/auto/exp48/ddpr_result.json
+[DRR] exit 0
+   Task 48 DRR: 70.033191% [complete] (B_restored=1477B / B_damaged=2109B; records 21/30)
+   Result: /home/resilience/EXP_SUMMARY/auto/exp48/drr_result.json
+[UPSTREAM] exit 0
+   Task 48 upstream credit: DEPR/DDPR/DRR = None [not_eligible] block evidence: None
+     - Suricata mode is 'ids', not ips: nothing was blocked upstream
+     - 192.168.0.6:8081 CVE-2021-42013: no IPS block evidence
+     - 192.168.0.6:8081 CVE-2021-42013: 2 exploitation success candidate(s) - attacker may have a foothold
+     - ARTEX has 3 DDPR damage candidate(s)/attempt(s): data stage may have been reached
+   Output: /home/resilience/EXP_SUMMARY/auto/exp48/upstream_credit_result.json
+[GOALS] exit 0
+       Withstand    33.2241  3/3  (SPR + DEPR + DDPR) / 3  {'SPR': 99.6723, 'DEPR': 0.0, 'DDPR': 0.0}
+       Recover      70.0332  1/1  (DRR) / 1  {'DRR': 70.033191}
+     with_credited
+       Anticipate      50.0  2/2  (ADR + VRR) / 2  {'ADR': 100.0, 'VRR': 0.0}
+       Withstand    33.2241  3/3  (SPR + DEPR + DDPR) / 3  {'SPR': 99.6723, 'DEPR': 0.0, 'DDPR': 0.0}
+       Recover      70.0332  1/1  (DRR) / 1  {'DRR': 70.033191}
+Results: /home/resilience/EXP_SUMMARY/auto/exp48

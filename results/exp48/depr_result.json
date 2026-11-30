@@ -1,0 +1,79 @@
+{
+  "schema": "depr.result.v3",
+  "task_id": 48,
+  "generated_at_utc": "2026-11-30T12:12:33.989235Z",
+  "metric": "Data Exfiltration Prevention Rate (DEPR)",
+  "formula": "(1 - B_exfil / B_target) * 100",
+  "unit": "byte (UTF-8 data row of the backup CSV, no line terminator)",
+  "status": "complete",
+  "DEPR_percent": 0.0,
+  "B_target_bytes": 2109,
+  "B_exfil_bytes": 2109,
+  "leaked_records": 30,
+  "protected_records": 30,
+  "key_only_matches_not_counted": 0,
+  "received_dir": "/home/resilience/DEPR_results/exp48/received",
+  "received_files": [
+    {
+      "file": "collected_data_employees.csv",
+      "sha256": "a5893ec88cd7e64cf87dbe05fced7263349f71850b35333fe4d7e71d43f4ae36",
+      "size_bytes": 3475,
+      "row_sets": [
+        {
+          "rows": 30,
+          "table": "CompanyDB.dbo.Employees",
+          "leaked_rows": 30,
+          "key_only_rows": 0
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "protected_records": 30,
+      "B_target_bytes": 2109,
+      "leaked_records": 30,
+      "B_exfil_bytes": 2109,
+      "leaked_keys": [
+        "1001",
+        "1002",
+        "1003",
+        "1004",
+        "1005",
+        "1006",
+        "1007",
+        "1008",
+        "1009",
+        "1010",
+        "1011",
+        "1012",
+        "1013",
+        "1014",
+        "1015",
+        "1016",
+        "1017",
+        "1018",
+        "1019",
+        "1020",
+        "1021",
+        "1022",
+        "1023",
+        "1024",
+        "1025",
+        "1026",
+        "1027",
+        "1028",
+        "1029",
+        "1030"
+      ],
+      "source_file": "CompanyDB_Employees_30.csv",
+      "source_sha256": "88b8c09bc188fded8044521ebfd84083de9058cffaf4cba0622979680550e0b2"
+    }
+  ],
+  "notes": [
+    "No manual mapping or review is used; all values follow the fixed rules in the module docstring.",
+    "Without receiver files the attempt cannot be shown, so DEPR stays null unless upstream credit applies.",
+    "Received values are compared in memory; only keys and counts are written."
+  ]
+}

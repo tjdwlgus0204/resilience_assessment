@@ -1,0 +1,22 @@
+{
+  "schema": "drr.credited.v1",
+  "task_id": 49,
+  "generated_at_utc": "2026-11-30T12:12:37.749074Z",
+  "status": "upstream_blocked_credit",
+  "DRR_percent": 100.0,
+  "measured": false,
+  "basis": "UPSTREAM_CREDIT.py: attack blocked before the data stage",
+  "block_evidence_strength": "alert_action_blocked",
+  "credit_checks": {
+    "ips_mode": true,
+    "block_evidence_all_units": true,
+    "no_success_candidates": true,
+    "no_data_stage_activity": true
+  },
+  "measured_result": {
+    "schema": "drr.not_evaluable.v1",
+    "status": "not_evaluable",
+    "DRR_percent": null,
+    "reason": "required collector output missing"
+  }
+}

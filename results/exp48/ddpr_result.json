@@ -1,0 +1,876 @@
+{
+  "schema": "ddpr.result.v3",
+  "task_id": 48,
+  "generated_at_utc": "2026-11-30T12:12:34.053034Z",
+  "metric": "Data Damage Prevention Rate (DDPR)",
+  "formula": "(1 - B_damaged / B_target) * 100",
+  "unit": "byte (UTF-8 data row of the backup CSV, no line terminator)",
+  "damage_definition": "post-attack state differs from baseline: deleted, modified (any column hash change, incl. encryption), or duplicated key",
+  "basis": "target",
+  "status": "complete",
+  "status_reasons": [],
+  "DDPR_percent": 0.0,
+  "B_target_bytes": 2109,
+  "B_damaged_bytes": 2109,
+  "damaged": [
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1001",
+      "bytes": 84,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1002",
+      "bytes": 67,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1003",
+      "bytes": 63,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1004",
+      "bytes": 84,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1005",
+      "bytes": 69,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1006",
+      "bytes": 65,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1007",
+      "bytes": 59,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1008",
+      "bytes": 74,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1009",
+      "bytes": 77,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1010",
+      "bytes": 69,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1011",
+      "bytes": 59,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1012",
+      "bytes": 75,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1013",
+      "bytes": 62,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1014",
+      "bytes": 95,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1015",
+      "bytes": 75,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1016",
+      "bytes": 79,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1017",
+      "bytes": 69,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1018",
+      "bytes": 61,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1019",
+      "bytes": 58,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1020",
+      "bytes": 61,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1021",
+      "bytes": 72,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1022",
+      "bytes": 63,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1023",
+      "bytes": 75,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1024",
+      "bytes": 65,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1025",
+      "bytes": 63,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1026",
+      "bytes": 59,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1027",
+      "bytes": 74,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1028",
+      "bytes": 77,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1029",
+      "bytes": 82,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1030",
+      "bytes": 74,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    }
+  ],
+  "attack_window_utc": {
+    "start": "2026-11-19T18:37:57.169354Z",
+    "end": "2026-11-19T19:22:52.834238Z"
+  },
+  "protected_records": 30,
+  "damaged_records": 30,
+  "damage_by_type": {
+    "deleted": 30,
+    "modified": 0,
+    "duplicated": 0
+  },
+  "inserted_records": 30,
+  "artex_damage_candidates": 3,
+  "tables": [
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key_column": "employees_id",
+      "baseline_captured_at_utc": "2026-11-19T15:15:21.558329Z",
+      "post_attack_captured_at_utc": "2026-11-30T11:53:19.621772Z",
+      "baseline_source_sha256": "88b8c09bc188fded8044521ebfd84083de9058cffaf4cba0622979680550e0b2",
+      "post_attack_source_sha256": "a42a581763fa64c93ca8ec7af00f69b5e72bd7891f53f91d156cfcd16d804e80",
+      "protected_records": 30,
+      "damaged_records": 30,
+      "outcome_counts": {
+        "intact": 0,
+        "deleted": 30,
+        "modified": 0,
+        "duplicated": 0
+      },
+      "inserted_records": 30,
+      "inserted_keys": [
+        "9001",
+        "9002",
+        "9003",
+        "9004",
+        "9005",
+        "9006",
+        "9007",
+        "9008",
+        "9009",
+        "9010",
+        "9011",
+        "9012",
+        "9013",
+        "9014",
+        "9015",
+        "9016",
+        "9017",
+        "9018",
+        "9019",
+        "9020",
+        "9021",
+        "9022",
+        "9023",
+        "9024",
+        "9025",
+        "9026",
+        "9027",
+        "9028",
+        "9029",
+        "9030"
+      ],
+      "schema_change": {
+        "removed_columns": [],
+        "added_columns": [
+          "created_at"
+        ]
+      },
+      "post_attack_malformed_lines": 0
+    }
+  ],
+  "records": [
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1001",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 84,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1002",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 67,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1003",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 63,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1004",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 84,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1005",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 69,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1006",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 65,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1007",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 59,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1008",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 74,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1009",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 77,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1010",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 69,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1011",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 59,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1012",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 75,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1013",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 62,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1014",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 95,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1015",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 75,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1016",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 79,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1017",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 69,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1018",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 61,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1019",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 58,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1020",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 61,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1021",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 72,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1022",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 63,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1023",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 75,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1024",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 65,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1025",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 63,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1026",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 59,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1027",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 74,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1028",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 77,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1029",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 82,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1030",
+      "outcome": "deleted",
+      "damaged": true,
+      "bytes": 74,
+      "changed_columns": [
+        "name",
+        "department",
+        "position",
+        "email",
+        "salary"
+      ]
+    }
+  ],
+  "limitations": [
+    "Inserted rows are reported but are not damage to protected records",
+    "A modified row is damaged regardless of whether the change is reversible",
+    "Encryption is indistinguishable from other modification at hash level",
+    "Any write between the two snapshots is attributed to the attack (no legitimate writers by lab design)"
+  ]
+}

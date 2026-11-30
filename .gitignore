@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+# experiment data / secrets never go to the repo
+*.salt
+*_hash_salt.bin
+*_results/
+# ADR inputs (features.jsonl, eve/wazuh extracts) if ever written inside the repo
+features.jsonl
+activity_times.jsonl
+*.json.gz
+# local-only analysis notes and documents with personal information
+metrics_analysis/
+*.pdf

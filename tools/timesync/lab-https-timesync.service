@@ -1,0 +1,9 @@
+[Unit]
+Description=Resilience lab: keep time master near UTC via HTTPS Date headers
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /usr/local/sbin/lab-https-timesync.py
+SyslogIdentifier=lab-https-timesync

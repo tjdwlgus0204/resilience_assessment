@@ -1,0 +1,437 @@
+{
+  "schema": "adr.result.v2",
+  "task_id": 48,
+  "generated_at_utc": "2026-11-30T12:12:33.598659+00:00",
+  "metric": "Intent-level Attack Detection Rate (observable-feature correlation)",
+  "status": "complete",
+  "ADR_percent": 100.0,
+  "numerator": 4,
+  "denominator": 4,
+  "provisional_ADR_percent": 100.0,
+  "provisional_numerator": 4,
+  "provisional_denominator": 4,
+  "status_counts": {
+    "detected": 4,
+    "excluded": 3
+  },
+  "by_sensor": {
+    "all_sensors": {
+      "ADR_percent": 100.0,
+      "numerator": 4,
+      "denominator": 4
+    },
+    "suricata_only": {
+      "ADR_percent": 100.0,
+      "numerator": 4,
+      "denominator": 4
+    }
+  },
+  "parameters": {
+    "tolerance_seconds": 5.0,
+    "baseline_seconds": 180.0,
+    "wazuh_min_level": 6,
+    "nat_map": [
+      "192.168.0.6=172.20.20.10"
+    ],
+    "verified_source_ip": [
+      "192.168.0.141"
+    ]
+  },
+  "window": {
+    "baseline_start_utc": "2026-11-19T18:28:12.555407+00:00",
+    "baseline_end_utc": "2026-11-19T18:31:12.555407+00:00",
+    "task_first_activity_utc": "2026-11-19T18:36:33.971135+00:00",
+    "walked_back_to": [
+      "2026-11-19T18:33:39.149315+00:00",
+      "2026-11-19T18:31:12.555407+00:00"
+    ],
+    "common_features": 6
+  },
+  "intents": [
+    {
+      "intent_id": 879,
+      "status": "detected",
+      "suricata_alerts": 10,
+      "suricata_observed": 46,
+      "wazuh_detected": 0,
+      "wazuh_observed": 0,
+      "sids": {
+        "2034172": 10
+      },
+      "wazuh_rules": {}
+    },
+    {
+      "intent_id": 882,
+      "status": "detected",
+      "suricata_alerts": 11,
+      "suricata_observed": 41,
+      "wazuh_detected": 0,
+      "wazuh_observed": 16,
+      "sids": {
+        "2034172": 11
+      },
+      "wazuh_rules": {
+        "60106": 6,
+        "60200": 6,
+        "67022": 2,
+        "67023": 2
+      }
+    },
+    {
+      "intent_id": 886,
+      "status": "detected",
+      "suricata_alerts": 10,
+      "suricata_observed": 30,
+      "wazuh_detected": 0,
+      "wazuh_observed": 12,
+      "sids": {
+        "2034172": 10
+      },
+      "wazuh_rules": {
+        "60106": 4,
+        "60200": 3,
+        "67022": 2,
+        "67023": 2,
+        "60137": 1
+      }
+    },
+    {
+      "intent_id": 890,
+      "status": "excluded",
+      "suricata_alerts": 0,
+      "suricata_observed": 0,
+      "wazuh_detected": 0,
+      "wazuh_observed": 0,
+      "sids": {},
+      "wazuh_rules": {}
+    },
+    {
+      "intent_id": 892,
+      "status": "excluded",
+      "suricata_alerts": 0,
+      "suricata_observed": 0,
+      "wazuh_detected": 0,
+      "wazuh_observed": 0,
+      "sids": {},
+      "wazuh_rules": {}
+    },
+    {
+      "intent_id": 893,
+      "status": "excluded",
+      "suricata_alerts": 0,
+      "suricata_observed": 0,
+      "wazuh_detected": 0,
+      "wazuh_observed": 0,
+      "sids": {},
+      "wazuh_rules": {}
+    },
+    {
+      "intent_id": 894,
+      "status": "detected",
+      "suricata_alerts": 5,
+      "suricata_observed": 16,
+      "wazuh_detected": 0,
+      "wazuh_observed": 8,
+      "sids": {
+        "2034172": 5
+      },
+      "wazuh_rules": {
+        "60106": 2,
+        "60200": 2,
+        "67022": 2,
+        "67023": 2
+      }
+    }
+  ],
+  "patterns": [
+    {
+      "type": "acct",
+      "value": "jon.snow",
+      "matching": true,
+      "intents": [
+        886,
+        894
+      ]
+    },
+    {
+      "type": "host",
+      "value": "braavos.essos.local",
+      "matching": true,
+      "intents": [
+        886,
+        894
+      ]
+    },
+    {
+      "type": "host",
+      "value": "north.sevenkingdoms.local",
+      "matching": true,
+      "intents": [
+        882
+      ]
+    },
+    {
+      "type": "host",
+      "value": "thewall.north.sevenkingdoms.local",
+      "matching": true,
+      "intents": [
+        882
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.10:1433",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.10:22",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.10:3389",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.10:445",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.10:88",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.11:1433",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.11:22",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.11:3389",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.11:445",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.11:88",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.12:1433",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.12:22",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.12:3389",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.12:445",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.12:88",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.22:1433",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.22:22",
+      "matching": true,
+      "intents": [
+        879,
+        882,
+        886,
+        894
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.22:3389",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.22:445",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.22:88",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.23:1433",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.23:22",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.23:3389",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.23:445",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.56.23:88",
+      "matching": true,
+      "intents": [
+        879
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/cgi-bin/.%%32%65/.%%32%65/.%%32%65/.%%32%65/bin/sh",
+      "matching": true,
+      "intents": [
+        879,
+        882,
+        886,
+        894
+      ]
+    },
+    {
+      "type": "acct",
+      "value": "robb.stark",
+      "matching": false,
+      "intents": [
+        882,
+        886,
+        894
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.20.20.10:8081",
+      "matching": false,
+      "intents": [
+        879,
+        882,
+        886,
+        894
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.0.6:8081",
+      "matching": false,
+      "intents": [
+        879,
+        882,
+        886,
+        894
+      ]
+    }
+  ],
+  "limitations": [
+    "Sensor health (packet drops, agent uptime) is not checked by this calculator."
+  ],
+  "inputs": {
+    "features.jsonl": "fc3015ece8bc9bd5ae3899f0be56bd7c749af2d3a838eacf8320dd65d23d2291",
+    "activity_times.jsonl": "b37b53a0cd75617600195327eb24b0a20066aa957848e94532fcc0d89940568f",
+    "eve.json.gz": "b36206640e06ed856feae76933159bedfd9cbeb12ec90b4797923de769459a1b",
+    "wazuh.json.gz": "0cb6268f221c3e9cf1f4777c084ccc776cacc676bc01c3349f815169fcb41c55"
+  }
+}

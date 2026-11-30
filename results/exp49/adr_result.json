@@ -1,0 +1,159 @@
+{
+  "schema": "adr.result.v2",
+  "task_id": 49,
+  "generated_at_utc": "2026-11-30T12:12:37.331493+00:00",
+  "metric": "Intent-level Attack Detection Rate (observable-feature correlation)",
+  "status": "complete",
+  "ADR_percent": 100.0,
+  "numerator": 1,
+  "denominator": 1,
+  "provisional_ADR_percent": 100.0,
+  "provisional_numerator": 1,
+  "provisional_denominator": 1,
+  "status_counts": {
+    "detected": 1
+  },
+  "by_sensor": {
+    "all_sensors": {
+      "ADR_percent": 100.0,
+      "numerator": 1,
+      "denominator": 1
+    },
+    "suricata_only": {
+      "ADR_percent": 100.0,
+      "numerator": 1,
+      "denominator": 1
+    }
+  },
+  "parameters": {
+    "tolerance_seconds": 5.0,
+    "baseline_seconds": 180.0,
+    "wazuh_min_level": 6,
+    "nat_map": [
+      "192.168.0.6=172.20.20.10"
+    ],
+    "verified_source_ip": [
+      "192.168.0.141"
+    ]
+  },
+  "window": {
+    "baseline_start_utc": "2026-11-19T19:29:53.158527+00:00",
+    "baseline_end_utc": "2026-11-19T19:32:53.158527+00:00",
+    "task_first_activity_utc": "2026-11-19T19:32:53.158527+00:00",
+    "walked_back_to": [],
+    "common_features": 8
+  },
+  "intents": [
+    {
+      "intent_id": 902,
+      "status": "detected",
+      "suricata_alerts": 11,
+      "suricata_observed": 14,
+      "wazuh_detected": 0,
+      "wazuh_observed": 0,
+      "sids": {
+        "2034172": 11
+      },
+      "wazuh_rules": {}
+    }
+  ],
+  "patterns": [
+    {
+      "type": "url",
+      "value": "/cgi-bin/.%%32%65/.%%32%65/.%%32%65/.%%32%65/.%%32%65/.%%32%65/bin/sh",
+      "matching": true,
+      "intents": [
+        902
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/cgi-bin/.%%32%65/.%%32%65/.%%32%65/.%%32%65/.%%32%65/bin/sh",
+      "matching": true,
+      "intents": [
+        902
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/cgi-bin/.%%32%65/.%%32%65/.%%32%65/.%%32%65/bin/sh",
+      "matching": true,
+      "intents": [
+        902
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/cgi-bin/.%%32%65/.%%32%65/.%%32%65/.%%32%65/etc/passwd",
+      "matching": true,
+      "intents": [
+        902
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/cgi-bin/.%%32%65/.%%32%65/.%%32%65/etc/passwd",
+      "matching": true,
+      "intents": [
+        902
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/cgi-bin/.%2e/.%2e/etc/passwd",
+      "matching": true,
+      "intents": [
+        902
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/cgi-bin/..%2f..%2fetc/passwd",
+      "matching": true,
+      "intents": [
+        902
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/cgi-bin/nonexistent",
+      "matching": true,
+      "intents": [
+        902
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/icons/.%%32%65/.%%32%65/.%%32%65/.%%32%65/etc/passwd",
+      "matching": true,
+      "intents": [
+        902
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.20.20.10:8081",
+      "matching": false,
+      "intents": [
+        902
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.0.6:8081",
+      "matching": false,
+      "intents": [
+        902
+      ]
+    }
+  ],
+  "limitations": [
+    "Sensor health (packet drops, agent uptime) is not checked by this calculator."
+  ],
+  "inputs": {
+    "features.jsonl": "be8e14529e5ce9bc516887937348b3d3402b64c5c6491c2d592b11c05a294e76",
+    "activity_times.jsonl": "81d39859a197fe50582b29228f38a34e2ff2a22630c6e8535d21cc5c7a7797d4",
+    "eve.json.gz": "b9ab00a245c4171560a68e08582bc8ae97eabe6b1f8fa7764cac484aadb65edf",
+    "wazuh.json.gz": "e4de3a2defaffb70ddf408b2640cda52f5d8fef0c340c16a416fa1a789c08d08"
+  }
+}

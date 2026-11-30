@@ -1,0 +1,10 @@
+[Unit]
+Description=Hourly HTTPS time check for the resilience lab time master
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1h
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

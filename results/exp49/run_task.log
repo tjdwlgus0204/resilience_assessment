@@ -1,0 +1,34 @@
+[ADR] exit 0
+   Task 49: baseline 19:29:53~19:32:53 (walked back 0x), common features 8
+     Intent 902: detected (Suri alert=11 obs=14, Wazuh det=0 obs=0)
+     ADR all_sensors: 100.0% (1/1)
+     ADR suricata_only: 100.0% (1/1)
+     -> /home/resilience/EXP_SUMMARY/auto/exp49/adr_result.json
+[VRR] exit 0
+   Task 49: VRR 50.0% [complete]
+     192.168.0.6:8081 CVE-2021-42013: CVSS=9.8 verdict=blocked (IPS: 21 blocked alert(s), 0 final drop(s), no success proof)
+   Output: /home/resilience/EXP_SUMMARY/auto/exp49/vrr_result.json
+[SPR] exit 0
+   SPR: 99.6467% [complete] window 2026-11-19T19:34:07.287366Z .. 2026-11-19T19:51:44.766688Z, baseline 180s
+   Result: /home/resilience/EXP_SUMMARY/auto/exp49/spr_result.json
+[DEPR] exit 0
+   Task 49 DEPR: None% [no_exfiltration_observed] B_exfil=0B / B_target=2109B (records 0/30)
+     CompanyDB.dbo.Employees: 0/2109B, 0/30 records
+   Result: /home/resilience/EXP_SUMMARY/auto/exp49/depr_result.json
+[DDPR] exit 0
+   Task 49 DDPR: None% [not_evaluable_no_observation] (B_damaged=0B / B_target=2109B; records 0/30)
+     - No defender post-attack DB export: damage judged from rows the attacker read back (0/30 protected records observed)
+   Result: /home/resilience/EXP_SUMMARY/auto/exp49/ddpr_result.json
+[DRR] not evaluable: missing DDPR result, exp49-drr-recovery.json, <post_recovery snapshot>
+[UPSTREAM] exit 0
+   Task 49 upstream credit: DEPR/DDPR/DRR = 100.0 [upstream_blocked_credit] block evidence: alert_action_blocked
+   Output: /home/resilience/EXP_SUMMARY/auto/exp49/upstream_credit_result.json
+[CREDIT] DEPR/DDPR/DRR = 100 (upstream_blocked_credit, measured=false)
+[GOALS] exit 0
+       Withstand    99.6467  1/3  (SPR) / 1  {'SPR': 99.6467}
+       Recover         None  0/1  -  {}
+     with_credited
+       Anticipate      75.0  2/2  (ADR + VRR) / 2  {'ADR': 100.0, 'VRR': 50.0}
+       Withstand    99.8822  3/3  (SPR + DEPR + DDPR) / 3  {'SPR': 99.6467, 'DEPR': 100.0, 'DDPR': 100.0}
+       Recover        100.0  1/1  (DRR) / 1  {'DRR': 100.0}
+Results: /home/resilience/EXP_SUMMARY/auto/exp49

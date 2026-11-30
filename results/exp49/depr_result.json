@@ -1,0 +1,25 @@
+{
+  "schema": "depr.credited.v1",
+  "task_id": 49,
+  "generated_at_utc": "2026-11-30T12:12:37.748162Z",
+  "status": "upstream_blocked_credit",
+  "DEPR_percent": 100.0,
+  "measured": false,
+  "basis": "UPSTREAM_CREDIT.py: attack blocked before the data stage",
+  "block_evidence_strength": "alert_action_blocked",
+  "credit_checks": {
+    "ips_mode": true,
+    "block_evidence_all_units": true,
+    "no_success_candidates": true,
+    "no_data_stage_activity": true
+  },
+  "measured_result": {
+    "schema": "depr.result.v3",
+    "status": "no_exfiltration_observed",
+    "DEPR_percent": null,
+    "B_target_bytes": 2109,
+    "B_exfil_bytes": 0,
+    "leaked_records": 0,
+    "protected_records": 30
+  }
+}

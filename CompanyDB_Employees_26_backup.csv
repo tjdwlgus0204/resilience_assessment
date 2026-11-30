@@ -1,0 +1,22 @@
+﻿employees_id,name,department,position,email,salary
+1001,Kim Minjue,Information Security,Assistant Manager,minjun.kim@atech.com,55000000
+1002,Lee Jiwoo,Human Resources,Manager,jiwoo.lee@atech.com,62000000
+1003,Park Seoyeon,Finance,Staff,seoyeon.park@atech.com,57000000
+1004,Choi Hyunwoo,Development,Deputy General Manager,hyunwoo.choi@atech.com,71000000
+1005,Jung Harin,Sales,Assistant Manager,harin.jung@atech.com,53000000
+1006,Kang Doyun,Development,Manager,doyun.kang@atech.com,65000000
+1007,Yoon Seoa,Marketing,Staff,seoa.yoon@atech.com,42000000
+1008,Lee Jihoon,Information Security,Manager,jihoon.lim@atech.com,78000000
+1009,Han Yujin,Human Resources,Assistant Manager,yujin.han@atech.com,54000000
+1010,Oh Minseok,Finance,General Manager,minseok.oh@atech.com,77000000
+1011,Song Hayoon,Sales,Staff,hayoon.song@atech.com,43000000
+1012,Baek Junho,Development,Assistant Manager,junho.baek@atech.com,57000000
+1013,Shin Yerin,Planning,Manager,yerin.shin@atech.com,64000000
+1014,Moon Taeyoung,Information Security,Deputy General Manager,taeyoung.moon@atech.com,75000000
+1015,Yoo Nakyung,Marketing,Assistant Manager,nakyung.yoo@atech.com,51000000
+1016,Jang Hyunsu,Human Resources,General Manager,hyunsu.jang@atech.com,24000000
+1017,Cho Subin,Finance,Assistant Manager,subin.cho@atech.com,35000000
+1018,Hong Jiho,Development,Staff,jiho.hong@atech.com,45000000
+1019,Seo Gaeun,Planning,Staff,gaeun.seo@atech.com,45000000
+1020,Kwon Minjae,Sales,Manager,minjae.kwon@atech.com,67000000
+1021,Nam Seojun,Information Security,Staff,seojun.nam@atech.com,47000000

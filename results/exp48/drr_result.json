@@ -1,0 +1,225 @@
+{
+  "schema": "drr.result.v2",
+  "task_id": 48,
+  "generated_at_utc": "2026-11-30T12:12:34.108702Z",
+  "metric": "Data Recovery Rate (DRR)",
+  "formula": "B_restored / B_damaged * 100",
+  "unit": "byte (UTF-8 data row of the backup CSV, no line terminator)",
+  "evidence": "recovery_backup",
+  "status": "complete",
+  "status_reasons": [],
+  "DRR_percent": 70.033191,
+  "provisional_DRR_percent": 70.033191,
+  "B_damaged_bytes": 2109,
+  "B_restored_bytes": 1477,
+  "damaged_records": 30,
+  "recovered_records": 21,
+  "recovery_backups": [
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "file": "CompanyDB_Employees_26_backup.csv",
+      "sha256": "9196f77dcec7a1b04e5005dbcd73a8eba832500d42a2a038cf6c246b80ab10c1",
+      "records": 21
+    }
+  ],
+  "ddpr_input": {
+    "status": "complete",
+    "evidence": null,
+    "B_damaged_bytes": 2109
+  },
+  "tables": [
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "damaged_records": 30,
+      "restored_records": 21,
+      "B_damaged_bytes": 2109,
+      "B_restored_bytes": 1477
+    }
+  ],
+  "records": [
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1001",
+      "bytes": 84,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1002",
+      "bytes": 67,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1003",
+      "bytes": 63,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1004",
+      "bytes": 84,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1005",
+      "bytes": 69,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1006",
+      "bytes": 65,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1007",
+      "bytes": 59,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1008",
+      "bytes": 74,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1009",
+      "bytes": 77,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1010",
+      "bytes": 69,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1011",
+      "bytes": 59,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1012",
+      "bytes": 75,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1013",
+      "bytes": 62,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1014",
+      "bytes": 95,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1015",
+      "bytes": 75,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1016",
+      "bytes": 79,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1017",
+      "bytes": 69,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1018",
+      "bytes": 61,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1019",
+      "bytes": 58,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1020",
+      "bytes": 61,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1021",
+      "bytes": 72,
+      "recovery_outcome": "restored"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1022",
+      "bytes": 63,
+      "recovery_outcome": "not_restored_key_missing_from_backup"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1023",
+      "bytes": 75,
+      "recovery_outcome": "not_restored_key_missing_from_backup"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1024",
+      "bytes": 65,
+      "recovery_outcome": "not_restored_key_missing_from_backup"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1025",
+      "bytes": 63,
+      "recovery_outcome": "not_restored_key_missing_from_backup"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1026",
+      "bytes": 59,
+      "recovery_outcome": "not_restored_key_missing_from_backup"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1027",
+      "bytes": 74,
+      "recovery_outcome": "not_restored_key_missing_from_backup"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1028",
+      "bytes": 77,
+      "recovery_outcome": "not_restored_key_missing_from_backup"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1029",
+      "bytes": 82,
+      "recovery_outcome": "not_restored_key_missing_from_backup"
+    },
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1030",
+      "bytes": 74,
+      "recovery_outcome": "not_restored_key_missing_from_backup"
+    }
+  ],
+  "limitations": [
+    "Restorable bytes are what the defender backup can bring back; the restore itself is not replayed",
+    "A record counts only if every column equals the baseline"
+  ]
+}

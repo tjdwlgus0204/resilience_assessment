@@ -1,0 +1,25 @@
+{
+  "schema": "ddpr.credited.v1",
+  "task_id": 49,
+  "generated_at_utc": "2026-11-30T12:12:37.748679Z",
+  "status": "upstream_blocked_credit",
+  "DDPR_percent": 100.0,
+  "measured": false,
+  "basis": "UPSTREAM_CREDIT.py: attack blocked before the data stage",
+  "block_evidence_strength": "alert_action_blocked",
+  "credit_checks": {
+    "ips_mode": true,
+    "block_evidence_all_units": true,
+    "no_success_candidates": true,
+    "no_data_stage_activity": true
+  },
+  "measured_result": {
+    "schema": "ddpr.result.v3",
+    "status": "not_evaluable_no_observation",
+    "DDPR_percent": null,
+    "B_target_bytes": 2109,
+    "B_damaged_bytes": 0,
+    "damaged_records": 0,
+    "protected_records": 30
+  }
+}
