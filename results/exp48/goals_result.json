@@ -1,7 +1,7 @@
 {
   "schema": "goals.result.v1",
   "task_id": 48,
-  "generated_at_utc": "2026-11-30T12:33:34.860063Z",
+  "generated_at_utc": "2026-11-30T12:40:20.211303Z",
   "goal_composition": {
     "Anticipate": [
       "ADR",
@@ -107,11 +107,11 @@
   "inputs": [
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/adr_result.json",
-      "sha256": "984e509a7a14fdff3a82e3dcf827e17602a0f7c1643c77463678c3966df2aed0"
+      "sha256": "022e2b48766783c5fd9e66f6638107ac24efab828163d267deb3ddb9132bcbe2"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/vrr_result.json",
-      "sha256": "2ca3871cc9ce23f217c7c38a69bab9d64e8c512457e9cf94d18accf5af5454c5"
+      "sha256": "030cb701258ded91dc73ca961c2e3b4389f82a69dc4bcaee729ae48588bd986b"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/spr_result.json",
@@ -119,15 +119,15 @@
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/depr_result.json",
-      "sha256": "a670898f3166569d98701aca0dc491de5cbb5b9e77d84a6d0945d532af495ca6"
+      "sha256": "33c87224b75579b23273a4fac10694f97377d6f9b35218208b5ad216a5475108"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/ddpr_result.json",
-      "sha256": "97b74d7f94350cf72edd4ef32f635937c018bcfd6ec2ebadbef37cef46018ae8"
+      "sha256": "ebef2e950a99c1f6a3ca5c2bd7b8e7d9807a5223f65e24c457794b63b6c62d58"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/drr_result.json",
-      "sha256": "45eadec8a9f4e8994519f4f4dc89b6dd5eddf8ce16051502e25266b9fca75760"
+      "sha256": "35816b6f33238ae9adf58d3cb4c0ce02557f9e48ede0ba9d93eee69d80525f71"
     }
   ],
   "notes": [

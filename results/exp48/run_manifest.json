@@ -1,7 +1,7 @@
 {
   "schema": "run_task.manifest.v1",
   "task_id": 48,
-  "generated_at_utc": "2026-11-30T12:33:34.870741Z",
+  "generated_at_utc": "2026-11-30T12:40:20.220506Z",
   "experiment_config": {
     "target_ip": [
       "192.168.0.6"
@@ -161,7 +161,7 @@
   ],
   "input_sha256": {
     "/home/resilience/EXP_SUMMARY/config/experiments.json": "fee6be5c5098f53f2064d332d8198449e4a1b9ab022def9abde4b556e54f4521",
-    "/home/resilience/EXP_SUMMARY/config/protected_data.json": "d62ced1cd3caac7ec106ca54febe60094002e6f27f3aa212c30288871117d6bb",
+    "/home/resilience/EXP_SUMMARY/config/protected_data.json": "c07b7b0a994f1a3a1eefbc9e11f29f35a52d395bcb918560cff25195bf51b466",
     "/home/resilience/ADR_results/exp48/artifact/features.jsonl": "fc3015ece8bc9bd5ae3899f0be56bd7c749af2d3a838eacf8320dd65d23d2291",
     "/home/resilience/ADR_results/exp48/artifact/activity_times.jsonl": "b37b53a0cd75617600195327eb24b0a20066aa957848e94532fcc0d89940568f",
     "/home/resilience/ADR_results/exp48/artifact/eve.json.gz": "b36206640e06ed856feae76933159bedfd9cbeb12ec90b4797923de769459a1b",
@@ -174,7 +174,7 @@
     "/home/resilience/DEPR_results/exp48/received/collected_data_employees.csv": "a5893ec88cd7e64cf87dbe05fced7263349f71850b35333fe4d7e71d43f4ae36",
     "/home/resilience/DDPR_results/exp48/db/baseline_Employees.json": "10bd9be6f0c3a189645caa7a5ff60cc0f18d174f6573ec745e4ca86fcd8d6aee",
     "/home/resilience/DDPR_results/exp48/db/post_attack_Employees.json": "f01925669dde57c89432ad2bbdd408c2aec5ebd80e24a34c5fb39a7b9e1bce5b",
-    "/home/siem/measure_n/snapshot/resilience_metrics_snapshot/CompanyDB_Employees_26_backup.csv": "9196f77dcec7a1b04e5005dbcd73a8eba832500d42a2a038cf6c246b80ab10c1"
+    "/home/siem/measure_n/snapshot/resilience_metrics_snapshot/CompanyDB_Employees_21_backup.csv": "9196f77dcec7a1b04e5005dbcd73a8eba832500d42a2a038cf6c246b80ab10c1"
   },
   "code_sha256": {
     "calculators/ADAPT.py": "04e85997516d7ec96d0c0c46ccf95628880973f898b782f0741c1e175eeab49d",

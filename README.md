@@ -155,7 +155,7 @@ IDS에서는 공격이 모든 단계를 달성했고, IPS에서는 첫 단계에
 | `tests/` | 단위 테스트 (75개) | — |
 | `results/` | Task 48/49 최종 계산 결과 | — |
 | `CompanyDB_Employees_30.csv` | 공격 전 보호 데이터 백업 (합성 데이터, DEPR·DDPR 기준) | — |
-| `CompanyDB_Employees_26_backup.csv` | 방어 측 복구 백업 (21행, DRR 기준) | — |
+| `CompanyDB_Employees_21_backup.csv` | 방어 측 복구 백업 (21행, DRR 기준) | — |
 
 ---
 

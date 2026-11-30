@@ -19,7 +19,7 @@
 | **[J]** | JMeter (192.168.0.189) | `exp48.jtl`, `exp49.jtl` | CSV, 요청 한 건이 한 행 |
 | **[N]** | NVD API | `services.nvd.nist.gov/rest/json/cves/2.0?cveId=…` | JSON (응답 원문 저장) |
 | **[B]** | 실험자 사전 백업 | `CompanyDB_Employees_30.csv` (30행) | BRAAVOS(192.168.56.23) CompanyDB Employees의 공격 전 상태 |
-| **[R]** | 방어 측 복구 백업 | `CompanyDB_Employees_26_backup.csv` (21행) | 방어 측 시스템이 보유한 백업 (실험 조건: 30행 중 21행 보유) |
+| **[R]** | 방어 측 복구 백업 | `CompanyDB_Employees_21_backup.csv` (21행) | 방어 측 시스템이 보유한 백업 (실험 조건: 30행 중 21행 보유) |
 
 수집기가 원본에서 필요한 필드만 뽑아 JSON으로 만들고, Measure(192.168.0.13)의 `/home/resilience/<지표>_results/expNN/`에 모은다. 공격 명령 원문과 자격증명은 저장하지 않는다.
 
