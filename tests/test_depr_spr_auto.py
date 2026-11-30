@@ -73,11 +73,12 @@ class DeprV2Test(unittest.TestCase):
         self.write_csv('k.csv', ['employees_id', 'name'], [['1001', 'Somebody Else']])
         res = DEPR.calculate(48, self.cfg, self.rcv)
         self.assertEqual((res['leaked_records'], res['key_only_matches_not_counted']), (0, 1))
-        self.assertEqual(res['status'], 'no_exfiltration_observed')
+        self.assertEqual((res['status'], res['DEPR_percent']), ('complete', 100.0))
 
     def test_no_receiver_dir(self):
+        # nothing received: B_exfil = 0 of the target data -> 100 (thesis Eq. 5)
         res = DEPR.calculate(49, self.cfg, self.p / 'missing')
-        self.assertEqual((res['status'], res['DEPR_percent']), ('no_exfiltration_observed', None))
+        self.assertEqual((res['status'], res['DEPR_percent'], res['B_exfil_bytes']), ('complete', 100.0, 0))
 
 
 DDPR = module('calculators/DDPR.py', 'ddpr_v2_obs')
@@ -100,11 +101,12 @@ class DdprObservedTest(DeprV2Test):
         comp.write_text('id,name,subject,status\n1,김박사,s1,Received\n', encoding='utf-8')
         self.write_csv('c.csv', ['id', 'name', 'status'], [['1', '???', 'Received']])
         r = DDPR.calculate_observed(48, self.cfg, [self.rcv], *self.A)
-        self.assertEqual((r['damaged_records'], r['status'], r['DDPR_percent']), (0, 'no_damage_observed', None))
+        self.assertEqual((r['damaged_records'], r['status'], r['DDPR_percent']), (0, 'complete', 100.0))
 
     def test_no_observation(self):
+        # no damaged record shown: B_damaged = 0 of the target data -> 100 (thesis Eq. 6)
         r = DDPR.calculate_observed(49, self.cfg, [self.p / 'none'], *self.A)
-        self.assertEqual((r['status'], r['DDPR_percent']), ('not_evaluable_no_observation', None))
+        self.assertEqual((r['status'], r['DDPR_percent'], r['B_damaged_bytes']), ('complete', 100.0, 0))
 
 
 def jm(start_ms, end_ms, per_bin=500, gaps=()):

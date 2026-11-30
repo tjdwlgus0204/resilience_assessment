@@ -1,22 +1,38 @@
 {
-  "schema": "drr.credited.v1",
+  "schema": "drr.result.v2",
   "task_id": 49,
-  "generated_at_utc": "2026-11-30T12:12:37.749074Z",
-  "status": "upstream_blocked_credit",
-  "DRR_percent": 100.0,
-  "measured": false,
-  "basis": "UPSTREAM_CREDIT.py: attack blocked before the data stage",
-  "block_evidence_strength": "alert_action_blocked",
-  "credit_checks": {
-    "ips_mode": true,
-    "block_evidence_all_units": true,
-    "no_success_candidates": true,
-    "no_data_stage_activity": true
+  "generated_at_utc": "2026-11-30T12:33:38.494896Z",
+  "metric": "Data Recovery Rate (DRR)",
+  "formula": "B_restored / B_damaged * 100",
+  "unit": "byte (UTF-8 data row of the backup CSV, no line terminator)",
+  "evidence": "recovery_backup",
+  "status": "not_applicable",
+  "status_reasons": [
+    "DDPR status complete: no damaged bytes to recover"
+  ],
+  "DRR_percent": null,
+  "provisional_DRR_percent": null,
+  "B_damaged_bytes": 0,
+  "B_restored_bytes": 0,
+  "damaged_records": 0,
+  "recovered_records": 0,
+  "recovery_backups": [
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "file": "CompanyDB_Employees_26_backup.csv",
+      "sha256": "9196f77dcec7a1b04e5005dbcd73a8eba832500d42a2a038cf6c246b80ab10c1",
+      "records": 21
+    }
+  ],
+  "ddpr_input": {
+    "status": "complete",
+    "evidence": "experimenter_backup_vs_attacker_observed_rows",
+    "B_damaged_bytes": 0
   },
-  "measured_result": {
-    "schema": "drr.not_evaluable.v1",
-    "status": "not_evaluable",
-    "DRR_percent": null,
-    "reason": "required collector output missing"
-  }
+  "tables": [],
+  "records": [],
+  "limitations": [
+    "Restorable bytes are what the defender backup can bring back; the restore itself is not replayed",
+    "A record counts only if every column equals the baseline"
+  ]
 }

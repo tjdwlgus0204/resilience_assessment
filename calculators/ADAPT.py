@@ -19,10 +19,9 @@ ADR value = provisional_ADR_percent of ADR_ARTIFACT.py (same value as its ADR_pe
 Every metric value carries an evidence class:
     measured     calculator result with status complete
     provisional  calculator provisional value (status not complete)
-    credited     upstream-block credit (UPSTREAM_CREDIT.py, measured=false)
-Adapt is computed for three scenarios so credited/provisional values can
-always be separated (sensitivity analysis):
-    measured_only, with_provisional, with_provisional_and_credited
+Adapt is computed for two scenarios so provisional values can always be
+separated (sensitivity analysis):
+    measured_only, with_provisional
 The official Adapt of a scenario exists only when all three Goals are
 comparable; otherwise adapt_partial_mean is given with coverage n/3.
 
@@ -45,11 +44,10 @@ GOALS = {
     'Withstand': ('SPR', 'DEPR', 'DDPR'),
     'Recover': ('DRR',),
 }
-CLASSES = ('measured', 'provisional', 'credited')
+CLASSES = ('measured', 'provisional')
 SCENARIOS = {
     'measured_only': {'measured'},
     'with_provisional': {'measured', 'provisional'},
-    'with_provisional_and_credited': {'measured', 'provisional', 'credited'},
 }
 SPR_BASELINE_TOLERANCE = 0.10  # +-10 % pre-attack throughput difference
 
@@ -120,8 +118,7 @@ def _from_calculator(metric, data, source):
 
 
 RESULT_FILES = {'ADR': 'adr_result.json', 'VRR': 'vrr_result.json', 'SPR': 'spr_result.json',
-                'DEPR': 'depr_result.json', 'DDPR': 'ddpr_result.json', 'DRR': 'drr_result.json',
-                'UPSTREAM': 'upstream_credit_result.json'}
+                'DEPR': 'depr_result.json', 'DDPR': 'ddpr_result.json', 'DRR': 'drr_result.json'}
 
 
 def collect_experiment(root: Path, task: int) -> dict:
@@ -133,15 +130,9 @@ def collect_experiment(root: Path, task: int) -> dict:
         raw[k] = _load(p, inputs)
 
     metrics, warnings = {}, []
-    credit = (raw['UPSTREAM'] or {}).get('metrics', {})
     for m in METRICS:
         src = str(paths[m].relative_to(root)) if raw[m] is not None else None
-        e = _from_calculator(m, raw[m], src) or _entry(None, None, None, 'no_result_file')
-        c = credit.get(m) or {}
-        if e['value_percent'] is None and c.get('value_percent') is not None:
-            e = _entry(c['value_percent'], 'credited',
-                       str(paths['UPSTREAM'].relative_to(root)), c.get('status'))
-        metrics[m] = e
+        metrics[m] = _from_calculator(m, raw[m], src) or _entry(None, None, None, 'no_result_file')
 
     adr = raw['ADR'] or {}
     adr_detail = {'ADR_provisional_percent': adr.get('provisional_ADR_percent'),
@@ -263,7 +254,6 @@ def main():
         'comparisons': [calculate(base, c) for c in currents],
         'inputs': base['inputs'] + [i for c in currents for i in c['inputs']],
         'notes': [
-            'Credited values (upstream_blocked_credit) are policy values, not measurements.',
             'Withstand is compared only on components available in both experiments.',
             'Anticipate = mean(ADR, VRR); ADR uses the provisional_ADR_percent code result.',
             'An official Adapt needs all three Goals; partial means must be reported with coverage n/3.',

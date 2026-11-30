@@ -11,9 +11,7 @@ ADR value = provisional_ADR_percent from ADR_ARTIFACT.py (same value as its ADR_
 the v1 key is kept so older result files read the same way).
 
 Inputs: <root>/exp<N>/<metric>_result.json written by tools/RUN_TASK.py. No manual input.
-Two scenarios are always produced:
-    measured_only  only calculator values with status complete (SPR: final_SPR_percent)
-    with_credited  measured values + upstream-block credit (100, measured=false)
+Scenario measured_only: calculator values with status complete (SPR: final_SPR_percent).
 A metric without a value is left out of the mean (never filled with 0); a Goal with no
 value at all is null. 'coverage' reports how many of the Goal's metrics were used.
 Python 3.9+, standard library only.
@@ -27,7 +25,7 @@ from pathlib import Path
 GOALS = {'Anticipate': ('ADR', 'VRR'), 'Withstand': ('SPR', 'DEPR', 'DDPR'), 'Recover': ('DRR',)}
 FILES = {'ADR': 'adr_result.json', 'VRR': 'vrr_result.json', 'SPR': 'spr_result.json',
          'DEPR': 'depr_result.json', 'DDPR': 'ddpr_result.json', 'DRR': 'drr_result.json'}
-SCENARIOS = {'measured_only': {'measured'}, 'with_credited': {'measured', 'credited'}}
+SCENARIOS = {'measured_only': {'measured'}}
 
 
 def metric_value(metric, doc):
@@ -35,8 +33,6 @@ def metric_value(metric, doc):
     if doc is None:
         return None, None, 'no_result_file'
     status = doc.get('status')
-    if status == 'upstream_blocked_credit':
-        return doc.get(f'{metric}_percent'), 'credited', status
     if metric == 'SPR':
         v = doc.get('final_SPR_percent')
         return (v, 'measured', status) if v is not None else (None, None, status)
@@ -90,8 +86,7 @@ def calculate(root, task):
             'metrics': metrics,
             'scenarios': {name: goal_scores(metrics, allowed) for name, allowed in SCENARIOS.items()},
             'inputs': inputs,
-            'notes': ['Missing metrics are excluded from the mean, never counted as 0.',
-                      'Credited values are policy values (upstream block), not measurements.']}
+            'notes': ['Missing metrics (N/A) are excluded from the mean, never counted as 0.']}
 
 
 def main():

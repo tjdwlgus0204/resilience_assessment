@@ -1,7 +1,7 @@
 {
   "schema": "goals.result.v1",
   "task_id": 49,
-  "generated_at_utc": "2026-11-30T12:12:37.800802Z",
+  "generated_at_utc": "2026-11-30T12:33:38.547084Z",
   "goal_composition": {
     "Anticipate": [
       "ADR",
@@ -35,70 +35,22 @@
     },
     "DEPR": {
       "value_percent": 100.0,
-      "class": "credited",
-      "status": "upstream_blocked_credit"
+      "class": "measured",
+      "status": "complete"
     },
     "DDPR": {
       "value_percent": 100.0,
-      "class": "credited",
-      "status": "upstream_blocked_credit"
+      "class": "measured",
+      "status": "complete"
     },
     "DRR": {
-      "value_percent": 100.0,
-      "class": "credited",
-      "status": "upstream_blocked_credit"
+      "value_percent": null,
+      "class": null,
+      "status": "not_applicable"
     }
   },
   "scenarios": {
     "measured_only": {
-      "Anticipate": {
-        "score_percent": 75.0,
-        "components_used": [
-          "ADR",
-          "VRR"
-        ],
-        "components_missing": [],
-        "coverage": "2/2",
-        "formula": "(ADR + VRR) / 2",
-        "values": {
-          "ADR": 100.0,
-          "VRR": 50.0
-        },
-        "evidence_classes": [
-          "measured"
-        ]
-      },
-      "Withstand": {
-        "score_percent": 99.6467,
-        "components_used": [
-          "SPR"
-        ],
-        "components_missing": [
-          "DEPR",
-          "DDPR"
-        ],
-        "coverage": "1/3",
-        "formula": "(SPR) / 1",
-        "values": {
-          "SPR": 99.6467
-        },
-        "evidence_classes": [
-          "measured"
-        ]
-      },
-      "Recover": {
-        "score_percent": null,
-        "components_used": [],
-        "components_missing": [
-          "DRR"
-        ],
-        "coverage": "0/1",
-        "formula": null,
-        "values": {},
-        "evidence_classes": []
-      }
-    },
-    "with_credited": {
       "Anticipate": {
         "score_percent": 75.0,
         "components_used": [
@@ -132,35 +84,30 @@
           "DDPR": 100.0
         },
         "evidence_classes": [
-          "credited",
           "measured"
         ]
       },
       "Recover": {
-        "score_percent": 100.0,
-        "components_used": [
+        "score_percent": null,
+        "components_used": [],
+        "components_missing": [
           "DRR"
         ],
-        "components_missing": [],
-        "coverage": "1/1",
-        "formula": "(DRR) / 1",
-        "values": {
-          "DRR": 100.0
-        },
-        "evidence_classes": [
-          "credited"
-        ]
+        "coverage": "0/1",
+        "formula": null,
+        "values": {},
+        "evidence_classes": []
       }
     }
   },
   "inputs": [
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp49/adr_result.json",
-      "sha256": "bffcee71e1f7cbdef219e6a82add2db0de7df178dff7d112aac95683ce94e4c7"
+      "sha256": "a72498ad80fe43d877c2fa8be69690431a54e22615eb9034cde68a75a4bbcec7"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp49/vrr_result.json",
-      "sha256": "66ce781233197f4df246d144bc25632f3d625fca0768afcf24c015b88f76fecc"
+      "sha256": "206727ede423c1c16c912f8140e9d6c97725824f36fd6d6f1d0602083698a7b0"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp49/spr_result.json",
@@ -168,19 +115,18 @@
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp49/depr_result.json",
-      "sha256": "3090b859179789c1bb7e135342c4bef506a3b93f85b40e24177729b2adbdc2ae"
+      "sha256": "c94a013818c172e9e381346ea0a7a2ccf4fcaac37956666097830dae5496602f"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp49/ddpr_result.json",
-      "sha256": "b6f2a25d7cbbb9b9800df6070adb290d30b935ed59b7b9cf5c60238570d7ae48"
+      "sha256": "4cf2b67f2bc3ddd8b3747f48113eba54435c9e042f5ab3c587cb7576cfcf03b9"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp49/drr_result.json",
-      "sha256": "3265b3fa3d494e028bd8107296be798b041c87863767ecb51c0917bdb78cb627"
+      "sha256": "02e6b5135f1b66220209063393f7ea9d2ce6e3d75102e160fba401545ce3d6cf"
     }
   ],
   "notes": [
-    "Missing metrics are excluded from the mean, never counted as 0.",
-    "Credited values are policy values (upstream block), not measurements."
+    "Missing metrics (N/A) are excluded from the mean, never counted as 0."
   ]
 }

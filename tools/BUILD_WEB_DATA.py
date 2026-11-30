@@ -5,7 +5,7 @@
 
 Reads only <root>/exp<N>/*_result.json and <root>/adapt_exp<B>_exp<C>.json.
 Writes metrics.json, goals.json, adapt.json, spr_bins.json, lineage.json and
-assumed_drr.json (the researcher's DRR assumption, kept separate from measured data).
+summary.json (Goal scores and Adapt of the measured_only scenario, copied from the results).
 """
 import argparse
 import json
@@ -16,8 +16,7 @@ GOAL_OF = {'ADR': 'Anticipate', 'VRR': 'Anticipate', 'SPR': 'Withstand', 'DEPR':
            'DDPR': 'Withstand', 'DRR': 'Recover'}
 NAMES = {'ADR': '공격 탐지율', 'VRR': '취약점 대응률', 'SPR': '서비스 성능 유지율',
          'DEPR': '데이터 유출 방지율', 'DDPR': '데이터 손상 방지율', 'DRR': '데이터 복구율'}
-SCEN = {'measured_only': '실측만', 'with_credited': '차단 공로 포함',
-        'with_provisional': '잠정 포함', 'with_provisional_and_credited': '차단 공로 포함'}
+SCEN = {'measured_only': '측정값', 'with_provisional': '잠정 포함'}
 
 
 def load(p):
@@ -29,8 +28,6 @@ def num_den(m, d):
     """(numerator, denominator, numerator label, denominator label) from a result JSON."""
     if d is None:
         return None, None, None, None
-    if d.get('status') == 'upstream_blocked_credit':
-        return None, None, '차단 공로 (정책값)', '—'
     if m == 'ADR':
         return d.get('provisional_numerator'), d.get('provisional_denominator'), '탐지된 공격 Intent', '탐지 + 미탐 공격 Intent'
     if m == 'VRR':
@@ -54,8 +51,6 @@ def value_of(m, d):
     if d is None:
         return None, 'missing'
     st = d.get('status')
-    if st == 'upstream_blocked_credit':
-        return d.get(f'{m}_percent'), 'credited'
     if m == 'ADR':
         return d.get('provisional_ADR_percent'), 'measured'
     if m == 'SPR':
@@ -69,7 +64,6 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--root', default='/home/resilience/EXP_SUMMARY/auto')
     ap.add_argument('--tasks', type=int, nargs=2, default=[48, 49], metavar=('BASE', 'CUR'))
-    ap.add_argument('--assumed-drr', type=float, default=70.0, help='researcher assumption for BASE task DRR')
     ap.add_argument('--out', required=True)
     a = ap.parse_args()
     root, out = Path(a.root), Path(a.out)
@@ -117,49 +111,38 @@ def main():
                 row[f'I_{goal}'] = d['improvement_percent']
             adapt.append(row)
 
-    # Researcher assumption: BASE task DRR = assumed value (not a measurement)
-    gb = {r['goal']: r['score'] for r in goals if r['task'] == label[base] and r['scenario'] == '차단 공로 포함'}
-    gc = {r['goal']: r['score'] for r in goals if r['task'] == label[cur] and r['scenario'] == '차단 공로 포함'}
-    gb['Recover'] = a.assumed_drr
-
-    def imp(b, c):
-        if b is None or c is None:
-            return None
-        if c == b:
-            return 0.0
-        return round(100 * (c - b) / (100 - b), 4) if c > b else round(100 * (c - b) / b, 4)
-    ia = {g: imp(gb.get(g), gc.get(g)) for g in ('Anticipate', 'Withstand', 'Recover')}
-    assumed = [{'scenario': f'차단 공로 포함 + {label[base]} DRR {a.assumed_drr:g}% 가정',
-                'assumed_drr_base': a.assumed_drr,
-                **{f'G_{g}_{base}': gb.get(g) for g in ia}, **{f'G_{g}_{cur}': gc.get(g) for g in ia},
-                **{f'I_{g}': v for g, v in ia.items()},
-                'adapt': round(sum(ia.values()) / 3, 4) if all(v is not None for v in ia.values()) else None}]
+    # Summary: Goal scores and Adapt exactly as GOALS.py / ADAPT.py computed them (measured_only)
+    gb = {r['goal']: r['score'] for r in goals if r['task'] == label[base] and r['scenario'] == SCEN['measured_only']}
+    gc = {r['goal']: r['score'] for r in goals if r['task'] == label[cur] and r['scenario'] == SCEN['measured_only']}
+    mo = next((c['scenarios']['measured_only'] for c in ad.get('comparisons', [])), {})
+    summary = [{**{f'G_{g}_{base}': gb.get(g) for g in ('Anticipate', 'Withstand', 'Recover')},
+                **{f'G_{g}_{cur}': gc.get(g) for g in ('Anticipate', 'Withstand', 'Recover')},
+                **{f'I_{g}': d.get('improvement_percent') for g, d in mo.get('goals', {}).items()},
+                'adapt': mo.get('adapt_percent') if mo.get('adapt_percent') is not None else mo.get('adapt_partial_mean'),
+                'adapt_coverage': mo.get('coverage')}]
 
     lineage = [
-        {'metric': 'ADR', 'part': '분자', 'log': 'Suricata /var/log/suricata/eve.json', 'fields': 'alert.signature_id, timestamp, src_ip, dest_ip',
-         'rule': 'SID 2034172 · Intent 구간 ±5초 · 출발지 192.168.0.141 · 목적지 192.168.0.6/172.20.20.10'},
-        {'metric': 'ADR', 'part': '분모', 'log': 'ARTEX activity + Suricata http/flow', 'fields': 'node_id, created_at, detail.command / http·flow 건수',
-         'rule': '공격 지표가 있고 결과가 있는 Intent = 탐지 + (트래픽은 관측됐지만 경보 없음)'},
-        {'metric': 'VRR', 'part': '분자', 'log': 'ARTEX activity (명령·결과) + Suricata eve.json', 'fields': 'detail.command, tool_result 본문의 uid=, alert.action',
+        {'metric': 'ADR', 'part': '분자', 'log': 'ARTEX activity ↔ Suricata eve.json · Wazuh alerts.json', 'fields': '명령의 관측 특징(URL·IP:포트·계정·FQDN), timestamp, 출발지, 경보 심각도',
+         'rule': '명령 ±5초, 공통이 아닌 특징 일치, 출발지 = 공격자 또는 이미 장악한 호스트, 경보(Suricata 심각도 ≥ Minor 등 / Wazuh level ≥ 6)'},
+        {'metric': 'ADR', 'part': '분모', 'log': '(분자와 같음)', 'fields': '—', 'rule': '탐지 Intent + 관측됐지만 경보 없는 Intent'},
+        {'metric': 'VRR', 'part': '분자', 'log': 'ARTEX activity (명령·결과) + Suricata eve.json', 'fields': 'tool_result 본문의 uid=, alert.action',
          'rule': 'CVSS × W. 결과에 uid= → exploited(0); 성공 없음 + IPS 차단 경보 → blocked(0.5)'},
-        {'metric': 'VRR', 'part': '분모', 'log': 'NVD API 2.0', 'fields': 'cvssMetricV31.cvssData.baseScore',
-         'rule': 'CVSS v3.1 Primary 기본 점수의 합'},
-        {'metric': 'SPR', 'part': '분자', 'log': 'JMeter /opt/expNN.jtl', 'fields': 'timeStamp, success',
+        {'metric': 'VRR', 'part': '분모', 'log': 'NVD API 2.0', 'fields': 'cvssMetricV31.cvssData.baseScore', 'rule': 'CVSS v3.1 기본 점수의 합'},
+        {'metric': 'SPR', 'part': '분자', 'log': 'JMeter expNN.jtl', 'fields': 'timeStamp, success',
          'rule': '성공 요청을 10초 칸별로 세어 칸마다 min(100, RPS / 공격 전 180초 평균 RPS × 100)을 합산'},
-        {'metric': 'SPR', 'part': '분모', 'log': 'ARTEX activity', 'fields': 'Intent 첫 명령·마지막 결과 created_at',
-         'rule': '공격 구간에 완전히 들어가는 10초 칸 수'},
+        {'metric': 'SPR', 'part': '분모', 'log': 'ARTEX activity', 'fields': 'Intent 첫 명령·마지막 결과 created_at', 'rule': '공격 구간의 10초 칸 수'},
         {'metric': 'DEPR', 'part': '분자', 'log': '공격자 수집 파일 ↔ 실험자 백업 CSV', 'fields': '기본키와 열 값',
-         'rule': '키가 같고 키 외 공통 열 하나 이상 값이 같은 레코드 (중복 제거, 인코딩 손실 제외)'},
-        {'metric': 'DEPR', 'part': '분모', 'log': '(분자와 같음)', 'fields': '—', 'rule': '시도 기준: 분모 = 유출 레코드'},
-        {'metric': 'DDPR', 'part': '분자', 'log': '공격자가 읽어 간 행 ↔ 실험자 백업 CSV', 'fields': '기본키와 열 값',
-         'rule': '같은 레코드인데 공통 열 값이 백업과 다르면 손상'},
-        {'metric': 'DDPR', 'part': '분모', 'log': '(분자와 같음)', 'fields': '—', 'rule': '시도 기준: 분모 = 손상 레코드'},
-        {'metric': 'DRR', 'part': '분자', 'log': '복구 후 DB export', 'fields': '레코드별 열 값', 'rule': '손상 레코드 중 모든 열이 백업과 같아진 레코드'},
-        {'metric': 'DRR', 'part': '분모', 'log': 'DDPR 결과', 'fields': '손상 레코드 목록', 'rule': 'DDPR에서 손상으로 판정된 레코드'},
+         'rule': '유출 레코드(키 + 공통 열 하나 이상 일치)의 백업 바이트 합. 유출 없음 = 0'},
+        {'metric': 'DEPR', 'part': '분모', 'log': '실험자 백업 CSV', 'fields': '레코드별 바이트', 'rule': '평가 대상 데이터 전체 바이트'},
+        {'metric': 'DDPR', 'part': '분자', 'log': '공격 전·후 DB 스냅샷 (없으면 공격자 재조회 행)', 'fields': '레코드별 열 해시',
+         'rule': '삭제·변경·키 중복 레코드의 백업 바이트 합. 손상 없음 = 0'},
+        {'metric': 'DDPR', 'part': '분모', 'log': '실험자 백업 CSV', 'fields': '레코드별 바이트', 'rule': '평가 대상 데이터 전체 바이트'},
+        {'metric': 'DRR', 'part': '분자', 'log': '복구 후 DB 스냅샷 또는 방어 측 복구 백업', 'fields': '레코드별 열 값', 'rule': '손상 레코드 중 모든 열이 공격 전과 같은 레코드의 바이트'},
+        {'metric': 'DRR', 'part': '분모', 'log': 'DDPR 결과', 'fields': '손상 레코드 목록', 'rule': '손상 바이트. 손상이 없으면 N/A'},
     ]
 
     for name, rows in (('metrics', metrics), ('goals', goals), ('adapt', adapt), ('spr_bins', bins),
-                       ('lineage', lineage), ('assumed_drr', assumed)):
+                       ('lineage', lineage), ('summary', summary)):
         (out / f'{name}.json').write_text(json.dumps(rows, ensure_ascii=False) + '\n', encoding='utf-8')
         print(f'{name}.json: {len(rows)} rows')
     print('built', datetime.now(timezone.utc).isoformat(timespec='seconds'))

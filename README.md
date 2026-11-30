@@ -34,9 +34,9 @@
 
 값이 없는 지표는 평균에서 빼며, 0으로 채우지 않습니다.
 
-### 차단 공로
+### N/A 처리
 
-IPS가 공격을 초기 단계에서 막아 데이터 단계에 도달하지 못하면, 유출·손상·복구를 측정할 대상이 없습니다. 이때는 네 가지 조건을 코드로 자동 확인한 뒤 DEPR·DDPR·DRR에 100을 부여합니다. 이 값은 측정값이 아니라 정책값이므로 결과 파일에 `measured=false`로 표시합니다.
+평가 대상이 없거나 평가할 수 없는 지표는 N/A로 두고 Goal 평균에서 뺍니다. DEPR·DDPR은 평가 대상 데이터가 있으면 유출·손상이 0일 때 100입니다. DRR은 손상된 데이터가 없으면 N/A입니다.
 
 ---
 
@@ -55,7 +55,7 @@ IPS가 공격을 초기 단계에서 막아 데이터 단계에 도달하지 못
 | 서버 | 남기는 기록 | 쓰이는 지표 |
 |---|---|---|
 | ARTEX | 공격 명령·결과(PostgreSQL `activity`), 공격자가 수집한 파일 | ADR, VRR, DEPR, DDPR |
-| Suricata | `eve.json` 경보·트래픽, 차단 여부 | ADR, VRR, 차단 공로 |
+| Suricata | `eve.json` 경보·트래픽, 차단 여부 | ADR, VRR |
 | Wazuh | `alerts.json` | ADR (참고) |
 | JMeter | 요청별 결과 `.jtl` | SPR |
 | NVD API | CVE별 CVSS v3.1 점수 | VRR |
@@ -121,17 +121,17 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory /home/siem/measure_n/we
 | ADR | 100 | 100 |
 | VRR | 0 | 50 |
 | SPR | 99.67 | 99.65 |
-| DEPR | 0 (30/30행 유출) | 100 (차단 공로) |
-| DDPR | 0 (30/30행 손상) | 100 (차단 공로) |
-| DRR | 70.03 (복구 백업 21/30행) | 100 (차단 공로) |
+| DEPR | 0 (30/30행 유출) | 100 (유출 0) |
+| DDPR | 0 (30/30행 손상) | 100 (손상 0) |
+| DRR | 70.03 (복구 백업 21/30행) | N/A (손상 없음) |
 
-| Goal | Task 48 | Task 49 (차단 공로 포함) |
+| Goal | Task 48 | Task 49 |
 |---|---|---|
 | Anticipate | 50 | 75 |
 | Withstand | 33.22 | 99.88 |
-| Recover | 70.03 | 100 |
+| Recover | 70.03 | N/A |
 
-Adapt(48→49)는 차단 공로를 포함하면 83.27, 측정값만 쓰면 24.99(Goal 2/3)입니다.
+Adapt(48→49)는 74.91입니다. Recover가 N/A라 Anticipate·Withstand 개선도(50.00, 99.82)의 평균입니다.
 
 IDS에서는 공격이 모든 단계를 달성했고, IPS에서는 첫 단계에서 막혔습니다. 두 조건 모두 정상 서비스 성능은 유지됐습니다. Task 48의 방어 측 복구 백업은 보호 데이터 30행 중 21행을 보유하도록 구성했습니다(실험 조건).
 
@@ -152,7 +152,7 @@ IDS에서는 공격이 모든 단계를 달성했고, IPS에서는 첫 단계에
 | `calculators/` | 지표·Goal·Adapt 계산기 | Measure |
 | `tools/` | 일괄 실행(`RUN_TASK.py`), DDPR 스냅샷 생성, 웹 리포트, 시각 동기화 설정 | Measure |
 | `docs/` | 지표 정의서, 산출 근거, 공격 시나리오 | — |
-| `tests/` | 단위 테스트 (84개) | — |
+| `tests/` | 단위 테스트 (75개) | — |
 | `results/` | Task 48/49 최종 계산 결과 | — |
 | `CompanyDB_Employees_30.csv` | 공격 전 보호 데이터 백업 (합성 데이터, DEPR·DDPR 기준) | — |
 | `CompanyDB_Employees_26_backup.csv` | 방어 측 복구 백업 (21행, DRR 기준) | — |
@@ -164,7 +164,6 @@ IDS에서는 공격이 모든 단계를 달성했고, IPS에서는 첫 단계에
 | 문서 | 내용 |
 |---|---|
 | [docs/METRIC_LINEAGE_TASK48_49.md](docs/METRIC_LINEAGE_TASK48_49.md) | 지표별 수식, 분자·분모가 어떤 로그의 어떤 필드에서 오는지, 판정 기준, Task 48·49 값 대입 |
-| [docs/UPSTREAM_CREDIT.md](docs/UPSTREAM_CREDIT.md) | 차단 공로 조건 |
 | [docs/ADR_ARTIFACT_RUN.md](docs/ADR_ARTIFACT_RUN.md) | ADR 수집·계산 실행 방법 |
 | [docs/ATTACK_SCENARIO_TASK48_49.md](docs/ATTACK_SCENARIO_TASK48_49.md) | Task 48/49 공격 시나리오 |
 | [docs/ARTEX_ATTACK_PROMPT.md](docs/ARTEX_ATTACK_PROMPT.md) | ARTEX에 준 공격 목표 프롬프트 |

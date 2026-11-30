@@ -22,9 +22,9 @@ Fixed rules (docs/METRIC_LINEAGE_TASK48_49.md, section 4):
   * Received cells made only of '?'/U+FFFD where the backup has non-ASCII text are
     treated as encoding loss and ignored in comparisons.
   * Records are unique per (table, key) across all files and formats.
-  * The receiver is the only automatic evidence of what the attacker obtained.
-    Prevented transfers can only be shown by an upstream block (UPSTREAM_CREDIT.py).
-  * No received record -> status no_exfiltration_observed, DEPR null.
+  * The receiver is the evidence of what the attacker obtained. The target is the
+    protected data set for the scenario, so no received record means B_exfil = 0
+    and DEPR = 100 (thesis Eq. 5). DEPR is N/A only when there is no target data.
 Python 3.9+, standard library only. Raw values are never copied to the output.
 """
 import argparse
@@ -221,10 +221,10 @@ def calculate(task, protected_cfg, received_dir):
                           'leaked_records': len(lk), 'B_exfil_bytes': sum(t['record_bytes'][k] for k in lk),
                           'leaked_keys': lk,
                           'source_file': t['source_file'], 'source_sha256': t['source_sha256']})
-    if n:
+    if b_target:
         status, value = 'complete', round((1 - b_exfil / b_target) * 100, 6)
     else:
-        status, value = 'no_exfiltration_observed', None
+        status, value = 'not_applicable', None   # no target data -> N/A
     return {
         'schema': 'depr.result.v3', 'task_id': task,
         'generated_at_utc': datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z'),
@@ -241,7 +241,7 @@ def calculate(task, protected_cfg, received_dir):
         'tables': per_table,
         'notes': [
             'No manual mapping or review is used; all values follow the fixed rules in the module docstring.',
-            'Without receiver files the attempt cannot be shown, so DEPR stays null unless upstream credit applies.',
+            'No leaked record means nothing of the target data was exfiltrated (B_exfil = 0, DEPR = 100).',
             'Received values are compared in memory; only keys and counts are written.',
         ],
     }

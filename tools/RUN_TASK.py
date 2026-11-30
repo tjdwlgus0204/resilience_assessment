@@ -184,37 +184,6 @@ def main():
         R.skip('DRR', 'drr_result.json', (['DDPR result'] if not ddpr_ok else []) +
                ([str(rec)] if not rec.exists() else []) + ([str(db / '<post_recovery snapshot>')] if not prec else []))
 
-    # Upstream-block credit
-    da = root / 'DEPR_results' / f'exp{t}' / f'exp{t}-depr-artex.json'
-    miss = R.need(va, vs, da, ddpr_artex)
-    if miss:
-        R.skip('UPSTREAM', 'upstream_credit_result.json', miss)
-    else:
-        R.run('UPSTREAM', 'calculators/UPSTREAM_CREDIT.py', ['--vpr-artex', va, '--vpr-suricata', vs,
-                                                             '--depr-artex', da, '--ddpr-artex', ddpr_artex,
-                                                             '--out', out / 'upstream_credit_result.json'])
-
-    # Apply upstream-block credit to the data-stage results (policy value, measured=false)
-    cpath = out / 'upstream_credit_result.json'
-    credit = json.loads(cpath.read_text(encoding='utf-8')) if cpath.exists() else {}
-    if credit.get('status') == 'upstream_blocked_credit':
-        for m, fname in (('DEPR', 'depr_result.json'), ('DDPR', 'ddpr_result.json'), ('DRR', 'drr_result.json')):
-            f = out / fname
-            measured = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {}
-            doc = {'schema': f'{m.lower()}.credited.v1', 'task_id': t, 'generated_at_utc': now(),
-                   'status': 'upstream_blocked_credit', f'{m}_percent': 100.0, 'measured': False,
-                   'basis': 'UPSTREAM_CREDIT.py: attack blocked before the data stage',
-                   'block_evidence_strength': credit.get('block_evidence_strength'),
-                   'credit_checks': credit.get('checks'),
-                   'measured_result': {k: measured.get(k) for k in
-                                       ('schema', 'status', f'{m}_percent', f'provisional_{m}_percent',
-                                        'B_target_bytes', 'B_exfil_bytes', 'B_damaged_bytes', 'B_restored_bytes',
-                                        'leaked_records', 'damaged_records', 'protected_records', 'reason')
-                                       if k in measured}}
-            f.write_text(json.dumps(doc, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
-        R.steps.append({'metric': 'CREDIT_APPLIED', 'metrics': ['DEPR', 'DDPR', 'DRR'], 'value': 100.0})
-        print('[CREDIT] DEPR/DDPR/DRR = 100 (upstream_blocked_credit, measured=false)')
-
     R.run('GOALS', 'calculators/GOALS.py', ['--root', a.out_root, '--task', t])
 
     code = {str(p.relative_to(CODE)): sha(p) for p in sorted((CODE / 'calculators').glob('*.py'))}

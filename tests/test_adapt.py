@@ -33,11 +33,6 @@ def generic(metric, value, status='complete'):
             f'provisional_{metric}_percent': value}
 
 
-def credit(value=100.0):
-    return {'metrics': {m: {'value_percent': value, 'status': 'upstream_blocked_credit', 'measured': False}
-                        for m in ('DEPR', 'DDPR', 'DRR')}}
-
-
 class ImprovementFormulaTest(unittest.TestCase):
     """Expected cases from CYBER_RESILIENCE_LOG_EVALUATION_SPEC.md section 7."""
 
@@ -110,15 +105,12 @@ class AdaptCalculationTest(unittest.TestCase):
         self.assertEqual(w['components_in_one_experiment_only'], ['DEPR'])
         self.assertEqual(w['improvement_percent'], 0.0)
 
-    def test_credited_values_only_in_credited_scenario(self):
+    def test_recover_na_is_not_compared(self):
         write(self.root, 'exp1/drr_result.json', generic('DRR', 50))
-        write(self.root, 'exp2/upstream_credit_result.json', credit())
+        write(self.root, 'exp2/drr_result.json', {'status': 'not_applicable', 'DRR_percent': None})
         r = AD.calculate(self.exp(1), self.exp(2))
+        self.assertEqual(set(r['scenarios']), {'measured_only', 'with_provisional'})   # no credit scenario
         self.assertIsNone(r['scenarios']['measured_only']['goals']['Recover']['improvement_percent'])
-        self.assertIsNone(r['scenarios']['with_provisional']['goals']['Recover']['improvement_percent'])
-        rec = r['scenarios']['with_provisional_and_credited']['goals']['Recover']
-        self.assertEqual(rec['improvement_percent'], 100.0)
-        self.assertIn('credited', rec['evidence_classes'])
 
     def test_provisional_calculator_values(self):
         write(self.root, 'exp1/spr_result.json', spr(80, complete=False))

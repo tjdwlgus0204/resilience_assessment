@@ -34,15 +34,15 @@ class GoalsTest(unittest.TestCase):
         self.assertEqual(res['Withstand']['coverage'], '2/3')
         self.assertIsNone(res['Recover']['score_percent'])
 
-    def test_credited_only_in_credited_scenario(self):
+    def test_no_damage_counts_and_drr_na(self):
         write(self.r, 2, 'spr_result.json', {'status': 'complete', 'final_SPR_percent': 99.0})
-        for m in ('DEPR', 'DDPR', 'DRR'):
-            write(self.r, 2, f'{m.lower()}_result.json', {'status': 'upstream_blocked_credit', f'{m}_percent': 100.0})
+        write(self.r, 2, 'depr_result.json', {'status': 'complete', 'DEPR_percent': 100.0})
+        write(self.r, 2, 'ddpr_result.json', {'status': 'complete', 'DDPR_percent': 100.0})
+        write(self.r, 2, 'drr_result.json', {'status': 'not_applicable', 'DRR_percent': None})
         r = G.calculate(self.r, 2)['scenarios']
-        self.assertEqual(r['measured_only']['Withstand']['score_percent'], 99.0)
-        self.assertIsNone(r['measured_only']['Recover']['score_percent'])
-        self.assertAlmostEqual(r['with_credited']['Withstand']['score_percent'], 99.6667, places=4)
-        self.assertEqual(r['with_credited']['Recover']['score_percent'], 100.0)
+        self.assertEqual(set(r), {'measured_only'})                       # no credit scenario
+        self.assertAlmostEqual(r['measured_only']['Withstand']['score_percent'], 99.6667, places=4)
+        self.assertIsNone(r['measured_only']['Recover']['score_percent'])   # N/A excluded
 
     def test_anticipate_is_mean_of_adr_and_vrr(self):
         write(self.r, 4, 'adr_result.json', {'provisional_ADR_percent': 100.0, 'final_ADR_percent': None})

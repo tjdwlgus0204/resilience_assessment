@@ -22,17 +22,9 @@
 [DRR] exit 0
    Task 48 DRR: 70.033191% [complete] (B_restored=1477B / B_damaged=2109B; records 21/30)
    Result: /home/resilience/EXP_SUMMARY/auto/exp48/drr_result.json
-[UPSTREAM] exit 0
-   Task 48 upstream credit: DEPR/DDPR/DRR = None [not_eligible] block evidence: None
-     - Suricata mode is 'ids', not ips: nothing was blocked upstream
-     - 192.168.0.6:8081 CVE-2021-42013: no IPS block evidence
-     - 192.168.0.6:8081 CVE-2021-42013: 2 exploitation success candidate(s) - attacker may have a foothold
-     - ARTEX has 3 DDPR damage candidate(s)/attempt(s): data stage may have been reached
-   Output: /home/resilience/EXP_SUMMARY/auto/exp48/upstream_credit_result.json
 [GOALS] exit 0
-       Withstand    33.2241  3/3  (SPR + DEPR + DDPR) / 3  {'SPR': 99.6723, 'DEPR': 0.0, 'DDPR': 0.0}
-       Recover      70.0332  1/1  (DRR) / 1  {'DRR': 70.033191}
-     with_credited
+   Task 48
+     measured_only
        Anticipate      50.0  2/2  (ADR + VRR) / 2  {'ADR': 100.0, 'VRR': 0.0}
        Withstand    33.2241  3/3  (SPR + DEPR + DDPR) / 3  {'SPR': 99.6723, 'DEPR': 0.0, 'DDPR': 0.0}
        Recover      70.0332  1/1  (DRR) / 1  {'DRR': 70.033191}

@@ -1,7 +1,7 @@
 {
   "schema": "run_task.manifest.v1",
   "task_id": 49,
-  "generated_at_utc": "2026-11-30T12:12:37.809231Z",
+  "generated_at_utc": "2026-11-30T12:33:38.554699Z",
   "experiment_config": {
     "target_ip": [
       "192.168.0.6"
@@ -89,7 +89,7 @@
       ],
       "exit_code": 0,
       "output": [
-        "Task 49 DEPR: None% [no_exfiltration_observed] B_exfil=0B / B_target=2109B (records 0/30)",
+        "Task 49 DEPR: 100.0% [complete] B_exfil=0B / B_target=2109B (records 0/30)",
         "  CompanyDB.dbo.Employees: 0/2109B, 0/30 records",
         "Result: /home/resilience/EXP_SUMMARY/auto/exp49/depr_result.json"
       ]
@@ -113,49 +113,29 @@
       ],
       "exit_code": 0,
       "output": [
-        "Task 49 DDPR: None% [not_evaluable_no_observation] (B_damaged=0B / B_target=2109B; records 0/30)",
+        "Task 49 DDPR: 100.0% [complete] (B_damaged=0B / B_target=2109B; records 0/30)",
         "  - No defender post-attack DB export: damage judged from rows the attacker read back (0/30 protected records observed)",
+        "  - No post-attack row of the target data was found: no damage shown (B_damaged = 0)",
         "Result: /home/resilience/EXP_SUMMARY/auto/exp49/ddpr_result.json"
       ]
     },
     {
       "metric": "DRR",
-      "skipped": true,
-      "missing_inputs": [
-        "DDPR result",
-        "/home/resilience/DRR_results/exp49/exp49-drr-recovery.json",
-        "/home/resilience/DDPR_results/exp49/db/<post_recovery snapshot>"
-      ]
-    },
-    {
-      "metric": "UPSTREAM",
       "command": [
-        "/home/siem/measure_n/snapshot/resilience_metrics_snapshot/calculators/UPSTREAM_CREDIT.py",
-        "--vpr-artex",
-        "/home/resilience/VPR_results/exp49/exp49-vpr-artex.json",
-        "--vpr-suricata",
-        "/home/resilience/VPR_results/exp49/exp49-vpr-suricata.json",
-        "--depr-artex",
-        "/home/resilience/DEPR_results/exp49/exp49-depr-artex.json",
-        "--ddpr-artex",
-        "/home/resilience/DDPR_results/exp49/exp49-ddpr-artex.json",
+        "/home/siem/measure_n/snapshot/resilience_metrics_snapshot/calculators/DRR.py",
+        "--ddpr",
+        "/home/resilience/EXP_SUMMARY/auto/exp49/ddpr_result.json",
+        "--protected",
+        "/home/resilience/EXP_SUMMARY/config/protected_data.json",
         "--out",
-        "/home/resilience/EXP_SUMMARY/auto/exp49/upstream_credit_result.json"
+        "/home/resilience/EXP_SUMMARY/auto/exp49/drr_result.json"
       ],
       "exit_code": 0,
       "output": [
-        "Task 49 upstream credit: DEPR/DDPR/DRR = 100.0 [upstream_blocked_credit] block evidence: alert_action_blocked",
-        "Output: /home/resilience/EXP_SUMMARY/auto/exp49/upstream_credit_result.json"
+        "Task 49 DRR: None% [not_applicable] (B_restored=0B / B_damaged=0B; records 0/0)",
+        "  - DDPR status complete: no damaged bytes to recover",
+        "Result: /home/resilience/EXP_SUMMARY/auto/exp49/drr_result.json"
       ]
-    },
-    {
-      "metric": "CREDIT_APPLIED",
-      "metrics": [
-        "DEPR",
-        "DDPR",
-        "DRR"
-      ],
-      "value": 100.0
     },
     {
       "metric": "GOALS",
@@ -171,12 +151,8 @@
         "Task 49",
         "  measured_only",
         "    Anticipate      75.0  2/2  (ADR + VRR) / 2  {'ADR': 100.0, 'VRR': 50.0}",
-        "    Withstand    99.6467  1/3  (SPR) / 1  {'SPR': 99.6467}",
-        "    Recover         None  0/1  -  {}",
-        "  with_credited",
-        "    Anticipate      75.0  2/2  (ADR + VRR) / 2  {'ADR': 100.0, 'VRR': 50.0}",
         "    Withstand    99.8822  3/3  (SPR + DEPR + DDPR) / 3  {'SPR': 99.6467, 'DEPR': 100.0, 'DDPR': 100.0}",
-        "    Recover        100.0  1/1  (DRR) / 1  {'DRR': 100.0}"
+        "    Recover         None  0/1  -  {}"
       ]
     }
   ],
@@ -192,20 +168,18 @@
     "/home/resilience/VPR_results/exp49/exp49-vpr-nvd.json": "4ece25bc26b318665d2dc512cb8542f9a6ba47a904423398c850699506c08097",
     "/home/resilience/SPR_results/exp49/exp49-spr-jmeter.json": "399ba1e42bd262cf8ae21a64fa4134f44fd50e33f0ce93eb549fbeda51d6a5b8",
     "/home/resilience/ADR_results/exp49/exp49-artex.json": "64362c42e745c86cf7694769c1a5094b74a816d8e673437985e5166b506b672f",
-    "/home/resilience/DEPR_results/exp49/exp49-depr-artex.json": "dd82fee4ee3a586b0a8bbf3e40227ab41647d6a51b06b3e8a66890c219ec79bf",
-    "/home/resilience/DDPR_results/exp49/exp49-ddpr-artex.json": "3e111415def1f5a2edf453ae19ee8bc436e682bf22ea91d0112d0e0dbcf04728"
+    "/home/siem/measure_n/snapshot/resilience_metrics_snapshot/CompanyDB_Employees_26_backup.csv": "9196f77dcec7a1b04e5005dbcd73a8eba832500d42a2a038cf6c246b80ab10c1"
   },
   "code_sha256": {
-    "calculators/ADAPT.py": "3cb4aa01fe760cd49a3e85d722e950f91a6714bc1ee09a830b4c2c66d4377f13",
+    "calculators/ADAPT.py": "04e85997516d7ec96d0c0c46ccf95628880973f898b782f0741c1e175eeab49d",
     "calculators/ADR_ARTIFACT.py": "3db49a4ca7c10eebbb097a06171597023c299bab6ef3c0b69299cce7c17d3170",
-    "calculators/DDPR.py": "256dcbba4b2b912f6d2f2bfb305c962adac3a9bc70c37001bbb0a821921a38d5",
-    "calculators/DEPR.py": "bc4d49b413740fbe452fbaed918a5e8cc7206f662ddbe1d6a50245012d1c86ad",
+    "calculators/DDPR.py": "3066c34dbae29442484ab11b35952992492b7f6083a687b51b34b3479a68e01a",
+    "calculators/DEPR.py": "1e9ac5910a4537950dedd40027fe3210a2f406f55effd201014afa7831d1b859",
     "calculators/DRR.py": "730b5bf86ea8102d89ec314513ffb4686317d8ecc1053359c06ac398704e56aa",
-    "calculators/GOALS.py": "915298277c0a8119689b66a83af2bfb76aebb812fa629711b479f9a6fcaa3f62",
+    "calculators/GOALS.py": "c685e26a84835a4826dbf5178f5889c446f3615c60730c1634844f1bf448dc90",
     "calculators/SPR.py": "bf6961f18d7ef7a6681572d58ad85b61dc483ac6e39421a786c8717a120db87c",
-    "calculators/UPSTREAM_CREDIT.py": "370b6b39f3126ce5cc07b2ea7507456fce0bcfe63149afdfc4d8079792d63e43",
     "calculators/VRR.py": "fe0a9f38bc2b5eb39e20d603644ba8dc1db670866d9c4f63b9ff35331d80c2fc",
-    "tools/RUN_TASK.py": "0d394f936ff942e6f7df87d00c5ef4a97805c13b2099b565298be9b5b085e245",
+    "tools/RUN_TASK.py": "f5e678d25de890995251059fb19dd41333ebf9b98c21f13e366ea6bb0a890044",
     "collectors/NVD/VPR_NVD.py": "012ac393cc7b7156d21e3afd9ff2339914bef87c6763403636eb683eac13930c"
   }
 }

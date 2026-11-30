@@ -134,7 +134,7 @@ class DDPRTest(Base):
     def test_prevented_attack_is_100(self):
         post = self.snap('post_attack', FIXTURE, T1)
         r = ddpr.calculate([self.base], [post], A0, A1, artex_doc(), SIZES)
-        self.assertEqual((r['status'], r['DDPR_percent']), ('no_damage_observed', None))
+        self.assertEqual((r['status'], r['DDPR_percent']), ('complete', 100.0))
 
     def test_no_review_or_operator_input(self):
         r = ddpr.calculate([self.base], [self.post()], A0, A1, sizes=SIZES)   # ARTEX optional

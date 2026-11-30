@@ -18,7 +18,7 @@ from pathlib import Path
 CODE = Path(__file__).resolve().parents[1]
 GOALS = ('Anticipate', 'Withstand', 'Recover')
 GOAL_KO = {'Anticipate': '예측·대비', 'Withstand': '견딤', 'Recover': '복구'}
-EVID = {'measured': ('실측', 'ok'), 'credited': ('차단 공로', 'credit'), 'not_evaluable': ('산출 불가', 'na'),
+EVID = {'measured': ('측정', 'ok'), 'not_evaluable': ('산출 불가', 'na'),
         'missing': ('결과 없음', 'na')}
 
 
@@ -172,7 +172,7 @@ def spr_chart(bins, tasks):
 
 
 def build(data, tasks, built_at):
-    m, bins, asm = data['metrics'], data['spr_bins'], data['assumed_drr']
+    m, bins, asm = data['metrics'], data['spr_bins'], data['summary']
     t0, t1 = tasks
     a = asm[0] if asm else {}
     n0, n1 = t0.split()[-1], t1.split()[-1]
@@ -187,8 +187,7 @@ def build(data, tasks, built_at):
     val = lambda t, k: next((x for x in m if x['task'] == t and x['metric'] == k), {})
     order = ('ADR', 'VRR', 'SPR', 'DEPR', 'DDPR', 'DRR')
     def v(t, k):
-        x = val(t, k).get('value')
-        return a.get('assumed_drr_base') if x is None and k == 'DRR' and t == t0 else x
+        return val(t, k).get('value')
     met_svg = bar_chart([(k, k, val(t0, k).get('name') or '') for k in order],
                         [('48번', 'var(--s1)', {k: v(t0, k) for k in order}),
                          ('49번', 'var(--s2)', {k: v(t1, k) for k in order})], '지표별 결과')
@@ -200,7 +199,7 @@ def build(data, tasks, built_at):
     gt += f'<tr class="total"><th scope="row">Adapt</th><td class="num">—</td><td class="num">{fmt(ips["Adapt"])}</td></tr>'
     lead = (f'49번은 48번보다 Anticipate {fmt(ids["Anticipate"])} → {fmt(ips["Anticipate"])}, '
             f'Withstand {fmt(ids["Withstand"])} → {fmt(ips["Withstand"])}, Recover {fmt(ids["Recover"])} → {fmt(ips["Recover"])}으로 '
-            f'모두 높았고, 복원력 개선도(Adapt)는 {fmt(ips["Adapt"])}이다.')
+            f'바뀌었고, 복원력 개선도(Adapt)는 {fmt(ips["Adapt"])}이다 (N/A인 Goal 제외).')
     return f'''<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>복원력 평가 결과 · 48번 vs 49번</title><style>{CSS}</style></head><body><main>
@@ -277,16 +276,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--root', default='/home/resilience/EXP_SUMMARY/auto')
     ap.add_argument('--tasks', type=int, nargs=2, default=[48, 49])
-    ap.add_argument('--assumed-drr', type=float, default=70.0)
     ap.add_argument('--out-dir', default='/home/siem/measure_n/web')
     a = ap.parse_args()
     out = Path(a.out_dir)
     data_dir = out / 'data'
     subprocess.run([sys.executable, str(CODE / 'tools/BUILD_WEB_DATA.py'), '--root', a.root, '--tasks',
-                    *map(str, a.tasks), '--assumed-drr', str(a.assumed_drr), '--out', str(data_dir)],
+                    *map(str, a.tasks), '--out', str(data_dir)],
                    check=True, stdout=subprocess.DEVNULL)
     data = {k: json.loads((data_dir / f'{k}.json').read_text(encoding='utf-8'))
-            for k in ('metrics', 'goals', 'adapt', 'spr_bins', 'lineage', 'assumed_drr')}
+            for k in ('metrics', 'goals', 'adapt', 'spr_bins', 'lineage', 'summary')}
     built = datetime.now(timezone.utc).astimezone().strftime('%Y-%m-%d %H:%M %Z')
     page = build(data, [f'Task {t}' for t in a.tasks], built)
     (out / 'index.html').write_text(page, encoding='utf-8')

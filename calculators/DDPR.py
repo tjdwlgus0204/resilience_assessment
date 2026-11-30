@@ -5,7 +5,8 @@ DDPR = (1 - B_damaged / B_target) * 100   (v3, fully automatic)
   B_target : bytes of every protected record in the experimenter's backup (same as DEPR)
   B_damaged: bytes of the protected records whose post-attack state differs from baseline
   Record bytes = UTF-8 length of the record's data row in the backup CSV (DEPR.record_bytes_map).
-  No damage observed -> status no_damage_observed, value null unless upstream credit applies.
+  The target is the protected data set for the scenario: no damaged record means
+  B_damaged = 0 and DDPR = 100 (thesis Eq. 6). DDPR is N/A only when there is no target data.
   Damage = deleted, modified (incl. encrypted) or duplicated key.
 Evidence: baseline vs post-attack DB snapshots, or (fallback) experimenter backup vs
 rows the attacker read back (calculate_observed). No reviewed attempt
@@ -167,8 +168,8 @@ def calculate(baselines, posts, attack_start, attack_end, artex=None, sizes=None
         status = 'not_applicable'
         reasons.append('Empty baseline')
     else:
-        status = 'complete' if D else 'no_damage_observed'
-    value = pct(b_damaged, b_target) if D and status == 'complete' else None
+        status = 'complete'
+    value = pct(b_damaged, b_target) if status == 'complete' else None
     return {'schema': 'ddpr.result.v3', 'task_id': task,
             'generated_at_utc': iso(datetime.now(timezone.utc)),
             'metric': 'Data Damage Prevention Rate (DDPR)',
@@ -242,10 +243,11 @@ def calculate_observed(task, protected_cfg, observed_dirs, attack_start, attack_
     sizes = {t['table']: t['record_bytes'] for t in tables}
     b_target = sum(t['bytes_total'] for t in tables)
     b_damaged = sum(sizes[tb][k] for tb, k in damaged)
+    status = 'complete' if b_target else 'not_applicable'
+    reasons = ['No defender post-attack DB export: damage judged from rows the attacker read back '
+               f'({len(observed)}/{P} protected records observed)']
     if not observed:
-        status = 'not_evaluable_no_observation'
-    else:
-        status = 'complete' if D else 'no_damage_observed'
+        reasons.append('No post-attack row of the target data was found: no damage shown (B_damaged = 0)')
     per_table = []
     for t in tables:
         obs = [k for (tb, k) in observed if tb == t['table']]
@@ -262,9 +264,8 @@ def calculate_observed(task, protected_cfg, observed_dirs, attack_start, attack_
             'unit': 'byte (UTF-8 data row of the backup CSV, no line terminator)', 'basis': 'target',
             'evidence': 'experimenter_backup_vs_attacker_observed_rows',
             'status': status,
-            'status_reasons': ['No defender post-attack DB export: damage judged from rows the attacker read back '
-                               f'({len(observed)}/{P} protected records observed)'],
-            'DDPR_percent': pct(b_damaged, b_target) if D else None,
+            'status_reasons': reasons,
+            'DDPR_percent': pct(b_damaged, b_target) if status == 'complete' else None,
             'B_target_bytes': b_target, 'B_damaged_bytes': b_damaged,
             'attack_window_utc': {'start': iso(start), 'end': iso(end)},
             'protected_records': P, 'observed_records': len(observed), 'damaged_records': D,

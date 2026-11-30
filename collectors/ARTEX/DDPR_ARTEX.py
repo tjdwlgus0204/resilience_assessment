@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only ARTEX PostgreSQL extractor of data-damage ATTEMPT candidates for DDPR.
 Never exports Bash command text, command output, or credentials.
-Candidates are keyword indicators only (informational, used by UPSTREAM_CREDIT.py);
+Candidates are keyword indicators only (informational);
 DDPR v2 is computed from baseline/post-attack DB snapshots, not from these candidates.
 """
 import argparse

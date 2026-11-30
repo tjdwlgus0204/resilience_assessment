@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only ARTEX PostgreSQL activity reference extractor for DEPR.
 Never exports Bash command text, command output, or credentials.
-Transfer candidates are informational (used by UPSTREAM_CREDIT.py); DEPR v2 is computed
+Transfer candidates are informational only; DEPR v2 is computed
 from receiver files, not from these candidates.
 """
 import argparse
@@ -74,7 +74,7 @@ def collect(rows, task, offset_hours=0):
             'generated_at_utc': datetime.now(timezone.utc).isoformat(),
             'clock_adjust_hours': offset_hours,
             'bash_calls': len(rows), 'transfer_candidates': candidates,
-            'note': 'Keyword candidates only; informational for UPSTREAM_CREDIT data-stage check'}
+            'note': 'Keyword candidates only; informational'}
 
 
 def main():

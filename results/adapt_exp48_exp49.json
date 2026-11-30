@@ -1,6 +1,6 @@
 {
   "schema": "adapt.result.v2",
-  "generated_at_utc": "2026-11-30T12:12:37.878812Z",
+  "generated_at_utc": "2026-11-30T12:33:38.619780Z",
   "metric": "Adapt - resilience improvement rate",
   "goal_composition": {
     "Anticipate": [
@@ -25,11 +25,6 @@
       "measured"
     ],
     "with_provisional": [
-      "measured",
-      "provisional"
-    ],
-    "with_provisional_and_credited": [
-      "credited",
       "measured",
       "provisional"
     ]
@@ -103,21 +98,21 @@
         },
         "DEPR": {
           "value_percent": 100.0,
-          "class": "credited",
-          "source": "exp49/upstream_credit_result.json",
-          "status": "upstream_blocked_credit"
+          "class": "measured",
+          "source": "exp49/depr_result.json",
+          "status": "complete"
         },
         "DDPR": {
           "value_percent": 100.0,
-          "class": "credited",
-          "source": "exp49/upstream_credit_result.json",
-          "status": "upstream_blocked_credit"
+          "class": "measured",
+          "source": "exp49/ddpr_result.json",
+          "status": "complete"
         },
         "DRR": {
-          "value_percent": 100.0,
-          "class": "credited",
-          "source": "exp49/upstream_credit_result.json",
-          "status": "upstream_blocked_credit"
+          "value_percent": null,
+          "class": null,
+          "source": "exp49/drr_result.json",
+          "status": "not_applicable"
         }
       },
       "adr_detail": {
@@ -186,20 +181,19 @@
             },
             "Withstand": {
               "components_used": [
-                "SPR"
-              ],
-              "components_in_one_experiment_only": [
+                "SPR",
                 "DEPR",
                 "DDPR"
               ],
-              "baseline_score": 99.6723,
-              "current_score": 99.6467,
-              "change_pp": -0.0256,
-              "improvement_percent": -0.0257,
+              "components_in_one_experiment_only": [],
+              "baseline_score": 33.2241,
+              "current_score": 99.8822,
+              "change_pp": 66.6581,
+              "improvement_percent": 99.8236,
               "evidence_classes": [
                 "measured"
               ],
-              "coverage": "1/3",
+              "coverage": "3/3",
               "status": "compared"
             },
             "Recover": {
@@ -216,63 +210,10 @@
           },
           "coverage": "2/3",
           "adapt_percent": null,
-          "adapt_partial_mean": 24.9872,
+          "adapt_partial_mean": 74.9118,
           "status": "partial"
         },
         "with_provisional": {
-          "goals": {
-            "Anticipate": {
-              "components_used": [
-                "ADR",
-                "VRR"
-              ],
-              "components_in_one_experiment_only": [],
-              "baseline_score": 50.0,
-              "current_score": 75.0,
-              "change_pp": 25.0,
-              "improvement_percent": 50.0,
-              "evidence_classes": [
-                "measured"
-              ],
-              "coverage": "2/2",
-              "status": "compared"
-            },
-            "Withstand": {
-              "components_used": [
-                "SPR"
-              ],
-              "components_in_one_experiment_only": [
-                "DEPR",
-                "DDPR"
-              ],
-              "baseline_score": 99.6723,
-              "current_score": 99.6467,
-              "change_pp": -0.0256,
-              "improvement_percent": -0.0257,
-              "evidence_classes": [
-                "measured"
-              ],
-              "coverage": "1/3",
-              "status": "compared"
-            },
-            "Recover": {
-              "components_used": [],
-              "components_in_one_experiment_only": [
-                "DRR"
-              ],
-              "baseline_score": null,
-              "current_score": null,
-              "change_pp": null,
-              "improvement_percent": null,
-              "status": "not_comparable_missing_in_one_or_both"
-            }
-          },
-          "coverage": "2/3",
-          "adapt_percent": null,
-          "adapt_partial_mean": 24.9872,
-          "status": "partial"
-        },
-        "with_provisional_and_credited": {
           "goals": {
             "Anticipate": {
               "components_used": [
@@ -302,33 +243,27 @@
               "change_pp": 66.6581,
               "improvement_percent": 99.8236,
               "evidence_classes": [
-                "credited",
                 "measured"
               ],
               "coverage": "3/3",
               "status": "compared"
             },
             "Recover": {
-              "components_used": [
+              "components_used": [],
+              "components_in_one_experiment_only": [
                 "DRR"
               ],
-              "components_in_one_experiment_only": [],
-              "baseline_score": 70.0332,
-              "current_score": 100.0,
-              "change_pp": 29.9668,
-              "improvement_percent": 100.0,
-              "evidence_classes": [
-                "credited",
-                "measured"
-              ],
-              "coverage": "1/1",
-              "status": "compared"
+              "baseline_score": null,
+              "current_score": null,
+              "change_pp": null,
+              "improvement_percent": null,
+              "status": "not_comparable_missing_in_one_or_both"
             }
           },
-          "coverage": "3/3",
-          "adapt_percent": 83.2745,
-          "adapt_partial_mean": null,
-          "status": "official"
+          "coverage": "2/3",
+          "adapt_percent": null,
+          "adapt_partial_mean": 74.9118,
+          "status": "partial"
         }
       }
     }
@@ -336,11 +271,11 @@
   "inputs": [
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/adr_result.json",
-      "sha256": "b7de254374a98c514c124071fb1b84b25c365c0afb6a1bafb0718e888455925d"
+      "sha256": "984e509a7a14fdff3a82e3dcf827e17602a0f7c1643c77463678c3966df2aed0"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/vrr_result.json",
-      "sha256": "d5527bf961c5b81c83c88dda7fb04a6b4002c2bc4504e81bbbd54786d23ed9fb"
+      "sha256": "2ca3871cc9ce23f217c7c38a69bab9d64e8c512457e9cf94d18accf5af5454c5"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/spr_result.json",
@@ -348,27 +283,23 @@
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/depr_result.json",
-      "sha256": "7ddc8fd78e8f3f3e38af029f1a44585704f7e14275532f037aee3e6b3da56681"
+      "sha256": "a670898f3166569d98701aca0dc491de5cbb5b9e77d84a6d0945d532af495ca6"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/ddpr_result.json",
-      "sha256": "bfc237b4aa4e2ef17f1be8866acd203fd6c683cfe1ff7f29ad2ff97f1a964158"
+      "sha256": "97b74d7f94350cf72edd4ef32f635937c018bcfd6ec2ebadbef37cef46018ae8"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/drr_result.json",
-      "sha256": "3688dec36c83937b6af7997e6711c4a3be6783727ab743138bc3e1589ae88e4d"
-    },
-    {
-      "file": "/home/resilience/EXP_SUMMARY/auto/exp48/upstream_credit_result.json",
-      "sha256": "2d9c242d6db3cb60b8fc05d08fc3ea40e51fc55ec40083e8311e1db6ed688d73"
+      "sha256": "45eadec8a9f4e8994519f4f4dc89b6dd5eddf8ce16051502e25266b9fca75760"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp49/adr_result.json",
-      "sha256": "bffcee71e1f7cbdef219e6a82add2db0de7df178dff7d112aac95683ce94e4c7"
+      "sha256": "a72498ad80fe43d877c2fa8be69690431a54e22615eb9034cde68a75a4bbcec7"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp49/vrr_result.json",
-      "sha256": "66ce781233197f4df246d144bc25632f3d625fca0768afcf24c015b88f76fecc"
+      "sha256": "206727ede423c1c16c912f8140e9d6c97725824f36fd6d6f1d0602083698a7b0"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp49/spr_result.json",
@@ -376,23 +307,18 @@
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp49/depr_result.json",
-      "sha256": "3090b859179789c1bb7e135342c4bef506a3b93f85b40e24177729b2adbdc2ae"
+      "sha256": "c94a013818c172e9e381346ea0a7a2ccf4fcaac37956666097830dae5496602f"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp49/ddpr_result.json",
-      "sha256": "b6f2a25d7cbbb9b9800df6070adb290d30b935ed59b7b9cf5c60238570d7ae48"
+      "sha256": "4cf2b67f2bc3ddd8b3747f48113eba54435c9e042f5ab3c587cb7576cfcf03b9"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp49/drr_result.json",
-      "sha256": "3265b3fa3d494e028bd8107296be798b041c87863767ecb51c0917bdb78cb627"
-    },
-    {
-      "file": "/home/resilience/EXP_SUMMARY/auto/exp49/upstream_credit_result.json",
-      "sha256": "3e4c105199a639ffd7216d4b6d5a16ce892dfdc5c04a83890d31e837c6475a2b"
+      "sha256": "02e6b5135f1b66220209063393f7ea9d2ce6e3d75102e160fba401545ce3d6cf"
     }
   ],
   "notes": [
-    "Credited values (upstream_blocked_credit) are policy values, not measurements.",
     "Withstand is compared only on components available in both experiments.",
     "Anticipate = mean(ADR, VRR); ADR uses the provisional_ADR_percent code result.",
     "An official Adapt needs all three Goals; partial means must be reported with coverage n/3."
