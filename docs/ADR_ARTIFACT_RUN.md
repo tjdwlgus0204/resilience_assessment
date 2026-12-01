@@ -2,7 +2,7 @@
 
 공격 키워드 목록·SID 목록 없이, ARTEX 명령에서 뽑은 **관측 가능 특징**을 Suricata·Wazuh 기록과
 대조해 Intent 단위 ADR을 산출한다. 패턴은 공격마다 그 공격의 명령에서 새로 만들어진다.
-판정 규칙과 Task 48·49 값은 [METRIC_LINEAGE_TASK48_49.md](METRIC_LINEAGE_TASK48_49.md) 1장.
+매핑 규칙과 예시는 [ADR_MAPPING_RULES.md](ADR_MAPPING_RULES.md), Task 48·49 값은 [METRIC_LINEAGE_TASK48_49.md](METRIC_LINEAGE_TASK48_49.md) 1장.
 
 | 파일 | 실행 위치 | 역할 |
 |---|---|---|

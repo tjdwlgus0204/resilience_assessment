@@ -164,6 +164,7 @@ IDS에서는 공격이 모든 단계를 달성했고, IPS에서는 첫 단계에
 | 문서 | 내용 |
 |---|---|
 | [docs/METRIC_LINEAGE_TASK48_49.md](docs/METRIC_LINEAGE_TASK48_49.md) | 지표별 수식, 분자·분모가 어떤 로그의 어떤 필드에서 오는지, 판정 기준, Task 48·49 값 대입 |
+| [docs/ADR_MAPPING_RULES.md](docs/ADR_MAPPING_RULES.md) | ADR 산출 방법: 공격 로그와 탐지 기록의 매핑 규칙과 예시 |
 | [docs/ADR_ARTIFACT_RUN.md](docs/ADR_ARTIFACT_RUN.md) | ADR 수집·계산 실행 방법 |
 | [docs/ATTACK_SCENARIO_TASK48_49.md](docs/ATTACK_SCENARIO_TASK48_49.md) | Task 48/49 공격 시나리오 |
 | [docs/ARTEX_ATTACK_PROMPT.md](docs/ARTEX_ATTACK_PROMPT.md) | ARTEX에 준 공격 목표 프롬프트 |
