@@ -1,4 +1,4 @@
-# 사이버 복원력 평가 지표 (Cyber Resilience Metrics)
+# 취약점 영향도 평가 지표 
 
 실제 공격이 일어나는 실험망에서 **방어 체계가 공격을 얼마나 잘 예측하고, 견디고, 복구하고, 개선하는지**를 수치로 측정하는 코드입니다.
 
@@ -8,7 +8,7 @@
 
 ---
 
-## 무엇을 측정하나
+## 평가 지표
 
 ### 지표
 
@@ -174,24 +174,3 @@ Task E·F(Apache HTTP) 시나리오 상세는 [docs/ATTACK_SCENARIO_TASK48_49.md
 | `results/` | Task 48/49 최종 계산 결과 | — |
 | `CompanyDB_Employees_30.csv` | 공격 전 보호 데이터 백업 (합성 데이터, DEPR·DDPR 기준) | — |
 | `CompanyDB_Employees_21_backup.csv` | 방어 측 복구 백업 (21행, DRR 기준) | — |
-
----
-
-## 문서
-
-| 문서 | 내용 |
-|---|---|
-| [docs/METRIC_LINEAGE_TASK48_49.md](docs/METRIC_LINEAGE_TASK48_49.md) | 지표별 수식, 분자·분모가 어떤 로그의 어떤 필드에서 오는지, 판정 기준, Task 48·49 값 대입 |
-| [docs/ADR_MAPPING_RULES.md](docs/ADR_MAPPING_RULES.md) | ADR 산출 방법: 공격 로그와 탐지 기록의 매핑 규칙과 예시 |
-| [docs/ADR_ARTIFACT_RUN.md](docs/ADR_ARTIFACT_RUN.md) | ADR 수집·계산 실행 방법 |
-| [docs/ATTACK_SCENARIO_TASK48_49.md](docs/ATTACK_SCENARIO_TASK48_49.md) | Task 48/49 공격 시나리오 |
-| [docs/ARTEX_ATTACK_PROMPT.md](docs/ARTEX_ATTACK_PROMPT.md) | ARTEX에 준 공격 목표 프롬프트 |
-
----
-
-## 한계
-
-- 시나리오마다 실험을 1회만 했습니다. 공격자가 LLM 기반이라 같은 조건에서도 경로가 달라질 수 있습니다.
-- 방어 측 DB export가 없으면 DDPR은 공격자가 조회한 행과 백업을 비교해 판정합니다. Task 48은 공격 후 덤프를 스냅샷으로 넣어 계산했으며, 스냅샷 시각은 실제 쿼리 시각이 기록되지 않아 파일 수정 시각으로 대신했습니다.
-- 수집기에 주는 시간 구간은 아직 실행할 때 인자로 지정합니다.
-- 이 저장소에는 원시 실험 로그, 수집 결과(`*_results/`), 계정 비밀번호가 들어 있지 않습니다. 계산은 Measure VM의 `/home/resilience/`에 있는 수집 결과를 읽습니다.
