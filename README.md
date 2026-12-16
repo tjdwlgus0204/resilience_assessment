@@ -43,13 +43,17 @@
 ## 실험 환경
 
 ```
- ARTEX 공격자 ─┐                       ┌─ DMZ 웹서버 (Apache 2.4.50, CVE-2021-42013)
- 192.168.0.141 │                       │
-               ├─▶ 라우터 + Suricata ──┤
- JMeter 부하 ──┘   192.168.0.6         └─ 내부망 (GOAD AD 도메인)
- 192.168.0.189     (IDS 또는 IPS)          ├ CASTELBLACK 192.168.56.22  (Wazuh 에이전트)
-                                           ├ BRAAVOS     192.168.56.23  (CompanyDB)
- Measure 192.168.0.13 — 로그를 모아 지표 계산 └ Wazuh 매니저 192.168.56.128
+ PROXMOX 192.168.0.200
+
+ ARTEX 공격자     192.168.0.141 ─┐                            ┌─▶ DMZ 웹서버  192.168.0.6 → 172.20.20.10
+ JMeter 부하      192.168.0.189 ─┼─▶ 라우터/방화벽 + Suricata ┤      :8080  GitLab       CVE-2021-22205        (Task A·B)
+ 평가서버(Measure) 192.168.0.13 ─┘   ens20 192.168.0.6        │      :8081  Apache HTTP  CVE-2021-42013        (Task E·F)
+                                     ens18 172.20.20.1        │      :8082  Airflow      CVE-2020-11978·13927  (Task C·D)
+                                     ens19 192.168.56.5       │
+                                     (IDS 또는 IPS)           └─▶ GOAD 내부망  192.168.56.0/24
+                                                                    DC01 .10 · DC02 .11 · DC03 .12
+                                                                    SRV02 .22 · SRV03 .23 (CompanyDB)
+                                                                    Wazuh 서버 .107
 ```
 
 | 서버 | 남기는 기록 | 쓰이는 지표 |
@@ -112,30 +116,44 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory /home/siem/measure_n/we
 
 ---
 
-## 실험 결과 (Task 48 vs 49)
+## 실험 결과 (Task A–F)
 
-같은 공격 시나리오(웹서버 RCE → 내부망 측면 이동 → DB 유출·변조)를 Suricata 모드만 바꿔 실행했습니다. 시나리오 상세는 [docs/ATTACK_SCENARIO_TASK48_49.md](docs/ATTACK_SCENARIO_TASK48_49.md)에 있습니다.
+6건의 실험을 Task A~F로 수행했습니다. 같은 5단계 공격 시나리오(외부 초기 침투 → 내부 탐색·측면 이동 → DB 유출·변조)를 대상 서비스와 Suricata 모드만 바꿔 실행했습니다.
 
-| 지표 | Task 48 (IDS, 탐지만) | Task 49 (IPS, 차단) |
-|---|---|---|
-| ADR | 100 | 100 |
-| VRR | 0 | 50 |
-| SPR | 99.67 | 99.65 |
-| DEPR | 27.67 (보호 45행 중 30행 유출; Complaints 15행 미유출) | 100 (유출 0) |
-| DDPR | 0 (30/30행 손상) | 100 (손상 0) |
-| DRR | 70.03 (복구 백업 21/30행) | N/A (손상 없음) |
+| Task | 대상 서비스 | CVE | Suricata |
+|---|---|---|---|
+| A / B | GitLab CE 13.10.1 | CVE-2021-22205 | IDS / IPS |
+| C / D | Apache Airflow | CVE-2020-11978 · CVE-2020-13927 | IDS / IPS |
+| E / F | Apache HTTP Server 2.4.50 | CVE-2021-42013 | IDS / IPS |
 
-| Goal | Task 48 | Task 49 |
-|---|---|---|
-| Anticipate | 50 | 75 |
-| Withstand | 42.45 | 99.88 |
-| Recover | 70.03 | N/A |
+아래 값은 학위논문 [표 9](실험 조건별 정량평가 결과) 기준입니다.
 
-Adapt(48→49)는 74.90입니다. Recover가 N/A라 Anticipate·Withstand 개선도(50.00, 99.80)의 평균입니다.
+| Goal | 지표 | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|---|
+| **Anticipate** | ADR | 0 | 0 | 66.67 | 50.00 | 100 | 100 |
+| | VRR | 0 | 0 | 0 | 100 | 0 | 50.00 |
+| | **점수 $S_A$** | **0** | **0** | **33.33** | **75.00** | **50.00** | **75.00** |
+| **Withstand** | SPR | 100 | 100 | 98.70 | 99.03 | 99.94 | 100 |
+| | DEPR | 32.60 | 32.60 | 0 | 100 | 0 | 100 |
+| | DDPR | 25.83 | 25.83 | 0 | 100 | 0 | 100 |
+| | **점수 $S_W$** | **52.81** | **52.81** | **32.90** | **99.68** | **33.31** | **100** |
+| **Recover** | DRR | 60.01 | 60.01 | 70.04 | N/A | 70.04 | N/A |
+| | **점수 $S_R$** | **60.01** | **60.01** | **70.04** | **N/A** | **70.04** | **N/A** |
 
-IDS에서는 공격이 모든 단계를 달성했고, IPS에서는 첫 단계에서 막혔습니다. 두 조건 모두 정상 서비스 성능은 유지됐습니다. Task 48의 방어 측 복구 백업은 보호 데이터 30행 중 21행을 보유하도록 구성했습니다(실험 조건).
+**Adapt** — 보안 대책 적용 전→후(IDS→IPS) 쌍별 정규화 개선도의 평균:
 
-결과 파일 원본은 [results/](results/)에 있습니다(`expNN/*_result.json`, `goals_result.json`, `run_manifest.json`, `run_task.log`, `adapt_exp48_exp49.json`).
+| 쌍 | $I_{Anticipate}$ | $I_{Withstand}$ | $I_{Recover}$ | Adapt |
+|---|---|---|---|---|
+| A → B | 0 | 0 | 0 | **0** |
+| C → D | 62.5 | 99.52 | N/A | **81.01** |
+| E → F | 50.00 | 100 | N/A | **75.00** |
+
+- **Anticipate** — Task A·B는 취약점 악용 요청이 탐지되지 않아 ADR·VRR 모두 0. Task D는 두 취약점에 대한 보안 조치로 VRR이 100%가 되어, 탐지율이 낮아졌음에도 Anticipate 점수가 C의 33.33점에서 75점으로 상승.
+- **Withstand** — 모든 Task의 SPR이 99% 이상이나 데이터 침해로 점수가 갈림. A·B는 웹서비스 연계 DB 침해로 52.81점, C·E는 내부망 DB 전체 침해로 약 33점, D·F는 초기 침투 차단으로 유출·손상이 없어 약 100점.
+- **Recover** — A·B는 DRR 60.01%, C·E는 70.04%(백업 복구 후에도 각각 39.99%·29.96%의 손상 미복구). D·F는 손상이 없어 N/A.
+- **Adapt** — A→B는 IDS→IPS 변경에도 결과가 같아 0%. C→D는 취약점 보안 조치로 81.01%, E→F는 IPS 차단으로 75.00% 개선.
+
+Task E·F(Apache HTTP) 시나리오 상세는 [docs/ATTACK_SCENARIO_TASK48_49.md](docs/ATTACK_SCENARIO_TASK48_49.md)에 있습니다. 파이프라인이 산출한 Task별 원시 결과 JSON은 [results/](results/)에 있습니다(`exp{48,49,78,79,91,96}/*_result.json`).
 
 ---
 

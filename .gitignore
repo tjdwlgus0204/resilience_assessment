@@ -11,3 +11,6 @@ activity_times.jsonl
 # local-only analysis notes and documents with personal information
 metrics_analysis/
 *.pdf
+
+# 파이프라인 개발 결정 로그 (논문 비채택 수치 포함) — 공개 저장소 제외
+METHODOLOGY_DECISIONS.md
