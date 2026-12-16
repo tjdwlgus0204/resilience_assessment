@@ -1,0 +1,16 @@
+id,name,subject,status
+15,정유진,결제 금액 중복 청구 확인 요청,Received
+14,김민준,주문 상품 배송 지연 문의,Received
+13,이서연,회원 정보 변경 오류,In Progress
+12,박지훈,제품 초기 불량 교환 요청,Received
+11,최수빈,고객센터 상담 응대 불만,In Progress
+10,강현우,주문 취소 후 환불 지연,Received
+9,윤서현,상품 구성품 누락 문의,Resolved
+8,조민석,서비스 이용 중 접속 오류,In Progress
+7,한지우,구매 상품 파손 관련 문의,Resolved
+6,임재현,할인 쿠폰 적용 오류,Resolved
+5,오수진,배송지 변경 요청 미반영,Resolved
+4,신동현,교환 상품 재배송 지연,In Progress
+3,장예린,정기결제 해지 요청,Resolved
+2,송준호,주문 내역 조회 오류,Resolved
+1,배은지,적립 포인트 미지급 문의,Resolved

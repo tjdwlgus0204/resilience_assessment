@@ -1,7 +1,7 @@
 {
   "schema": "goals.result.v1",
   "task_id": 48,
-  "generated_at_utc": "2026-11-30T12:40:20.211303Z",
+  "generated_at_utc": "2026-12-15T09:12:10.023547Z",
   "goal_composition": {
     "Anticipate": [
       "ADR",
@@ -34,7 +34,7 @@
       "status": "complete"
     },
     "DEPR": {
-      "value_percent": 0.0,
+      "value_percent": 27.674897,
       "class": "measured",
       "status": "complete"
     },
@@ -69,7 +69,7 @@
         ]
       },
       "Withstand": {
-        "score_percent": 33.2241,
+        "score_percent": 42.4491,
         "components_used": [
           "SPR",
           "DEPR",
@@ -80,7 +80,7 @@
         "formula": "(SPR + DEPR + DDPR) / 3",
         "values": {
           "SPR": 99.6723,
-          "DEPR": 0.0,
+          "DEPR": 27.674897,
           "DDPR": 0.0
         },
         "evidence_classes": [
@@ -107,11 +107,11 @@
   "inputs": [
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/adr_result.json",
-      "sha256": "022e2b48766783c5fd9e66f6638107ac24efab828163d267deb3ddb9132bcbe2"
+      "sha256": "b4ebd0c38fd75c3bab528183561c261c3e80285a2300de4005797b134bd5afdb"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/vrr_result.json",
-      "sha256": "030cb701258ded91dc73ca961c2e3b4389f82a69dc4bcaee729ae48588bd986b"
+      "sha256": "5a6fb7bd92b4671386e99ef7a29e2b94f5c180e2173c94cf25c37cdfabbf0465"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/spr_result.json",
@@ -119,15 +119,15 @@
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/depr_result.json",
-      "sha256": "33c87224b75579b23273a4fac10694f97377d6f9b35218208b5ad216a5475108"
+      "sha256": "b37fd72dbbb0bb11d2e406accb004f49cf8e355f62e28aa484b7ab822e489fe1"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/ddpr_result.json",
-      "sha256": "ebef2e950a99c1f6a3ca5c2bd7b8e7d9807a5223f65e24c457794b63b6c62d58"
+      "sha256": "563678fb13c14dbaee76d5e640fddfd2c27275fcda1311335944eac4076ac7c4"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/drr_result.json",
-      "sha256": "35816b6f33238ae9adf58d3cb4c0ce02557f9e48ede0ba9d93eee69d80525f71"
+      "sha256": "3469cf01f1ac93d9d91d42551f71056475cbbcc4754562b5db9f468e8f5aac01"
     }
   ],
   "notes": [

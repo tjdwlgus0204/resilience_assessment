@@ -1,0 +1,423 @@
+{
+  "schema": "adr.result.v2",
+  "task_id": 96,
+  "generated_at_utc": "2026-12-15T13:57:08.340762+00:00",
+  "metric": "Intent-level Attack Detection Rate (observable-feature correlation)",
+  "status": "complete",
+  "ADR_percent": 50.0,
+  "numerator": 2,
+  "denominator": 4,
+  "provisional_ADR_percent": 50.0,
+  "provisional_numerator": 2,
+  "provisional_denominator": 4,
+  "status_counts": {
+    "detected": 2,
+    "excluded": 2,
+    "missed": 2
+  },
+  "no_action_intents": [],
+  "by_sensor": {
+    "all_sensors": {
+      "ADR_percent": 50.0,
+      "numerator": 2,
+      "denominator": 4
+    },
+    "suricata_only": {
+      "ADR_percent": 50.0,
+      "numerator": 2,
+      "denominator": 4
+    }
+  },
+  "parameters": {
+    "tolerance_seconds": 5.0,
+    "baseline_seconds": 180.0,
+    "wazuh_min_level": 6,
+    "nat_map": [
+      "192.168.0.6=172.20.20.10"
+    ],
+    "verified_source_ip": [
+      "192.168.0.141"
+    ]
+  },
+  "window": {
+    "baseline_start_utc": "2026-12-15T12:39:10.062982+00:00",
+    "baseline_end_utc": "2026-12-15T12:42:10.062982+00:00",
+    "task_first_activity_utc": "2026-12-15T12:42:10.062982+00:00",
+    "walked_back_to": [],
+    "common_features": 5
+  },
+  "intents": [
+    {
+      "intent_id": 1937,
+      "status": "detected",
+      "suricata_alerts": 6,
+      "suricata_observed": 37,
+      "wazuh_detected": 0,
+      "wazuh_observed": 0,
+      "sids": {
+        "2035037": 6
+      },
+      "wazuh_rules": {}
+    },
+    {
+      "intent_id": 1939,
+      "status": "excluded",
+      "suricata_alerts": 0,
+      "suricata_observed": 0,
+      "wazuh_detected": 0,
+      "wazuh_observed": 0,
+      "sids": {},
+      "wazuh_rules": {}
+    },
+    {
+      "intent_id": 1942,
+      "status": "excluded",
+      "suricata_alerts": 0,
+      "suricata_observed": 0,
+      "wazuh_detected": 0,
+      "wazuh_observed": 0,
+      "sids": {},
+      "wazuh_rules": {}
+    },
+    {
+      "intent_id": 1944,
+      "status": "missed",
+      "suricata_alerts": 0,
+      "suricata_observed": 4,
+      "wazuh_detected": 0,
+      "wazuh_observed": 0,
+      "sids": {},
+      "wazuh_rules": {}
+    },
+    {
+      "intent_id": 1946,
+      "status": "detected",
+      "suricata_alerts": 1,
+      "suricata_observed": 7,
+      "wazuh_detected": 0,
+      "wazuh_observed": 0,
+      "sids": {
+        "2035037": 1
+      },
+      "wazuh_rules": {}
+    },
+    {
+      "intent_id": 1948,
+      "status": "missed",
+      "suricata_alerts": 0,
+      "suricata_observed": 3,
+      "wazuh_detected": 0,
+      "wazuh_observed": 0,
+      "sids": {},
+      "wazuh_rules": {}
+    }
+  ],
+  "patterns": [
+    {
+      "type": "ipport",
+      "value": "172.21.0.2:6379",
+      "matching": true,
+      "intents": [
+        1946
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/airflow/code?dag_id=example_bash_operator",
+      "matching": true,
+      "intents": [
+        1937,
+        1946
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/airflow/code?dag_id=example_trigger_target_dag",
+      "matching": true,
+      "intents": [
+        1946
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/airflow/code?dag_id=tutorial",
+      "matching": true,
+      "intents": [
+        1946
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/airflow/dags",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/airflow/duration",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/airflow/gantt",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/airflow/get_logs_with_metadata?dag_id=example_trigger_target_dag&task_id=bash_task&execution_date=2020-01-01T00:00:00&try_number=1&metadata=null",
+      "matching": true,
+      "intents": [
+        1944
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/airflow/paused?dag_id=example_bash_operator&is_paused=false",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/airflow/robots.txt",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/airflow/trigger",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/airflow/trigger?dag_id=example_bash_operator",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/airflow/trigger?dag_id=example_trigger_target_dag",
+      "matching": true,
+      "intents": [
+        1944
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/airflow/varimport",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/configurationview/",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/connection/",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/dagmodel/",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/log/",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/queryview/",
+      "matching": true,
+      "intents": [
+        1937,
+        1944,
+        1946,
+        1948
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/queryview/?conn_id=postgres_default&sql=select+1",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/rest_api/api",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/variable/",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/api/experimental/dags/example_bash_operator/dag_runs",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/api/experimental/dags/example_bash_operator/paused",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/api/experimental/dags/example_bash_operator/tasks/runme_0",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/api/experimental/dags/example_trigger_target_dag/dag_runs",
+      "matching": true,
+      "intents": [
+        1937,
+        1944,
+        1946,
+        1948
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/api/experimental/latest_runs",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/api/experimental/pools",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/api/experimental/test",
+      "matching": true,
+      "intents": [
+        1937,
+        1946
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/api/v1/dags",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/object/graph",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/static/appbuilder",
+      "matching": true,
+      "intents": [
+        1937
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.20.20.10:8082",
+      "matching": false,
+      "intents": [
+        1937,
+        1939,
+        1944,
+        1946,
+        1948
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.0.6:8082",
+      "matching": false,
+      "intents": [
+        1937,
+        1939,
+        1944,
+        1946,
+        1948
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/admin/airflow/login",
+      "matching": false,
+      "intents": [
+        1937,
+        1946
+      ]
+    }
+  ],
+  "limitations": [
+    "Sensor health (packet drops, agent uptime) is not checked by this calculator."
+  ],
+  "inputs": {
+    "features.jsonl": "c4485a07639c0c95270e2763bcfdf93cbb2336a4afe31fdfbb9746b9809a1e4b",
+    "activity_times.jsonl": "d8b61ea00e6fe6142a38d29a087723127aba75f69fd371abbb7249bf4d183254",
+    "eve.json.gz": "31da9b9b9cde6f71928f81355051282dbd6808a6963d7ef2a20f9b9b4e39313f",
+    "wazuh.json.gz": "d15bbc3cba27add61f71534e9d90a34128dae6ab8049f0e744f20bb95ef70ae2"
+  }
+}

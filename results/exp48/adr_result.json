@@ -1,7 +1,7 @@
 {
   "schema": "adr.result.v2",
   "task_id": 48,
-  "generated_at_utc": "2026-11-30T12:40:19.622775+00:00",
+  "generated_at_utc": "2026-12-15T09:12:09.442705+00:00",
   "metric": "Intent-level Attack Detection Rate (observable-feature correlation)",
   "status": "complete",
   "ADR_percent": 100.0,
@@ -14,6 +14,7 @@
     "detected": 4,
     "excluded": 3
   },
+  "no_action_intents": [],
   "by_sensor": {
     "all_sensors": {
       "ADR_percent": 100.0,

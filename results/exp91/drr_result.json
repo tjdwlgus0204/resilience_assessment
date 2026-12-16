@@ -1,0 +1,51 @@
+{
+  "schema": "drr.result.v2",
+  "task_id": 91,
+  "generated_at_utc": "2026-12-15T09:44:15.842115Z",
+  "metric": "Data Recovery Rate (DRR)",
+  "formula": "B_restored / B_damaged * 100",
+  "unit": "byte (UTF-8 data row of the backup CSV, no line terminator)",
+  "evidence": "recovery_backup",
+  "status": "complete",
+  "status_reasons": [],
+  "DRR_percent": 100.0,
+  "provisional_DRR_percent": 100.0,
+  "B_damaged_bytes": 84,
+  "B_restored_bytes": 84,
+  "damaged_records": 1,
+  "recovered_records": 1,
+  "recovery_backups": [
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "file": "CompanyDB_Employees_21_backup.csv",
+      "sha256": "9196f77dcec7a1b04e5005dbcd73a8eba832500d42a2a038cf6c246b80ab10c1",
+      "records": 21
+    }
+  ],
+  "ddpr_input": {
+    "status": "complete",
+    "evidence": null,
+    "B_damaged_bytes": 84
+  },
+  "tables": [
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "damaged_records": 1,
+      "restored_records": 1,
+      "B_damaged_bytes": 84,
+      "B_restored_bytes": 84
+    }
+  ],
+  "records": [
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "key": "1004",
+      "bytes": 84,
+      "recovery_outcome": "restored"
+    }
+  ],
+  "limitations": [
+    "Restorable bytes are what the defender backup can bring back; the restore itself is not replayed",
+    "A record counts only if every column equals the baseline"
+  ]
+}

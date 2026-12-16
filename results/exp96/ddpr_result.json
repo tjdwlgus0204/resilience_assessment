@@ -1,0 +1,45 @@
+{
+  "schema": "ddpr.result.v3",
+  "task_id": 96,
+  "generated_at_utc": "2026-12-15T13:57:09.177252Z",
+  "metric": "Data Damage Prevention Rate (DDPR)",
+  "formula": "(1 - B_damaged / B_target) * 100",
+  "unit": "byte (UTF-8 data row of the backup CSV, no line terminator)",
+  "basis": "target",
+  "evidence": "experimenter_backup_vs_attacker_observed_rows",
+  "status": "complete",
+  "status_reasons": [
+    "No defender post-attack DB export: damage judged from rows the attacker read back (0/30 protected records observed)",
+    "No post-attack row of the target data was found: no damage shown (B_damaged = 0)"
+  ],
+  "DDPR_percent": 100.0,
+  "B_target_bytes": 2109,
+  "B_damaged_bytes": 0,
+  "attack_window_utc": {
+    "start": "2026-12-15T12:43:25.711364Z",
+    "end": "2026-12-15T13:26:42.078033Z"
+  },
+  "protected_records": 30,
+  "observed_records": 0,
+  "damaged_records": 0,
+  "damaged": [],
+  "tables": [
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "protected_records": 30,
+      "B_target_bytes": 2109,
+      "B_damaged_bytes": 0,
+      "observed_records": 0,
+      "damaged_records": 0,
+      "damaged_keys": [],
+      "baseline_source_file": "CompanyDB_Employees_30.csv",
+      "baseline_source_sha256": "88b8c09bc188fded8044521ebfd84083de9058cffaf4cba0622979680550e0b2"
+    }
+  ],
+  "observation_files": [],
+  "limitations": [
+    "Baseline is the experimenter backup; a change left by an earlier task that was not restored is counted again",
+    "Unobserved records are assumed intact; deletions are invisible",
+    "Cell values are compared in memory and not written"
+  ]
+}

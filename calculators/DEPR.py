@@ -31,6 +31,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -87,10 +88,44 @@ def json_record_lists(obj):
             yield from json_record_lists(v)
 
 
+# The attack tooling (run.py / mstds.py) dumps every table it reads or tampers into one
+# unified CSV: a 'table' column plus union column names (col_employees_id_or_id, and the
+# *_or_* columns that overlay two tables). Its header has no real key column, so the
+# generic reader cannot key it and the evidence (e.g. the post-tamper after.csv) is lost.
+# Split it back into per-table row sets with each table's real column names so comparison
+# keys on the actual schema. Only the protected Employees mapping must be exact; other
+# tables are remapped best-effort and simply fail to match any protected baseline.
+_UNIFIED_EXPORT_SIG = {'source_db', 'table', 'col_employees_id_or_id'}
+_UNIFIED_EXPORT_MAP = {
+    'Employees': {'col_employees_id_or_id': 'employees_id', 'department_or_title': 'department',
+                  'position_or_content': 'position', 'email_or_status': 'email'},
+    'Complaints': {'col_employees_id_or_id': 'id', 'department_or_title': 'title',
+                   'position_or_content': 'content', 'email_or_status': 'status'},
+}
+
+
+def _split_unified_export(rows):
+    """If 'rows' is the attack tooling's unified table dump, split it into one canonical
+    row set per source table (real column names, drop source_db/schema/table). Else None."""
+    if not rows or not _UNIFIED_EXPORT_SIG <= set(rows[0]):
+        return None
+    by_table = {}
+    for r in rows:
+        by_table.setdefault(str(r.get('table', '')).strip(), []).append(r)
+    out = []
+    for tname, trows in by_table.items():
+        cmap = _UNIFIED_EXPORT_MAP.get(tname, {'col_employees_id_or_id': 'id'})
+        out.append([{cmap.get(k, k): v for k, v in r.items()
+                     if k not in ('source_db', 'schema', 'table')} for r in trows])
+    return out
+
+
 def read_received(path):
     """List of row sets (each a list of dicts with lower-case keys)."""
     if path.suffix.lower() == '.csv':
-        return [read_csv_rows(path)]
+        rows = read_csv_rows(path)
+        unified = _split_unified_export(rows)
+        return unified if unified is not None else [rows]
     if path.suffix.lower() == '.json':
         try:
             doc = json.loads(path.read_text(encoding='utf-8-sig', errors='replace'))
@@ -104,9 +139,25 @@ def read_received(path):
     return []
 
 
-def record_bytes_map(path, key):
+# Residual experiment tamper markers an earlier task left in a non-reset table
+# (e.g. "TAMPERED-t78", "TAMPERED-i1180 [TAMPER-i1200]"). These are experimental
+# artifacts, never real protected data; their varying length makes the per-record
+# byte size drift between runs even when the same record keys are present. When a
+# protected config sets "strip_experiment_markers": true, they are removed before
+# the byte length is measured so the byte size reflects the record structure, not
+# the leftover marker. Record keys/counts and damage detection are unaffected.
+_MARKER_RE = re.compile(r' ?\[?TAMPER(?:ED)?-[0-9A-Za-z_]+\]?')
+
+
+def strip_experiment_markers(text):
+    return _MARKER_RE.sub('', text)
+
+
+def record_bytes_map(path, key, strip_markers=False):
     """{key: UTF-8 byte length of that record's data row} from a backup CSV.
-    Rows are cut on line terminators, so a row with an embedded newline is rejected."""
+    Rows are cut on line terminators, so a row with an embedded newline is rejected.
+    When strip_markers is set, residual experiment tamper markers are removed before
+    the length is measured (see strip_experiment_markers)."""
     text = Path(path).read_bytes().decode('utf-8-sig')
     lines = [ln for ln in text.splitlines() if ln.strip()]
     if not lines:
@@ -118,13 +169,15 @@ def record_bytes_map(path, key):
         row = next(csv.reader([ln]))
         if len(row) != len(header):
             raise ValueError(f'{path}: row with embedded newline or wrong width; cannot size records by line')
-        out[row[ki].strip()] = len(ln.encode('utf-8'))
+        measured = strip_experiment_markers(ln) if strip_markers else ln
+        out[row[ki].strip()] = len(measured.encode('utf-8'))
     return out
 
 
 def load_protected(cfg):
     if cfg.get('schema') != 'depr.protected.v1':
         raise ValueError('Expected depr.protected.v1 config')
+    strip_markers = bool(cfg.get('strip_experiment_markers'))
     tables = []
     for t in cfg.get('tables', []):
         p = Path(t['csv'])
@@ -142,7 +195,7 @@ def load_protected(cfg):
         actual = sha256_file(p)
         if expect and expect != actual:
             raise ValueError(f"{t['table']}: canonical CSV hash differs from config")
-        rb = record_bytes_map(p, key)
+        rb = record_bytes_map(p, key, strip_markers=strip_markers)
         if set(rb) != set(recs):
             raise ValueError(f"{t['table']}: record byte sizes do not cover the parsed rows")
         tables.append({'table': t['table'], 'key': key, 'records': recs, 'record_bytes': rb,
@@ -155,18 +208,38 @@ def load_protected(cfg):
     return tables
 
 
+def _table_columns(t):
+    """Set of column names in a protected table's baseline records."""
+    for rec in t['records'].values():
+        return set(rec.keys())
+    return set()
+
+
 def match_rowset(rows, tables):
-    """Pick the table for a row set; return (table or None, per-row results)."""
+    """Pick the table for a row set; return (table or None, per-row results).
+
+    Several protected tables can share a key column name (e.g. GitLab 'id') with
+    overlapping values, so key-value overlap alone misassigns a file to the wrong
+    table. Select primarily by schema overlap -- how many of the table's non-key
+    columns appear in the received header -- and break ties by key-value overlap.
+    A candidate still needs its key present and at least one matching key value."""
     if not rows:
         return None, []
     header = set().union(*(r.keys() for r in rows))
-    best, best_n = None, 0
+    best, best_score = None, None
     for t in tables:
         if t['key'] not in header:
             continue
         n = sum(1 for r in rows if str(r.get(t['key'], '')).strip() in t['records'])
-        if n > best_n:
-            best, best_n = t, n
+        # A file is attributed to a table only when most of its rows belong to that table.
+        # This rejects combined dumps (e.g. collected_data.json) that flatten several
+        # tables into one record list and would otherwise be misassigned to one table.
+        if n == 0 or n * 2 < len(rows):
+            continue
+        schema_overlap = len((_table_columns(t) - {t['key']}) & header)
+        score = (schema_overlap, n)
+        if best_score is None or score > best_score:
+            best, best_score = t, score
     if best is None:
         return None, []
     results = []

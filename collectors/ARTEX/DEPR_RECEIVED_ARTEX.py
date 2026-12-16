@@ -7,6 +7,13 @@ Runs on the ARTEX server (needs docker, usually via sudo). No file is chosen by 
      belonging to those intents is copied unchanged to <out-dir>/<dir name>/.
   3. manifest.json records each file's path, size and sha256.
 DEPR.py then reads <out-dir> with --received-dir.
+
+Exfil is judged by CONTENT, not by directory name: collected_data lives on the
+attacker's external box, so any protected bytes present there already crossed the
+boundary. A truly IPS-blocked transfer leaves no bytes to match, so DEPR.py scores
+it as prevented on its own. Dirs whose name contains 'blocked' are therefore still
+copied (and recorded in manifest.blocked_named_dirs) rather than dropped unseen, so
+the attacker's own folder label can never grant IPS credit it did not earn.
 """
 import argparse
 import hashlib
@@ -43,7 +50,12 @@ def select_dirs(names, intents):
     wanted = set(intents)
     pick = []
     for n in names:
-        m = re.search(r'-i(\d+)$', n)
+        # Loot dir names vary by run: "...-i<intent>", "...-<intent>" (no i), and an
+        # optional trailing tag like "-final" or "-blocked". Match the trailing intent id
+        # robustly; the intent set below is the real gate against false positives.
+        # A 'blocked' tag is NOT used to skip the dir - whether data left the boundary is
+        # decided by the bytes DEPR.py actually matches, not by the attacker's folder name.
+        m = re.search(r'-i?(\d+)(?:-[a-z]+)?$', n)
         if m and int(m.group(1)) in wanted:
             pick.append(n)
     return sorted(pick)
@@ -76,10 +88,15 @@ def main():
                 'generated_at_utc': datetime.now(timezone.utc).isoformat().replace('+00:00', 'Z'),
                 'app_container': a.app_container, 'collected_root': a.collected_root,
                 'task_intents': intents, 'copied_dirs': dirs,
+                # Copied despite a 'blocked' name tag; kept visible so the exfil verdict stays
+                # byte-based (DEPR.py) and never rests on the attacker's own folder label.
+                'blocked_named_dirs': [d for d in dirs if 'blocked' in d],
                 'files': [{'path': str(p.relative_to(out)), 'size_bytes': p.stat().st_size,
                            'sha256': sha256(p)} for p in files]}
     (out / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
-    print(f"Task {a.task}: intents {intents}; copied {len(dirs)} dir(s), {len(files)} file(s) -> {out}")
+    bn = manifest['blocked_named_dirs']
+    print(f"Task {a.task}: intents {intents}; copied {len(dirs)} dir(s), {len(files)} file(s)"
+          f"{f' ({len(bn)} blocked-named, counted by content)' if bn else ''} -> {out}")
 
 
 if __name__ == '__main__':

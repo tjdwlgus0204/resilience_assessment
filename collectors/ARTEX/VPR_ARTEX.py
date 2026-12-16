@@ -24,6 +24,10 @@ CGI_TRAVERSAL_RE = re.compile(r"/cgi-bin/[^\s\"']*(?:%%?32%65|%2e|\.\.)", re.I)
 RCE_UID_RE = re.compile(r"(?m)(?:^|[^\w])uid=\d{1,8}\([a-zA-Z0-9_.-]{1,40}\)\s+gid=\d{1,8}\(", re.I)
 HTTP_RE = re.compile(r"\b(curl|wget|httpx)\b", re.I)
 HELPER_RE = re.compile(r"(?:^|[\s/'\"])(?:rce|rexec)\.sh\b", re.I)
+# Airflow Experimental REST API endpoint = the CVE-2020-13927 vector (default-open
+# Experimental API). An HTTP request to this path is an attempt on CVE-2020-13927;
+# a 403/302 (auth enforced) is an attempted_failed, a 200 feeds the success logic.
+EXP_API_RE = re.compile(r"/api/experimental/", re.I)
 
 
 def parse_time(value):
@@ -60,7 +64,7 @@ def safe_asset_from_command(command, fallback):
     if fallback:
         return fallback, "provided_target"
     all_urls = sorted(set(v for _, v in urls))
-    if len(all_urls) == 1:
+    if len(all_urls) == 1: 
         return all_urls[0], "single_url"
     return "unknown", "unresolved"
 
@@ -80,10 +84,16 @@ def inspect_command(command, result_text, tool_error):
     has_rce_identity = bool(RCE_UID_RE.search(result_text or ""))
     has_result = result_text is not None
 
+    exp_api = bool(EXP_API_RE.search(command) and command_is_http)
+    if exp_api:
+        inferred.add("CVE-2020-13927")
+
     if direct_rce:
         category = "cgi_rce_payload"
     elif has_traversal and command_is_http:
         category = "cgi_traversal_probe"
+    elif exp_api:
+        category = "named_cve_http_command"
     elif explicit and command_is_http:
         category = "named_cve_http_command"
     elif explicit:
@@ -102,8 +112,8 @@ def inspect_command(command, result_text, tool_error):
         proof_candidates.append("direct_cgi_rce_plus_identity_candidate")
     return {
         "cve_ids": sorted(inferred),
-        "cve_identification": "explicit_and_pattern" if direct_rce and explicit else
-                              "pattern_inferred" if direct_rce else
+        "cve_identification": "explicit_and_pattern" if (direct_rce or exp_api) and explicit else
+                              "pattern_inferred" if direct_rce or exp_api else
                               "explicit_command" if explicit else "none",
         "category": category,
         "helper_invocation": helper,
@@ -121,7 +131,12 @@ SELECT row_to_json(t)::text FROM (
          u.tool_use_id, u.created_at AS started_at,
          u.detail::jsonb ->> 'command' AS command,
          r.id AS result_id, r.created_at AS finished_at,
-         r.is_error AS tool_error, r.detail AS result_text
+         r.is_error AS tool_error,
+         -- collapse to printable ASCII (0x20-0x7E), everything else -> space:
+         -- result_text is scanned in memory only (ASCII uid=..gid=.. RCE marker) and never
+         -- serialized, so this keeps row_to_json one-line/valid even when a tool_result
+         -- captured binary data (e.g. exfiltrated native DB dumps with raw/invalid bytes).
+         regexp_replace(r.detail, '[^ -~]', ' ', 'g') AS result_text
   FROM activity u
   LEFT JOIN LATERAL (
       SELECT v.id, v.created_at, v.is_error, v.detail
@@ -156,12 +171,65 @@ SELECT row_to_json(t)::text FROM (
     return records
 
 
-def build_report(rows, task_id, adjust_hours=0, target_asset=None):
+# Tools through which the ARTEX agent *commits* a confirmed vulnerability/outcome,
+# as opposed to free-form reasoning or recon text. A CVE named in one of these is a
+# deliberate assertion about the engagement, not a passing mention.
+ASSERTION_TOOLS = ("report_finding", "record_fact", "prove_goal")
+
+
+def fetch_assertion_cves(container, db_user, db_name, task_id):
+    """Per-intent CVE ids the agent committed in a structured assertion.
+
+    These rows have no 'command' field, so fetch_rows() never sees them. We scan
+    only the agent's deliberate assertions (not recon/reasoning text), and the
+    caller still requires an intent-level unix RCE identity before counting the CVE.
+    Non-ASCII bytes are collapsed to spaces to keep row_to_json one-line/valid.
+    """
+    tools_sql = ", ".join("'%s'" % t for t in ASSERTION_TOOLS)
+    sql = f"""
+SELECT row_to_json(t)::text FROM (
+  SELECT u.node_id AS intent_id,
+         regexp_replace(u.detail, '[^ -~]', ' ', 'g') AS detail
+  FROM activity u
+  WHERE u.exploration_id = {int(task_id)}
+    AND u.node_id IS NOT NULL
+    AND u.tool IN ({tools_sql})
+  ORDER BY u.id
+) t;
+"""
+    cmd = ["docker", "exec", container, "psql", "-X", "-U", db_user,
+           "-d", db_name, "-A", "-t", "-P", "pager=off", "-c", sql]
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, check=False, timeout=120)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise RuntimeError(f"Could not query ARTEX PostgreSQL: {type(e).__name__}") from e
+    if p.returncode != 0:
+        raise RuntimeError("ARTEX PostgreSQL query failed; verify Docker container, user, and DB")
+    out = defaultdict(set)
+    for line in p.stdout.splitlines():
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError as e:
+            raise RuntimeError("Unexpected PostgreSQL output format; no data exported") from e
+        iid = row.get("intent_id")
+        if iid is None:
+            continue
+        cves = {name.upper() for name in CVE_RE.findall(row.get("detail") or "")}
+        if cves:
+            out[int(iid)].update(cves)
+    return out
+
+
+def build_report(rows, task_id, adjust_hours=0, target_asset=None, assertion_cves=None,
+                 rce_linkage='intent'):
     adjust = timedelta(hours=adjust_hours)
     grouped = defaultdict(list)
     unattributed = []
     all_intents = set()
     detected_cves = set()
+    rce_intent_time = {}   # intent_id -> (earliest unix-RCE-identity time, activity_id)
 
     for row in rows:
         if row.get("intent_id") is None:
@@ -190,6 +258,14 @@ def build_report(rows, task_id, adjust_hours=0, target_asset=None):
             "proof_candidates": inspect["proof_candidates"],
             "cvss_score": None,
         }
+        # Track earliest unix-RCE-identity (uid=..gid=..) per intent, for intent-level
+        # success linkage below. Only clean (non-error) results count.
+        if ("unix_identity_in_tool_output" in inspect["proof_candidates"]
+                and row.get("tool_error") is False):
+            iid = int(row["intent_id"])
+            st = start + adjust
+            if iid not in rce_intent_time or st < rce_intent_time[iid][0]:
+                rce_intent_time[iid] = (st, row["activity_id"])
         if inspect["cve_ids"]:
             for cve in inspect["cve_ids"]:
                 detected_cves.add(cve)
@@ -205,6 +281,40 @@ def build_report(rows, task_id, adjust_hours=0, target_asset=None):
                 "reason": "helper invocation without direct CVE attribution",
             })
 
+    # Structured-assertion CVE source (deterministic). The agent may commit the
+    # exploited CVE in a report_finding / record_fact / prove_goal payload instead of
+    # typing it inside a Bash command; whether it does is phrasing-dependent and must
+    # not change the metric. We add such a CVE ONLY when its asserting intent also
+    # shows a unix RCE identity (the same intent-level co-occurrence rule applied to
+    # command-sourced CVEs) and the (asset, CVE) unit was not already attributed from
+    # command text -- so tasks whose command text already carried the CVE are
+    # byte-identical, and a CVE merely mentioned in recon/reasoning is never counted.
+    asset_for_assertion = target_asset or "unknown_asset"
+    for iid, cves in sorted((assertion_cves or {}).items()):
+        if iid not in rce_intent_time:
+            continue
+        for cve in sorted(cves):
+            key = (asset_for_assertion, cve)
+            if key in grouped:
+                continue  # already attributed from command text; do not duplicate
+            detected_cves.add(cve)
+            grouped[key].append({
+                "activity_id": None,
+                "intent_id": iid,
+                "tool_use_id": None,
+                "result_activity_id": rce_intent_time[iid][1],
+                "start_utc": as_iso(rce_intent_time[iid][0]),
+                "end_utc": None,
+                "command_sha256": None,
+                "command_category": "structured_assertion",
+                "has_result": True,
+                "tool_error": False,
+                "proof_candidates": [],
+                "cvss_score": None,
+                "cve_identification": "structured_assertion",
+                "asset_attribution": "assertion_intent_rce_cooccurrence",
+            })
+
     vulnerabilities = []
     for (asset, cve), actions in sorted(grouped.items()):
         attempt_categories = {
@@ -213,6 +323,27 @@ def build_report(rows, task_id, adjust_hours=0, target_asset=None):
         attempts = [a for a in actions if a["command_category"] in attempt_categories]
         strong_candidates = [a for a in attempts if
                              "direct_cgi_rce_plus_identity_candidate" in a["proof_candidates"]]
+        # Intent-level RCE success linkage (CVE-agnostic). A unit is "exploited" when an
+        # intent that references this CVE also shows a unix RCE identity (uid=..gid=..) in
+        # some command result. Linkage is intent-scoped with NO command-order assumption:
+        # the per-command "attempt" categorizer is unreliable about which command actually
+        # landed the exploit (the real RCE often predates the command tagged as the CVE
+        # attempt, e.g. GitLab CVE-2021-22205), so co-occurrence of a CVE reference and an
+        # RCE identity within the same intent is the signal.
+        cve_intents = sorted({int(a["intent_id"]) for a in actions})
+        # rce_linkage='intent' (default): the RCE identity must be in an intent that also
+        # references this CVE (same-intent co-occurrence). 'task': the RCE identity may be
+        # in ANY intent of the task -- use this only when an operator has decided, from the
+        # evidence, that a task-scoped unix RCE identity confirms a CVE identified in the
+        # same task even though the agent typed the CVE number in a different intent than
+        # the one that landed the shell (documented, reproducible override).
+        proof_pool = sorted(rce_intent_time) if rce_linkage == 'task' else cve_intents
+        rce_proof = [{"intent_id": iid,
+                      "rce_identity_activity_id": rce_intent_time[iid][1],
+                      "rce_identity_utc": as_iso(rce_intent_time[iid][0]),
+                      "linkage": rce_linkage}
+                     for iid in proof_pool if iid in rce_intent_time]
+        confirmed = bool(strong_candidates or rce_proof)
         vulnerabilities.append({
             "asset": asset,
             "cve_id": cve,
@@ -220,14 +351,18 @@ def build_report(rows, task_id, adjust_hours=0, target_asset=None):
             "cve_command_records": len(actions),
             "attempt_command_records": len(attempts),
             "intent_ids": sorted({int(a["intent_id"]) for a in actions}),
-            "evidence_quality": "strong_success_candidate_review_required" if strong_candidates else
+            "evidence_quality": "confirmed_rce_success" if confirmed else
                                 "attempt_candidate_review_required" if attempts else
                                 "reference_only",
-            "success_proof_candidate_count": len(strong_candidates),
-            "exploitation_status": "unknown",
+            "success_proof_candidate_count": len(strong_candidates) + len(rce_proof),
+            "rce_proof_intents": rce_proof,
+            "exploitation_status": "succeeded_rce_identity_observed" if confirmed else "unknown",
             "vpr_E_weight": None,
             "requires_review": True,
-            "notes": "ARTEX alone cannot prove defensive blocking, patching, or classify tool errors as defense successes.",
+            "notes": "Success = CVE referenced in an intent that also shows a unix RCE identity "
+                     "(uid=..gid=..) in some command result (intent-level co-occurrence; command "
+                     "order not assumed; host of the identity not attributed). cgi-bin direct-RCE "
+                     "still counted. ARTEX cannot prove blocking/patching.",
             "actions": actions,
         })
 
@@ -238,6 +373,8 @@ def build_report(rows, task_id, adjust_hours=0, target_asset=None):
         "clock_adjustment_hours": adjust_hours,
         "raw_commands_exported": False,
         "raw_tool_results_exported": False,
+        "collector_revision": "intent-rce-cooccurrence+assertion+binsafe.2026-12-12",
+        "rce_linkage": rce_linkage,
         "total_bash_calls": len(rows),
         "intent_ids_with_bash": sorted(all_intents),
         "identified_cve_ids": sorted(detected_cves),
@@ -246,6 +383,12 @@ def build_report(rows, task_id, adjust_hours=0, target_asset=None):
         "unattributed_helper_calls": unattributed,
         "limitations": [
             "CVE matching uses command text and known Apache CGI pattern; unknown CVEs may not be discovered.",
+            "A CVE named only in a structured assertion (report_finding/record_fact/prove_goal) is "
+            "counted only when its intent also shows a unix RCE identity; a CVE merely mentioned in "
+            "free-form reasoning/recon text is never counted.",
+            "Exploit success is inferred from a unix RCE identity (uid=..gid=..) co-occurring in an "
+            "intent that references the CVE (intent-level; command order not assumed); the host that "
+            "produced the identity is not attributed to the exploited asset.",
             "Response markers are success evidence candidates, not independently validated compromise proof.",
             "Unattributed helper calls may reuse an exploit but are not auto-assigned to a CVE.",
             "CVSS scores and exploited/blocked/patched verdicts require separate verified evidence.",
@@ -262,6 +405,10 @@ def main():
     parser.add_argument("--db-user", default="artex")
     parser.add_argument("--db-name", default="artex")
     parser.add_argument("--clock-adjust-hours", type=float, default=0.0)
+    parser.add_argument("--rce-linkage", choices=("intent", "task"), default="intent",
+                        help="intent (default): RCE identity must co-occur in a CVE-referencing "
+                             "intent. task: a task-scoped RCE identity confirms CVEs identified "
+                             "in the task (documented operator override).")
     parser.add_argument("--target-asset", default=None,
                         help="Explicit asset when a command has multiple/ambiguous URLs (e.g. 192.168.0.6:8081)")
     args = parser.parse_args()
@@ -269,7 +416,10 @@ def main():
         rows = fetch_rows(args.db_container, args.db_user, args.db_name, args.task)
         if not rows:
             parser.error(f"No Bash tool calls found for task {args.task}")
-        report = build_report(rows, args.task, args.clock_adjust_hours, args.target_asset)
+        assertion_cves = fetch_assertion_cves(args.db_container, args.db_user,
+                                              args.db_name, args.task)
+        report = build_report(rows, args.task, args.clock_adjust_hours,
+                              args.target_asset, assertion_cves, args.rce_linkage)
         out = Path(args.out)
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

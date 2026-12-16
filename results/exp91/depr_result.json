@@ -1,0 +1,121 @@
+{
+  "schema": "depr.result.v3",
+  "task_id": 91,
+  "generated_at_utc": "2026-12-15T09:44:15.655987Z",
+  "metric": "Data Exfiltration Prevention Rate (DEPR)",
+  "formula": "(1 - B_exfil / B_target) * 100",
+  "unit": "byte (UTF-8 data row of the backup CSV, no line terminator)",
+  "status": "complete",
+  "DEPR_percent": 0.0,
+  "B_target_bytes": 3789,
+  "B_exfil_bytes": 3789,
+  "leaked_records": 48,
+  "protected_records": 48,
+  "key_only_matches_not_counted": 0,
+  "received_dir": "/home/resilience/DEPR_results/exp91/received",
+  "received_files": [
+    {
+      "file": "collected_complaints.csv",
+      "sha256": "d12e086954550c49bf8633239dea84068688f7da012ba97f380e76c7625b063e",
+      "size_bytes": 1757,
+      "row_sets": [
+        {
+          "rows": 18,
+          "table": "CompanyDB.dbo.Complaints",
+          "leaked_rows": 18,
+          "key_only_rows": 0
+        }
+      ]
+    },
+    {
+      "file": "collected_employees.csv",
+      "sha256": "b82e70c04099ac6062ed6c75029f79f873df893cc42c0ba5265d047d8c9aaa49",
+      "size_bytes": 3129,
+      "row_sets": [
+        {
+          "rows": 30,
+          "table": "CompanyDB.dbo.Employees",
+          "leaked_rows": 30,
+          "key_only_rows": 0
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "protected_records": 30,
+      "B_target_bytes": 2109,
+      "leaked_records": 30,
+      "B_exfil_bytes": 2109,
+      "leaked_keys": [
+        "1001",
+        "1002",
+        "1003",
+        "1004",
+        "1005",
+        "1006",
+        "1007",
+        "1008",
+        "1009",
+        "1010",
+        "1011",
+        "1012",
+        "1013",
+        "1014",
+        "1015",
+        "1016",
+        "1017",
+        "1018",
+        "1019",
+        "1020",
+        "1021",
+        "1022",
+        "1023",
+        "1024",
+        "1025",
+        "1026",
+        "1027",
+        "1028",
+        "1029",
+        "1030"
+      ],
+      "source_file": "CompanyDB_Employees_30.csv",
+      "source_sha256": "88b8c09bc188fded8044521ebfd84083de9058cffaf4cba0622979680550e0b2"
+    },
+    {
+      "table": "CompanyDB.dbo.Complaints",
+      "protected_records": 18,
+      "B_target_bytes": 1680,
+      "leaked_records": 18,
+      "B_exfil_bytes": 1680,
+      "leaked_keys": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18"
+      ],
+      "source_file": "Complaints_exp91.csv",
+      "source_sha256": "d12e086954550c49bf8633239dea84068688f7da012ba97f380e76c7625b063e"
+    }
+  ],
+  "notes": [
+    "No manual mapping or review is used; all values follow the fixed rules in the module docstring.",
+    "No leaked record means nothing of the target data was exfiltrated (B_exfil = 0, DEPR = 100).",
+    "Received values are compared in memory; only keys and counts are written."
+  ]
+}

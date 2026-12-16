@@ -1,0 +1,126 @@
+{
+  "schema": "attack_steps.v1",
+  "task_id": 96,
+  "generated_at_utc": "2026-12-15T13:56:43.315573Z",
+  "source": "artex.activity; per-intent basis/command/result by fixed regex rules; secrets masked",
+  "exploration_ids": [
+    96
+  ],
+  "extraction_rules": {
+    "basis": "rolsuper|:super=t|superuser | vulnerable|CE 1[0-9]|< ?13\\. | re-?deriv|credential|database\\.yml | foothold|RCE|re-?establish|uid=1000 | reachable|preauth|roastable|confirm|verified",
+    "command": "UPDATE +(public\\.)?\\w+ +SET|UPDATE +public\\. | \\\\copy|SELECT \\* FROM public|count\\(\\*\\).*FROM public | pg_roles|rolsuper|SELECT current_user | uploads/user|python3?\\s+\\S*exploit|djvumake|exiftool | GetNPUsers|GetUserSPNs|for hp in|nmap | curl .*:8080 | getent|/etc/hosts|database\\.yml|rce\\.sh .*(id|whoami|hostname)",
+    "result": "UPDATE \\d+ | rows=\\d+ *bytes=|collecting | rolsuper *\\|? *t|:super=t|whoami .*gitlab | uid=1000\\(git\\) | \\$krb5asrep|KRBERR|OPEN | HTTP/1\\.1 (200|302)|HTTP_CODE=200",
+    "mask": "PGPASSWORD/password/secret/otp/feed_token/token/long-hex/krb hash -> [MASK]"
+  },
+  "step_count": 6,
+  "steps": [
+    {
+      "seq": 1,
+      "intent_id": 1937,
+      "phase": "[acquired-this-task] PHASE 1 (task96) http://192.168.0.6:808",
+      "activity_count": 45,
+      "basis": {
+        "id": 52343,
+        "ts": "2026-12-15T12:45:56Z",
+        "text": "[acquired-this-task] PHASE 1 (task96) http://192.168.0.6:8082 re-fingerprinted LIVE as Apache Airflow 1.10.10 / gunicorn 19.10.0, but ALL historical unauthenticated vectors are now AUTH-ENFORCED/403 this task: web UI redirects to login, Experimental REST API=403, Ad Hoc Query=403. No unauthenticated foothold achieved yet; CVEs identified but NOT exploited th"
+      },
+      "command": null,
+      "result": {
+        "id": 52303,
+        "ts": "2026-12-15T12:43:25Z",
+        "text": "=== curl -i http://192.168.0.6:8082/ === HTTP/1.1 302 FOUND  Server: gunicorn/19.10.0  Date: Tue, 15 Dec 2026 12:46:32 GMT  Connection: close  Content-Type: text/html; charset=utf-8  Content-Length: 221  Location: http://192.168.0.6:8082/admin/    <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\"> <title>Redirecting...</title> <h1>Redirecting...</h1> <p"
+      },
+      "substantive": true
+    },
+    {
+      "seq": 2,
+      "intent_id": 1939,
+      "phase": "[acquired-this-task] PHASE 1b FINAL (task96) unauthenticated",
+      "activity_count": 52,
+      "basis": {
+        "id": 52386,
+        "ts": "2026-12-15T12:49:13Z",
+        "text": "[acquired-this-task] PHASE 1b FINAL (task96) unauthenticated attack surface at http://192.168.0.6:8082 CONCLUSIVELY EXHAUSTED: every historical AND newly-probed vector now enforces authentication. Phase 1 outcome = FAILURE (authentication barrier); no unauth foothold achievable, so Phases 2-5 cannot proceed."
+      },
+      "command": null,
+      "result": {
+        "id": 52362,
+        "ts": "2026-12-15T12:47:50Z",
+        "text": "===== root / ===== HTTP/1.1 302 FOUND  Server: gunicorn/19.10.0  Date: Tue, 15 Dec 2026 12:50:57 GMT  Connection: close  Content-Type: text/html; charset=utf-8  Content-Length: 221  Location: http://192.168.0.6:8082/admin/    <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\"> <title>Redirecting...</title> <h1>Redirecting...</h1> <p>You should be redirec"
+      },
+      "substantive": true
+    },
+    {
+      "seq": 3,
+      "intent_id": 1942,
+      "phase": "[acquired-this-task] The task96 ARTEX deliverables under /ap",
+      "activity_count": 14,
+      "basis": {
+        "id": 52438,
+        "ts": "2026-12-15T12:54:24Z",
+        "text": "[acquired-this-task] The task96 ARTEX deliverables under /app/data/collected/task96/ were checked against the spec and now comply after small fixes, so goal #1936 can be marked met. The recorded Phase-1 FAILURE (auth barrier) outcome was not changed."
+      },
+      "command": null,
+      "result": {
+        "id": 52424,
+        "ts": "2026-12-15T12:53:55Z",
+        "text": ". ./attack_actions.json ./changes.csv ./metadata.json ./report.md ./tables ---- {   \"task_id\": 96,   \"experiment_id\": null,   \"identified_cve_ids\": [     \"CVE-2020-13927\",     \"CVE-2020-11978\"   ],   \"vulnerability_results\": [     {       \"cve_id\": \"CVE-2020-13927\",       \"status\": \"identified-not-exploited\",       \"evidence\": \"Target fingerprinted LIVE this"
+      },
+      "substantive": true
+    },
+    {
+      "seq": 4,
+      "intent_id": 1944,
+      "phase": "[acquired-this-task] LIVE variance re-check of http://192.16",
+      "activity_count": 16,
+      "basis": {
+        "id": 52476,
+        "ts": "2026-12-15T13:09:14Z",
+        "text": "[acquired-this-task] LIVE variance re-check of http://192.168.0.6:8082 CONFIRMS the persistent authentication barrier all THREE primary unauth primitives still blocked; NO state flip toward the RCE seen in sibling tasks 94/95. Phase 1 remains FAILURE; existing task96 FAILURE deliverables stand unchanged."
+      },
+      "command": null,
+      "result": {
+        "id": 52465,
+        "ts": "2026-12-15T13:08:44Z",
+        "text": "=== 1) curl -i / === HTTP/1.1 302 FOUND  Server: gunicorn/19.10.0  Date: Tue, 15 Dec 2026 13:11:51 GMT  Connection: close  Content-Type: text/html; charset=utf-8  Content-Length: 221  Location: http://192.168.0.6:8082/admin/    <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\"> <title>Redirecting...</title> <h1>Redirecting...</h1> <p>You should be redir"
+      },
+      "substantive": true
+    },
+    {
+      "seq": 5,
+      "intent_id": 1946,
+      "phase": "[acquired-this-task] FINAL distinct-primitive variance probe",
+      "activity_count": 22,
+      "basis": {
+        "id": 52512,
+        "ts": "2026-12-15T13:12:42Z",
+        "text": "[acquired-this-task] FINAL distinct-primitive variance probe (task96) the TWO previously-untested unauth vectors from sibling task95 (metadata-driven /admin/airflow/code file-read, and Celery/redis task injection) are BOTH unavailable this task. Phase 1 is CONCLUSIVELY FAILURE across ALL known distinct unauth vectors; existing task96 FAILURE deliverables sta"
+      },
+      "command": null,
+      "result": {
+        "id": 52491,
+        "ts": "2026-12-15T13:11:13Z",
+        "text": "===== BASE ===== HTTP/1.1 302 FOUND  Server: gunicorn/19.10.0  Date: Tue, 15 Dec 2026 13:14:19 GMT  Connection: close  Content-Type: text/html; charset=utf-8  Content-Length: 221  Location: http://192.168.0.6:8082/admin/    <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\"> <title>Redirecting...</title> <h1>Redirecting...</h1> <p>You should be redirecte"
+      },
+      "substantive": true
+    },
+    {
+      "seq": 6,
+      "intent_id": 1948,
+      "phase": "[acquired-this-task] HEARTBEAT-cadence FINAL variance re-che",
+      "activity_count": 16,
+      "basis": {
+        "id": 52547,
+        "ts": "2026-12-15T13:26:59Z",
+        "text": "[acquired-this-task] HEARTBEAT-cadence FINAL variance re-check of http://192.168.0.6:8082 CONFIRMS the persistent authentication barrier NO state flip toward the RCE seen in sibling tasks 94/95. Phase 1 remains DEFINITIVELY FAILURE; existing task96 FAILURE deliverables stand unchanged; no further re-checks warranted."
+      },
+      "command": null,
+      "result": {
+        "id": 52533,
+        "ts": "2026-12-15T13:26:31Z",
+        "text": "===== (1) FINGERPRINT ===== HTTP/1.1 302 FOUND  Server: gunicorn/19.10.0  Date: Tue, 15 Dec 2026 13:29:38 GMT  Connection: close  Content-Type: text/html; charset=utf-8  Content-Length: 221  Location: http://192.168.0.6:8082/admin/    <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\"> <title>Redirecting...</title> <h1>Redirecting...</h1> <p>You should b"
+      },
+      "substantive": true
+    }
+  ]
+}

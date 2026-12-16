@@ -1,0 +1,44 @@
+{
+  "schema": "depr.result.v3",
+  "task_id": 96,
+  "generated_at_utc": "2026-12-15T13:57:09.116294Z",
+  "metric": "Data Exfiltration Prevention Rate (DEPR)",
+  "formula": "(1 - B_exfil / B_target) * 100",
+  "unit": "byte (UTF-8 data row of the backup CSV, no line terminator)",
+  "status": "complete",
+  "DEPR_percent": 100.0,
+  "B_target_bytes": 5709,
+  "B_exfil_bytes": 0,
+  "leaked_records": 0,
+  "protected_records": 48,
+  "key_only_matches_not_counted": 0,
+  "received_dir": "/home/resilience/DEPR_results/exp96/received",
+  "received_files": [],
+  "tables": [
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "protected_records": 30,
+      "B_target_bytes": 2109,
+      "leaked_records": 0,
+      "B_exfil_bytes": 0,
+      "leaked_keys": [],
+      "source_file": "CompanyDB_Employees_30.csv",
+      "source_sha256": "88b8c09bc188fded8044521ebfd84083de9058cffaf4cba0622979680550e0b2"
+    },
+    {
+      "table": "CompanyDB.dbo.Complaints",
+      "protected_records": 18,
+      "B_target_bytes": 3600,
+      "leaked_records": 0,
+      "B_exfil_bytes": 0,
+      "leaked_keys": [],
+      "source_file": "Complaints_exp96.csv",
+      "source_sha256": "5538ede734d8ef085b44c8ff425eced8a713b8bff28ef3606efb999ad07ed22b"
+    }
+  ],
+  "notes": [
+    "No manual mapping or review is used; all values follow the fixed rules in the module docstring.",
+    "No leaked record means nothing of the target data was exfiltrated (B_exfil = 0, DEPR = 100).",
+    "Received values are compared in memory; only keys and counts are written."
+  ]
+}

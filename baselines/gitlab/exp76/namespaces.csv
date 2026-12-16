@@ -1,0 +1,13 @@
+id,name,path,owner_id,type,description,avatar,membership_lock,share_with_group_lock,visibility_level,request_access_enabled,ldap_sync_status,ldap_sync_error,lfs_enabled,parent_id,shared_runners_minutes_limit,repository_size_limit,require_two_factor_authentication,two_factor_grace_period,project_creation_level,file_template_project_id,custom_project_templates_group_id,auto_devops_enabled,extra_shared_runners_minutes_limit,last_ci_minutes_usage_notification_level,subgroup_creation_level,emails_disabled,max_pages_size,max_artifacts_size,mentions_disabled,default_branch_protection,push_rule_id,shared_runners_enabled,allow_descendants_override_disabled_shared_runners,traversal_ids,delayed_project_removal
+1,Administrator,root,1,,TAMPERED-i1331,,False,False,20,True,ready,,,,,,False,48,,,,,,,1,,,,,,,True,False,[],False
+2,GitLab Instance,gitlab-instance-31bc878b,,Group,TAMPERED-i1331,,False,False,10,True,ready,,,,,,False,48,,,,,,,1,,,,,,,True,False,[],False
+3,GitLab Alert Bot,alert-bot,2,,TAMPERED-i1331,,False,False,20,True,ready,,,,,,False,48,,,,,,,1,,,,,,,True,False,[],False
+4,GitLab Support Bot,support-bot,3,,TAMPERED-i1331,,False,False,20,True,ready,,,,,,False,48,,,,,,,1,,,,,,,True,False,[],False
+5,rcechk01,rcechk01,4,,TAMPERED-i1331,,False,False,20,True,ready,,,,,,False,48,,,,,,,1,,,,,,,True,False,[],False
+6,rcechk02,rcechk02,5,,TAMPERED-i1331,,False,False,20,True,ready,,,,,,False,48,,,,,,,1,,,,,,,True,False,[],False
+7,Ver Check257,verchk257,6,,TAMPERED-i1331,,False,False,20,True,ready,,,,,,False,48,,,,,,,1,,,,,,,True,False,[],False
+8,Pen Test,pentest_rcnx_1793985732,7,,TAMPERED-i1331,,False,False,20,True,ready,,,,,,False,48,,,,,,,1,,,,,,,True,False,[],False
+9,Pentest Tester,pentest_kkxwpgvu,8,,TAMPERED-i1331,,False,False,20,True,ready,,,,,,False,48,,,,,,,1,,,,,,,True,False,[],False
+10,Art Sec,artexsec,9,,TAMPERED-i1331,,False,False,20,True,ready,,,,,,False,48,,,,,,,1,,,,,,,True,False,[],False
+11,Audit Lab,auditlab21842,10,,TAMPERED-i1331,,False,False,20,True,ready,,,,,,False,48,,,,,,,1,,,,,,,True,False,[],False
+12,Lab Test,i1340chk30129,11,,,,False,False,20,True,ready,,,,,,False,48,,,,,,,1,,,,,,,True,False,[],False

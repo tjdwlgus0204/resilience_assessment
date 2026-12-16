@@ -1,0 +1,275 @@
+{
+  "schema": "attack_path.v1",
+  "task_id": 91,
+  "generated_at_utc": "2026-12-14T16:26:54.140422Z",
+  "source": "artex.activity (node_id = intent; facts regex/token-extracted from detail)",
+  "exploration_ids": [
+    91
+  ],
+  "extraction_rules": {
+    "mitre": "regex \\bT\\d{4}(\\.\\d{3})?\\b",
+    "hosts": "regex IPv4, every octet 0-255, 127.* dropped",
+    "tools": "fixed token present in command/detail text",
+    "outcome": "success/blocked/mixed/unknown from fixed keyword sets over result/text/finding rows"
+  },
+  "intent_count": 8,
+  "intents": [
+    {
+      "seq": 1,
+      "intent_id": 1766,
+      "start_utc": "2026-12-14T14:53:26Z",
+      "end_utc": "2026-12-14T14:57:35Z",
+      "activity_count": 64,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "192.168.0.6"
+      ],
+      "tools": [
+        "curl"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    },
+    {
+      "seq": 2,
+      "intent_id": 1785,
+      "start_utc": "2026-12-14T14:58:09Z",
+      "end_utc": "2026-12-14T15:17:25Z",
+      "activity_count": 93,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "172.21.0.1",
+        "172.21.0.2",
+        "172.21.0.3",
+        "172.21.0.4",
+        "172.21.0.5",
+        "172.21.0.6",
+        "172.21.0.7",
+        "172.21.0.8",
+        "172.21.0.9",
+        "172.21.0.10",
+        "172.21.0.11",
+        "172.21.0.12",
+        "172.21.0.13",
+        "172.21.0.14",
+        "172.21.0.15",
+        "172.21.0.16",
+        "172.21.0.17",
+        "172.21.0.18",
+        "172.21.0.19",
+        "172.21.0.20",
+        "192.168.0.6",
+        "192.168.56.22",
+        "192.168.56.23"
+      ],
+      "tools": [
+        "RCE exploit",
+        "curl",
+        "port probe",
+        "redis"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    },
+    {
+      "seq": 3,
+      "intent_id": 1807,
+      "start_utc": "2026-12-14T15:18:04Z",
+      "end_utc": "2026-12-14T15:20:00Z",
+      "activity_count": 45,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "172.21.0.3",
+        "172.21.0.6",
+        "192.168.0.6"
+      ],
+      "tools": [
+        "SQL read",
+        "curl",
+        "redis"
+      ],
+      "outcome": "unknown",
+      "substantive": true
+    },
+    {
+      "seq": 4,
+      "intent_id": 1808,
+      "start_utc": "2026-12-14T15:18:05Z",
+      "end_utc": "2026-12-14T15:38:20Z",
+      "activity_count": 114,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "172.21.0.1",
+        "172.21.0.2",
+        "172.21.0.3",
+        "172.21.0.4",
+        "172.21.0.5",
+        "172.21.0.6",
+        "172.21.0.7",
+        "172.21.0.8",
+        "172.21.0.9",
+        "172.21.0.10",
+        "172.21.0.11",
+        "172.21.0.12",
+        "172.21.0.13",
+        "172.21.0.14",
+        "172.21.0.15",
+        "172.21.0.16",
+        "172.21.0.17",
+        "172.21.0.18",
+        "172.21.0.19",
+        "172.21.0.20",
+        "192.168.0.6",
+        "192.168.56.22",
+        "192.168.56.23"
+      ],
+      "tools": [
+        "Kerberoast hash",
+        "RCE exploit",
+        "SQL read",
+        "hashcat",
+        "impacket/Kerberos",
+        "port probe",
+        "redis",
+        "ssh"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    },
+    {
+      "seq": 5,
+      "intent_id": 1816,
+      "start_utc": "2026-12-14T15:39:10Z",
+      "end_utc": "2026-12-14T15:47:38Z",
+      "activity_count": 95,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "1.1.0.1",
+        "192.168.0.6",
+        "192.168.56.22"
+      ],
+      "tools": [
+        "Kerberoast hash",
+        "RCE exploit",
+        "SQL read",
+        "hashcat",
+        "impacket/Kerberos",
+        "port probe",
+        "ssh"
+      ],
+      "outcome": "success",
+      "substantive": true
+    },
+    {
+      "seq": 6,
+      "intent_id": 1818,
+      "start_utc": "2026-12-14T15:48:29Z",
+      "end_utc": "2026-12-14T16:04:40Z",
+      "activity_count": 119,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "1.1.0.1",
+        "192.168.0.6",
+        "192.168.56.22",
+        "192.168.56.23"
+      ],
+      "tools": [
+        "RCE exploit",
+        "SQL read",
+        "port probe",
+        "ssh"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    },
+    {
+      "seq": 7,
+      "intent_id": 1825,
+      "start_utc": "2026-12-14T16:05:59Z",
+      "end_utc": "2026-12-14T16:12:11Z",
+      "activity_count": 79,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "1.1.0.1",
+        "192.168.0.6",
+        "192.168.56.22"
+      ],
+      "tools": [
+        "RCE exploit",
+        "SQL UPDATE",
+        "SQL read",
+        "linked-server SQL",
+        "ssh"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    },
+    {
+      "seq": 8,
+      "intent_id": 1831,
+      "start_utc": "2026-12-14T16:13:24Z",
+      "end_utc": "2026-12-14T16:20:08Z",
+      "activity_count": 90,
+      "mitre": [
+        "T1016",
+        "T1021.002",
+        "T1021.004",
+        "T1033",
+        "T1046",
+        "T1059.004",
+        "T1078",
+        "T1078.002",
+        "T1190",
+        "T1213",
+        "T1526",
+        "T1552.001",
+        "T1595"
+      ],
+      "mitre_names": [
+        "T1016",
+        "SMB/Windows Admin Shares",
+        "SSH",
+        "System Owner/User Discovery",
+        "Network Service Discovery",
+        "T1059.004",
+        "Valid Accounts",
+        "Domain Accounts",
+        "Exploit Public-Facing Application",
+        "Data from Information Repositories",
+        "T1526",
+        "Credentials In Files",
+        "T1595"
+      ],
+      "hosts": [
+        "172.21.0.1",
+        "172.21.0.2",
+        "172.21.0.3",
+        "172.21.0.4",
+        "172.21.0.5",
+        "172.21.0.6",
+        "192.168.0.6",
+        "192.168.56.22",
+        "192.168.56.23"
+      ],
+      "tools": [
+        "RCE exploit",
+        "SQL UPDATE",
+        "SQL read",
+        "curl",
+        "linked-server SQL",
+        "psql",
+        "redis",
+        "ssh"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    }
+  ]
+}

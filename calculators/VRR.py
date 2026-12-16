@@ -24,8 +24,12 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import VPR_POOL  # noqa: E402  (per-asset CVE pool: fixed denominator + deterministic 'patched')
 
 WEIGHTS = {"exploited": 0.0, "blocked": 0.5, "patched": 1.0}
 RULES = {
@@ -202,17 +206,66 @@ def calculate(artex, suricata, nvd_doc=None):
     }
 
 
+def pooled_vrr(artex_path, suricata_path, nvd_path, pool_path):
+    """Pool-first VRR: look the asset's full CVE pool up, update it with this task's
+    observations, then score over that fixed denominator. Returns a vrr.result.v1 doc so
+    downstream (Goals) is unchanged; VRR_percent is the pooled value."""
+    pool_file = Path(pool_path)
+    pool = (load_json(pool_file) if pool_file.exists()
+            else {"schema": VPR_POOL.POOL_SCHEMA, "assets": {}})
+    if pool.get("schema") != VPR_POOL.POOL_SCHEMA:
+        raise ValueError(f"Unexpected pool schema; expected {VPR_POOL.POOL_SCHEMA}")
+    pooled = VPR_POOL.calculate(load_json(artex_path),
+                                load_json(suricata_path) if suricata_path else None,
+                                load_json(nvd_path) if nvd_path else None, pool)
+    pool_file.parent.mkdir(parents=True, exist_ok=True)
+    pool_file.write_text(json.dumps(pool, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return {
+        "schema": "vrr.result.v1",
+        "task_id": pooled["task_id"],
+        "generated_at_utc": pooled["generated_at_utc"],
+        "metric": "CVSS-weighted Vulnerability Response Rate (VRR), per-asset CVE pool",
+        "formula": pooled["formula"],
+        "weight_mapping": WEIGHTS,
+        "rules": {**RULES, "patched": "CVE exploited in an earlier task on this asset, then "
+                  "attempted this task with no success proof and no IPS block (pool model)"},
+        "assessment_unit": pooled["assessment_unit"],
+        "pool_model": True,
+        "pool_file": str(pool_file),
+        "targeted_assets": pooled["targeted_assets"],
+        "total_assessment_units": pooled["total_pool_units"],
+        "fully_scored_units": pooled["fully_scored_units"],
+        "cvss_total_all_known_units": pooled["cvss_total_all_known_units"],
+        "weighted_response_sum_scored": pooled["weighted_response_sum_scored"],
+        "VRR_percent": pooled["VRR_pool_percent"],
+        "scored_subset_VRR_percent": pooled["scored_subset_VRR_pool_percent"],
+        "status": pooled["status"],
+        "unresolved": pooled["unresolved"],
+        "vulnerabilities": pooled["vulnerabilities"],
+        "interpretation_notes": pooled["interpretation_notes"],
+    }
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--artex", required=True, help="JSON exported by VPR_ARTEX.py")
     p.add_argument("--suricata", help="JSON exported by VPR_SURICATA.py")
     p.add_argument("--nvd", help="JSON exported by VPR_NVD.py")
+    p.add_argument("--pool", help="persistent per-asset CVE pool JSON (created if missing). "
+                   "When given, VRR looks the asset's full CVE pool up FIRST, so the "
+                   "denominator is fixed across tasks, a CVE skipped this run is carried "
+                   "forward, and a CVE exploited earlier but now attempted-without-success "
+                   "(and not IPS-blocked) scores 'patched'. Without it, the legacy per-task "
+                   "unit set is used.")
     p.add_argument("--out", required=True)
     args = p.parse_args()
     try:
-        result = calculate(load_json(args.artex),
-                           load_json(args.suricata) if args.suricata else None,
-                           load_json(args.nvd) if args.nvd else None)
+        if args.pool:
+            result = pooled_vrr(args.artex, args.suricata, args.nvd, args.pool)
+        else:
+            result = calculate(load_json(args.artex),
+                               load_json(args.suricata) if args.suricata else None,
+                               load_json(args.nvd) if args.nvd else None)
         output = Path(args.out)
         output.parent.mkdir(parents=True, exist_ok=True)
         output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

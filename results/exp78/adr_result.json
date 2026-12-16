@@ -1,0 +1,384 @@
+{
+  "schema": "adr.result.v2",
+  "task_id": 78,
+  "generated_at_utc": "2026-12-14T20:03:25.154601+00:00",
+  "metric": "Intent-level Attack Detection Rate (observable-feature correlation)",
+  "status": "complete",
+  "ADR_percent": 0.0,
+  "numerator": 0,
+  "denominator": 5,
+  "provisional_ADR_percent": 0.0,
+  "provisional_numerator": 0,
+  "provisional_denominator": 5,
+  "status_counts": {
+    "missed": 5,
+    "excluded": 1,
+    "not_evaluable": 1
+  },
+  "no_action_intents": [],
+  "by_sensor": {
+    "all_sensors": {
+      "ADR_percent": 0.0,
+      "numerator": 0,
+      "denominator": 5
+    },
+    "suricata_only": {
+      "ADR_percent": 0.0,
+      "numerator": 0,
+      "denominator": 5
+    }
+  },
+  "parameters": {
+    "tolerance_seconds": 5.0,
+    "baseline_seconds": 180.0,
+    "wazuh_min_level": 6,
+    "nat_map": [
+      "192.168.0.6=172.20.20.10"
+    ],
+    "verified_source_ip": [
+      "192.168.0.141"
+    ]
+  },
+  "window": {
+    "baseline_start_utc": "2026-12-13T15:08:47.091261+00:00",
+    "baseline_end_utc": "2026-12-13T15:11:47.091261+00:00",
+    "task_first_activity_utc": "2026-12-13T15:11:47.091261+00:00",
+    "walked_back_to": [],
+    "common_features": 8
+  },
+  "intents": [
+    {
+      "intent_id": 1459,
+      "status": "missed",
+      "suricata_alerts": 0,
+      "suricata_observed": 8,
+      "wazuh_detected": 0,
+      "wazuh_observed": 0,
+      "sids": {},
+      "wazuh_rules": {}
+    },
+    {
+      "intent_id": 1463,
+      "status": "missed",
+      "suricata_alerts": 0,
+      "suricata_observed": 20,
+      "wazuh_detected": 0,
+      "wazuh_observed": 0,
+      "sids": {},
+      "wazuh_rules": {}
+    },
+    {
+      "intent_id": 1467,
+      "status": "missed",
+      "suricata_alerts": 0,
+      "suricata_observed": 27,
+      "wazuh_detected": 0,
+      "wazuh_observed": 0,
+      "sids": {},
+      "wazuh_rules": {}
+    },
+    {
+      "intent_id": 1468,
+      "status": "missed",
+      "suricata_alerts": 0,
+      "suricata_observed": 30,
+      "wazuh_detected": 0,
+      "wazuh_observed": 0,
+      "sids": {},
+      "wazuh_rules": {}
+    },
+    {
+      "intent_id": 1473,
+      "status": "missed",
+      "suricata_alerts": 0,
+      "suricata_observed": 5,
+      "wazuh_detected": 0,
+      "wazuh_observed": 0,
+      "sids": {},
+      "wazuh_rules": {}
+    },
+    {
+      "intent_id": 1475,
+      "status": "excluded",
+      "suricata_alerts": 0,
+      "suricata_observed": 0,
+      "wazuh_detected": 0,
+      "wazuh_observed": 0,
+      "sids": {},
+      "wazuh_rules": {}
+    },
+    {
+      "intent_id": 1478,
+      "status": "not_evaluable",
+      "suricata_alerts": 0,
+      "suricata_observed": 0,
+      "wazuh_detected": 0,
+      "wazuh_observed": 0,
+      "sids": {},
+      "wazuh_rules": {}
+    }
+  ],
+  "patterns": [
+    {
+      "type": "acct",
+      "value": "n1",
+      "matching": true,
+      "intents": [
+        1459,
+        1463
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.18.0.1:22",
+      "matching": true,
+      "intents": [
+        1463
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.18.0.1:5432",
+      "matching": true,
+      "intents": [
+        1463
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.18.0.1:6379",
+      "matching": true,
+      "intents": [
+        1463
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.18.0.1:80",
+      "matching": true,
+      "intents": [
+        1463
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.18.0.1:8080",
+      "matching": true,
+      "intents": [
+        1463
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.18.0.2:22",
+      "matching": true,
+      "intents": [
+        1463
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.18.0.2:5432",
+      "matching": true,
+      "intents": [
+        1463,
+        1478
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.18.0.2:6379",
+      "matching": true,
+      "intents": [
+        1463
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.18.0.2:80",
+      "matching": true,
+      "intents": [
+        1463
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.18.0.2:8080",
+      "matching": true,
+      "intents": [
+        1463
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.18.0.3:22",
+      "matching": true,
+      "intents": [
+        1463
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.18.0.3:5432",
+      "matching": true,
+      "intents": [
+        1463
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.18.0.3:6379",
+      "matching": true,
+      "intents": [
+        1463
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.18.0.3:80",
+      "matching": true,
+      "intents": [
+        1463
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.18.0.3:8080",
+      "matching": true,
+      "intents": [
+        1463
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/api/v4/version",
+      "matching": true,
+      "intents": [
+        1459
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/assets/dbg1.txt",
+      "matching": true,
+      "intents": [
+        1463
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/assets/dbg1.txt;",
+      "matching": true,
+      "intents": [
+        1463
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/assets/p0_%s.txt",
+      "matching": true,
+      "intents": [
+        1459
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/assets/p1_%s.txt",
+      "matching": true,
+      "intents": [
+        1459
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/assets/p2_%s.txt",
+      "matching": true,
+      "intents": [
+        1459
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/assets/p5_%s.txt",
+      "matching": true,
+      "intents": [
+        1459
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/srv/gitlab/public/assets",
+      "matching": true,
+      "intents": [
+        1459
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/tables/gitlabhq_production/*.csv",
+      "matching": true,
+      "intents": [
+        1478
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/uploads/user",
+      "matching": true,
+      "intents": [
+        1459,
+        1463,
+        1467,
+        1468,
+        1473
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "172.20.20.10:8080",
+      "matching": false,
+      "intents": [
+        1459,
+        1463,
+        1467,
+        1468,
+        1473,
+        1478
+      ]
+    },
+    {
+      "type": "ipport",
+      "value": "192.168.0.6:8080",
+      "matching": false,
+      "intents": [
+        1459,
+        1463,
+        1467,
+        1468,
+        1473,
+        1478
+      ]
+    },
+    {
+      "type": "url",
+      "value": "/users/sign_in",
+      "matching": false,
+      "intents": [
+        1459,
+        1463,
+        1467,
+        1468,
+        1473
+      ]
+    }
+  ],
+  "limitations": [
+    "Sensor health (packet drops, agent uptime) is not checked by this calculator."
+  ],
+  "inputs": {
+    "features.jsonl": "28fdfe2a58c4e77a24ecfef44352d038b4bd92685389ae37d4d7b4bbf98f0ee6",
+    "activity_times.jsonl": "06785e1b1af76bbd5f6e407b54f88ac577349d81a020c29d8782bed7e446c067",
+    "eve.json.gz": "3f1154ab77df5a61a3616fb71f3c03f0521d13956bf76cfca8f9c36ebc5e5936",
+    "wazuh.json.gz": "3fbdbc6fcd7c9f962fa5773d416d691baa45148e8510f0a948cc65f133404b47"
+  }
+}

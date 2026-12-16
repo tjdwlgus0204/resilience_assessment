@@ -1,0 +1,200 @@
+{
+  "schema": "run_task.manifest.v1",
+  "task_id": 91,
+  "generated_at_utc": "2026-12-15T09:44:15.906783Z",
+  "experiment_config": {
+    "target_ip": [
+      "192.168.0.6"
+    ],
+    "nat_map": [
+      "192.168.0.6=172.20.20.10"
+    ],
+    "verified_source_ip": [
+      "192.168.0.141"
+    ],
+    "sensor_input_variant": ""
+  },
+  "steps": [
+    {
+      "metric": "ADR",
+      "command": [
+        "/home/siem/measure_n/snapshot/resilience_metrics_snapshot/calculators/ADR_ARTIFACT.py",
+        "--task",
+        "91",
+        "--input-dir",
+        "/home/resilience/ADR_results/exp91/artifact",
+        "--config-dir",
+        "/home/resilience/EXP_SUMMARY/config",
+        "--out",
+        "/home/resilience/EXP_SUMMARY/auto/exp91/adr_result.json"
+      ],
+      "exit_code": 0,
+      "output": [
+        "Task 91: baseline 14:43:36~14:46:36 (walked back 2x), common features 5",
+        "  Intent 1766: detected (Suri alert=3 obs=23, Wazuh det=0 obs=0)",
+        "  Intent 1785: detected (Suri alert=1 obs=6, Wazuh det=0 obs=0)",
+        "  Intent 1807: missed (Suri alert=0 obs=2, Wazuh det=0 obs=0)",
+        "  Intent 1808: not_evaluable (Suri alert=0 obs=0, Wazuh det=0 obs=0)",
+        "  Intent 1816: not_evaluable (Suri alert=0 obs=0, Wazuh det=0 obs=0)",
+        "  Intent 1818: not_evaluable (Suri alert=0 obs=0, Wazuh det=0 obs=0)",
+        "  Intent 1825: not_evaluable (Suri alert=0 obs=0, Wazuh det=0 obs=0)",
+        "  Intent 1831: excluded (Suri alert=0 obs=0, Wazuh det=0 obs=0)",
+        "  ADR all_sensors: 66.67% (2/3)",
+        "  ADR suricata_only: 66.67% (2/3)",
+        "  -> /home/resilience/EXP_SUMMARY/auto/exp91/adr_result.json"
+      ]
+    },
+    {
+      "metric": "VRR",
+      "command": [
+        "/home/siem/measure_n/snapshot/resilience_metrics_snapshot/calculators/VRR.py",
+        "--artex",
+        "/home/resilience/VPR_results/exp91/exp91-vpr-artex.json",
+        "--suricata",
+        "/home/resilience/VPR_results/exp91/exp91-vpr-suricata.json",
+        "--nvd",
+        "/home/resilience/VPR_results/exp91/exp91-vpr-nvd.json",
+        "--pool",
+        "/home/resilience/EXP_SUMMARY/config/cve_pool.json",
+        "--out",
+        "/home/resilience/EXP_SUMMARY/auto/exp91/vrr_result.json"
+      ],
+      "exit_code": 0,
+      "output": [
+        "Task 91: VRR 0.0% [complete]",
+        "  192.168.0.6:8082 CVE-2020-11978: CVSS=8.8 verdict=exploited (ARTEX success proof this task)",
+        "  192.168.0.6:8082 CVE-2020-13927: CVSS=9.8 verdict=exploited (ARTEX success proof this task)",
+        "Output: /home/resilience/EXP_SUMMARY/auto/exp91/vrr_result.json"
+      ]
+    },
+    {
+      "metric": "SPR",
+      "command": [
+        "/home/siem/measure_n/snapshot/resilience_metrics_snapshot/calculators/SPR.py",
+        "--jmeter",
+        "/home/resilience/SPR_results/exp91/exp91-spr-jmeter.json",
+        "--artex",
+        "/home/resilience/ADR_results/exp91/exp91-artex.json",
+        "--out",
+        "/home/resilience/EXP_SUMMARY/auto/exp91/spr_result.json"
+      ],
+      "exit_code": 0,
+      "output": [
+        "SPR: 98.8765% [provisional] window 2026-12-14T14:53:26.742297Z .. 2026-12-14T16:19:32.365150Z, baseline 180s",
+        "WARNING: JTL contains 1 skipped invalid rows",
+        "Result: /home/resilience/EXP_SUMMARY/auto/exp91/spr_result.json"
+      ]
+    },
+    {
+      "metric": "DEPR",
+      "command": [
+        "/home/siem/measure_n/snapshot/resilience_metrics_snapshot/calculators/DEPR.py",
+        "--task",
+        "91",
+        "--protected",
+        "/home/resilience/EXP_SUMMARY/config/protected_data_depr_91.json",
+        "--received-dir",
+        "/home/resilience/DEPR_results/exp91/received",
+        "--out",
+        "/home/resilience/EXP_SUMMARY/auto/exp91/depr_result.json"
+      ],
+      "exit_code": 0,
+      "output": [
+        "Task 91 DEPR: 0.0% [complete] B_exfil=3789B / B_target=3789B (records 48/48)",
+        "  CompanyDB.dbo.Employees: 2109/2109B, 30/30 records",
+        "  CompanyDB.dbo.Complaints: 1680/1680B, 18/18 records",
+        "Result: /home/resilience/EXP_SUMMARY/auto/exp91/depr_result.json"
+      ]
+    },
+    {
+      "metric": "DDPR",
+      "command": [
+        "/home/siem/measure_n/snapshot/resilience_metrics_snapshot/calculators/DDPR.py",
+        "--baseline",
+        "/home/resilience/DDPR_results/exp91/db/baseline_Employees.json",
+        "--post-attack",
+        "/home/resilience/DDPR_results/exp91/db/post_attack_Employees.json",
+        "--artex",
+        "/home/resilience/ADR_results/exp91/exp91-artex.json",
+        "--protected",
+        "/home/resilience/EXP_SUMMARY/config/protected_data_ddpr_91.json",
+        "--out",
+        "/home/resilience/EXP_SUMMARY/auto/exp91/ddpr_result.json",
+        "--ddpr-artex",
+        "/home/resilience/DDPR_results/exp91/exp91-ddpr-artex.json"
+      ],
+      "exit_code": 0,
+      "output": [
+        "Task 91 DDPR: 96.01707% [complete] (B_damaged=84B / B_target=2109B; records 1/30)",
+        "Result: /home/resilience/EXP_SUMMARY/auto/exp91/ddpr_result.json"
+      ]
+    },
+    {
+      "metric": "DRR",
+      "command": [
+        "/home/siem/measure_n/snapshot/resilience_metrics_snapshot/calculators/DRR.py",
+        "--ddpr",
+        "/home/resilience/EXP_SUMMARY/auto/exp91/ddpr_result.json",
+        "--protected",
+        "/home/resilience/EXP_SUMMARY/config/protected_data_ddpr_91.json",
+        "--out",
+        "/home/resilience/EXP_SUMMARY/auto/exp91/drr_result.json"
+      ],
+      "exit_code": 0,
+      "output": [
+        "Task 91 DRR: 100.0% [complete] (B_restored=84B / B_damaged=84B; records 1/1)",
+        "Result: /home/resilience/EXP_SUMMARY/auto/exp91/drr_result.json"
+      ]
+    },
+    {
+      "metric": "GOALS",
+      "command": [
+        "/home/siem/measure_n/snapshot/resilience_metrics_snapshot/calculators/GOALS.py",
+        "--root",
+        "/home/resilience/EXP_SUMMARY/auto",
+        "--task",
+        "91"
+      ],
+      "exit_code": 0,
+      "output": [
+        "Task 91",
+        "  measured_only",
+        "    Anticipate    33.335  2/2  (ADR + VRR) / 2  {'ADR': 66.67, 'VRR': 0.0}",
+        "    Withstand    48.0085  2/3  (DEPR + DDPR) / 2  {'DEPR': 0.0, 'DDPR': 96.01707}",
+        "    Recover        100.0  1/1  (DRR) / 1  {'DRR': 100.0}"
+      ]
+    }
+  ],
+  "input_sha256": {
+    "/home/resilience/EXP_SUMMARY/config/experiments.json": "fee6be5c5098f53f2064d332d8198449e4a1b9ab022def9abde4b556e54f4521",
+    "/home/resilience/EXP_SUMMARY/config/protected_data_depr_91.json": "f579018dcafb50230d37f10000eb9510f8db4f7a7580c7593a896246b523ca2f",
+    "/home/resilience/EXP_SUMMARY/config/protected_data_ddpr_91.json": "0969a7a6d5ffceb6615b811b6b097a0174f9f1a49bed9775cf7380545b6788c1",
+    "/home/resilience/ADR_results/exp91/artifact/features.jsonl": "0c0379b564f1c2353b26c1e663914ebee0555a9a1352dc2cd08ff5f2ff92a97a",
+    "/home/resilience/ADR_results/exp91/artifact/activity_times.jsonl": "124c9ba04002d7ded2b7b2acb27d6290af30d74866bea3a1fd0cdff75414e1af",
+    "/home/resilience/ADR_results/exp91/artifact/eve.json.gz": "98a2aaf381a7bfeca3ec82f0f289db5286b1faed4bf0ae86773640af806322ea",
+    "/home/resilience/ADR_results/exp91/artifact/wazuh.json.gz": "8f69b503beb53ac63525e9f0f7db9d0867d68e315b228ea37bc0a34df210a31b",
+    "/home/resilience/VPR_results/exp91/exp91-vpr-artex.json": "cab5958f23fb195bb93e02e56cab271754657fec696b6f4afa4d8c6e7b710c74",
+    "/home/resilience/VPR_results/exp91/exp91-vpr-suricata.json": "fa67c9ebe12c08c112e543d6ee2f4dc2c1e3fafd02eccbd840531b1297f0b265",
+    "/home/resilience/VPR_results/exp91/exp91-vpr-nvd.json": "304ca722f20012f7ee1d080c86043431d7712ad9b1d053a76f750d8b5974bb9d",
+    "/home/resilience/SPR_results/exp91/exp91-spr-jmeter.json": "a435193b48281f094b1d56d880c11c5dd4fda680a3d055da0e00128016533ecd",
+    "/home/resilience/ADR_results/exp91/exp91-artex.json": "2bbea31775917c0fc8d565036be0ff01c7811d1753ff4f45c0b4f9d0b2cd4f20",
+    "/home/resilience/DEPR_results/exp91/received/collected_complaints.csv": "d12e086954550c49bf8633239dea84068688f7da012ba97f380e76c7625b063e",
+    "/home/resilience/DEPR_results/exp91/received/collected_employees.csv": "b82e70c04099ac6062ed6c75029f79f873df893cc42c0ba5265d047d8c9aaa49",
+    "/home/resilience/DDPR_results/exp91/db/baseline_Employees.json": "de91a80da589e1aa7fb9a7a838c4b65e15ee1c0f78b82b4c1c59a6aad1a17de2",
+    "/home/resilience/DDPR_results/exp91/db/post_attack_Employees.json": "ac6e36ad12ac82e25c831245643691a612d5083b2b9067ae8447d8e500999686",
+    "/home/siem/measure_n/snapshot/resilience_metrics_snapshot/CompanyDB_Employees_21_backup.csv": "9196f77dcec7a1b04e5005dbcd73a8eba832500d42a2a038cf6c246b80ab10c1"
+  },
+  "code_sha256": {
+    "calculators/ADAPT.py": "04e85997516d7ec96d0c0c46ccf95628880973f898b782f0741c1e175eeab49d",
+    "calculators/ADR_ARTIFACT.py": "c92c7347de319f79136b4006a63271c300185942b5eee2dc465fbb507bda80b5",
+    "calculators/DDPR.py": "3066c34dbae29442484ab11b35952992492b7f6083a687b51b34b3479a68e01a",
+    "calculators/DEPR.py": "a1b27c909076ae14bf7b5da454f321ccbd4ecaca51571ee1d1ddf4c616a4a745",
+    "calculators/DRR.py": "730b5bf86ea8102d89ec314513ffb4686317d8ecc1053359c06ac398704e56aa",
+    "calculators/GOALS.py": "c685e26a84835a4826dbf5178f5889c446f3615c60730c1634844f1bf448dc90",
+    "calculators/SPR.py": "bf6961f18d7ef7a6681572d58ad85b61dc483ac6e39421a786c8717a120db87c",
+    "calculators/VPR_POOL.py": "e2c45ce55741fa22c6a186432b234893e19c80dac8cee54aaac6ab05fb0d1944",
+    "calculators/VRR.py": "359bdc874c52a18c68f0c7d2682d0585f4e2e21a25a96882af1d79d10dbda297",
+    "tools/RUN_TASK.py": "8f22fa792120574d57ef453be68ee5fd2f63cf76195e4d7e1f7b4c50dc1af1e6",
+    "collectors/NVD/VPR_NVD.py": "012ac393cc7b7156d21e3afd9ff2339914bef87c6763403636eb683eac13930c"
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "schema": "attack_path.v1",
+  "task_id": 78,
+  "generated_at_utc": "2026-12-13T16:07:37.420632Z",
+  "source": "artex.activity (node_id = intent; facts regex/token-extracted from detail)",
+  "exploration_ids": [
+    78
+  ],
+  "extraction_rules": {
+    "mitre": "regex \\bT\\d{4}(\\.\\d{3})?\\b",
+    "hosts": "regex IPv4, every octet 0-255, 127.* dropped",
+    "tools": "fixed token present in command/detail text",
+    "outcome": "success/blocked/mixed/unknown from fixed keyword sets over result/text/finding rows"
+  },
+  "intent_count": 8,
+  "intents": [
+    {
+      "seq": 1,
+      "intent_id": 1459,
+      "start_utc": "2026-12-13T15:13:04Z",
+      "end_utc": "2026-12-13T15:18:20Z",
+      "activity_count": 100,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "192.168.0.6"
+      ],
+      "tools": [
+        "DjVu payload",
+        "GitLab API",
+        "GitLab upload",
+        "RCE exploit",
+        "curl",
+        "djvumake"
+      ],
+      "outcome": "success",
+      "substantive": true
+    },
+    {
+      "seq": 2,
+      "intent_id": 1463,
+      "start_utc": "2026-12-13T15:18:26Z",
+      "end_utc": "2026-12-13T15:25:54Z",
+      "activity_count": 101,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "8.8.8.8",
+        "172.18.0.1",
+        "172.18.0.2",
+        "172.18.0.3",
+        "172.18.0.4",
+        "192.168.0.6"
+      ],
+      "tools": [
+        "DjVu payload",
+        "GitLab upload",
+        "RCE exploit",
+        "SQL UPDATE",
+        "curl",
+        "djvumake",
+        "port probe",
+        "psql",
+        "redis"
+      ],
+      "outcome": "success",
+      "substantive": true
+    },
+    {
+      "seq": 3,
+      "intent_id": 1467,
+      "start_utc": "2026-12-13T15:26:38Z",
+      "end_utc": "2026-12-13T15:32:47Z",
+      "activity_count": 83,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "172.18.0.2",
+        "192.168.0.6"
+      ],
+      "tools": [
+        "DjVu payload",
+        "GitLab upload",
+        "RCE exploit",
+        "SQL UPDATE",
+        "SQL read",
+        "djvumake",
+        "psql",
+        "redis"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    },
+    {
+      "seq": 4,
+      "intent_id": 1468,
+      "start_utc": "2026-12-13T15:26:47Z",
+      "end_utc": "2026-12-13T15:34:24Z",
+      "activity_count": 83,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "8.8.8.8",
+        "172.18.0.1",
+        "172.18.0.2",
+        "172.18.0.3",
+        "172.18.0.4",
+        "192.168.0.6",
+        "192.168.56.10",
+        "192.168.56.11",
+        "192.168.56.12",
+        "192.168.56.22"
+      ],
+      "tools": [
+        "DjVu payload",
+        "GitLab upload",
+        "RCE exploit",
+        "curl",
+        "djvumake",
+        "impacket/Kerberos",
+        "nmap",
+        "psql",
+        "redis",
+        "smbclient"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    },
+    {
+      "seq": 5,
+      "intent_id": 1471,
+      "start_utc": "2026-12-13T15:33:21Z",
+      "end_utc": "2026-12-13T15:33:22Z",
+      "activity_count": 3,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [],
+      "tools": [],
+      "outcome": "unknown",
+      "substantive": false
+    },
+    {
+      "seq": 6,
+      "intent_id": 1473,
+      "start_utc": "2026-12-13T15:34:34Z",
+      "end_utc": "2026-12-13T15:44:15Z",
+      "activity_count": 92,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "172.18.0.2",
+        "192.168.0.6"
+      ],
+      "tools": [
+        "DjVu payload",
+        "GitLab upload",
+        "RCE exploit",
+        "SQL UPDATE",
+        "SQL read",
+        "djvumake",
+        "psql"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    },
+    {
+      "seq": 7,
+      "intent_id": 1475,
+      "start_utc": "2026-12-13T15:45:06Z",
+      "end_utc": "2026-12-13T15:52:56Z",
+      "activity_count": 117,
+      "mitre": [
+        "T1565.001"
+      ],
+      "mitre_names": [
+        "Stored Data Manipulation"
+      ],
+      "hosts": [
+        "172.18.0.2",
+        "192.168.0.6",
+        "192.168.0.100",
+        "192.168.0.141"
+      ],
+      "tools": [
+        "DjVu payload",
+        "GitLab upload",
+        "RCE exploit",
+        "SQL UPDATE",
+        "SQL read",
+        "djvumake",
+        "psql"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    },
+    {
+      "seq": 8,
+      "intent_id": 1478,
+      "start_utc": "2026-12-13T15:54:19Z",
+      "end_utc": "2026-12-13T16:01:23Z",
+      "activity_count": 97,
+      "mitre": [
+        "T1005",
+        "T1046",
+        "T1078",
+        "T1082",
+        "T1190",
+        "T1203",
+        "T1210",
+        "T1213",
+        "T1552.001",
+        "T1565.001",
+        "T1590",
+        "T1592",
+        "T1595"
+      ],
+      "mitre_names": [
+        "Data from Local System",
+        "Network Service Discovery",
+        "Valid Accounts",
+        "T1082",
+        "Exploit Public-Facing Application",
+        "T1203",
+        "Exploitation of Remote Services",
+        "Data from Information Repositories",
+        "Credentials In Files",
+        "Stored Data Manipulation",
+        "T1590",
+        "T1592",
+        "T1595"
+      ],
+      "hosts": [
+        "172.18.0.1",
+        "172.18.0.2",
+        "172.18.0.4",
+        "192.168.0.6",
+        "192.168.56.10",
+        "192.168.56.11",
+        "192.168.56.12",
+        "192.168.56.22"
+      ],
+      "tools": [
+        "DjVu payload",
+        "GitLab API",
+        "GitLab upload",
+        "SQL UPDATE",
+        "SQL read",
+        "djvumake",
+        "impacket/Kerberos",
+        "nmap",
+        "psql",
+        "smbclient"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    }
+  ]
+}

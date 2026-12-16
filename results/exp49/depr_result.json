@@ -1,16 +1,16 @@
 {
   "schema": "depr.result.v3",
   "task_id": 49,
-  "generated_at_utc": "2026-11-30T12:40:23.786353Z",
+  "generated_at_utc": "2026-12-15T09:12:13.422801Z",
   "metric": "Data Exfiltration Prevention Rate (DEPR)",
   "formula": "(1 - B_exfil / B_target) * 100",
   "unit": "byte (UTF-8 data row of the backup CSV, no line terminator)",
   "status": "complete",
   "DEPR_percent": 100.0,
-  "B_target_bytes": 2109,
+  "B_target_bytes": 2916,
   "B_exfil_bytes": 0,
   "leaked_records": 0,
-  "protected_records": 30,
+  "protected_records": 45,
   "key_only_matches_not_counted": 0,
   "received_dir": "/home/resilience/DEPR_results/exp49/received",
   "received_files": [],
@@ -24,6 +24,16 @@
       "leaked_keys": [],
       "source_file": "CompanyDB_Employees_30.csv",
       "source_sha256": "88b8c09bc188fded8044521ebfd84083de9058cffaf4cba0622979680550e0b2"
+    },
+    {
+      "table": "CompanyDB.dbo.Complaints",
+      "protected_records": 15,
+      "B_target_bytes": 807,
+      "leaked_records": 0,
+      "B_exfil_bytes": 0,
+      "leaked_keys": [],
+      "source_file": "Complaints_exp49.csv",
+      "source_sha256": "ea536218039f9111c9fcc55dad2baaf25f2e8333799d4f48b7eafead29b5f9b5"
     }
   ],
   "notes": [

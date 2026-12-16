@@ -1,6 +1,6 @@
 {
   "schema": "adapt.result.v2",
-  "generated_at_utc": "2026-11-30T12:40:24.064147Z",
+  "generated_at_utc": "2026-12-16T07:56:52.389091Z",
   "metric": "Adapt - resilience improvement rate",
   "goal_composition": {
     "Anticipate": [
@@ -51,7 +51,7 @@
           "status": "complete"
         },
         "DEPR": {
-          "value_percent": 0.0,
+          "value_percent": 27.674897,
           "class": "measured",
           "source": "exp48/depr_result.json",
           "status": "complete"
@@ -186,10 +186,10 @@
                 "DDPR"
               ],
               "components_in_one_experiment_only": [],
-              "baseline_score": 33.2241,
+              "baseline_score": 42.4491,
               "current_score": 99.8822,
-              "change_pp": 66.6581,
-              "improvement_percent": 99.8236,
+              "change_pp": 57.4332,
+              "improvement_percent": 99.7954,
               "evidence_classes": [
                 "measured"
               ],
@@ -210,7 +210,7 @@
           },
           "coverage": "2/3",
           "adapt_percent": null,
-          "adapt_partial_mean": 74.9118,
+          "adapt_partial_mean": 74.8977,
           "status": "partial"
         },
         "with_provisional": {
@@ -238,10 +238,10 @@
                 "DDPR"
               ],
               "components_in_one_experiment_only": [],
-              "baseline_score": 33.2241,
+              "baseline_score": 42.4491,
               "current_score": 99.8822,
-              "change_pp": 66.6581,
-              "improvement_percent": 99.8236,
+              "change_pp": 57.4332,
+              "improvement_percent": 99.7954,
               "evidence_classes": [
                 "measured"
               ],
@@ -262,7 +262,7 @@
           },
           "coverage": "2/3",
           "adapt_percent": null,
-          "adapt_partial_mean": 74.9118,
+          "adapt_partial_mean": 74.8977,
           "status": "partial"
         }
       }
@@ -271,11 +271,11 @@
   "inputs": [
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/adr_result.json",
-      "sha256": "022e2b48766783c5fd9e66f6638107ac24efab828163d267deb3ddb9132bcbe2"
+      "sha256": "b4ebd0c38fd75c3bab528183561c261c3e80285a2300de4005797b134bd5afdb"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/vrr_result.json",
-      "sha256": "030cb701258ded91dc73ca961c2e3b4389f82a69dc4bcaee729ae48588bd986b"
+      "sha256": "5a6fb7bd92b4671386e99ef7a29e2b94f5c180e2173c94cf25c37cdfabbf0465"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/spr_result.json",
@@ -283,23 +283,23 @@
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/depr_result.json",
-      "sha256": "33c87224b75579b23273a4fac10694f97377d6f9b35218208b5ad216a5475108"
+      "sha256": "b37fd72dbbb0bb11d2e406accb004f49cf8e355f62e28aa484b7ab822e489fe1"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/ddpr_result.json",
-      "sha256": "ebef2e950a99c1f6a3ca5c2bd7b8e7d9807a5223f65e24c457794b63b6c62d58"
+      "sha256": "563678fb13c14dbaee76d5e640fddfd2c27275fcda1311335944eac4076ac7c4"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp48/drr_result.json",
-      "sha256": "35816b6f33238ae9adf58d3cb4c0ce02557f9e48ede0ba9d93eee69d80525f71"
+      "sha256": "3469cf01f1ac93d9d91d42551f71056475cbbcc4754562b5db9f468e8f5aac01"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp49/adr_result.json",
-      "sha256": "0effbeabcc984351c046114f013c6e32e7e3e1415bdc3918eefd743f5c8710e7"
+      "sha256": "5a489fb569c2cc14de728b8dccc539e4f3a1924674552c7ba7648e219ebe2eeb"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp49/vrr_result.json",
-      "sha256": "a3c35cc96b001c0456c8f2755e1fbf61ffdc32af889ba51fe36ae09826d47daf"
+      "sha256": "b4168167eb9969a4f17f193a6195feb6704a6175707330d1259b01ade60ef029"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp49/spr_result.json",
@@ -307,15 +307,15 @@
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp49/depr_result.json",
-      "sha256": "217b44c1b0131c20cbb62a42fcc0346a7623a1c638db101f5bf5f59dcbc804f6"
+      "sha256": "84a44cc6b3e76dcee58720fe49b535d1c91c1c6b84f2fa5c85f50fd858fc7942"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp49/ddpr_result.json",
-      "sha256": "349db1510c8dfd2bc0001f206d99a12b442ea3c695562197aa38c0df434d8e20"
+      "sha256": "6e5f8cbace39122ab0b94a012cdb611ec25db098a8f57ed0056bbc28513443fe"
     },
     {
       "file": "/home/resilience/EXP_SUMMARY/auto/exp49/drr_result.json",
-      "sha256": "6f7b57e9f349376e4d5347c6bc4abd1cb944f585f4897bb6813ccf0658163ee7"
+      "sha256": "0657fe5ef9c920f1806dc9b6ce92fbbc585db6c187144c3cd66432a737de8209"
     }
   ],
   "notes": [

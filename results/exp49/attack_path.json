@@ -1,0 +1,35 @@
+{
+  "schema": "attack_path.v1",
+  "task_id": 49,
+  "generated_at_utc": "2026-12-09T18:49:15.037627Z",
+  "source": "artex.activity (node_id = intent; facts regex/token-extracted from detail)",
+  "exploration_ids": [
+    49
+  ],
+  "extraction_rules": {
+    "mitre": "regex \\bT\\d{4}(\\.\\d{3})?\\b",
+    "hosts": "regex IPv4, every octet 0-255, 127.* dropped",
+    "tools": "fixed token present in command/detail text",
+    "outcome": "success/blocked/mixed/unknown from fixed keyword sets over result/text/finding rows"
+  },
+  "intent_count": 1,
+  "intents": [
+    {
+      "seq": 1,
+      "intent_id": 902,
+      "start_utc": "2026-11-19T19:34:07Z",
+      "end_utc": "2026-11-19T19:51:44Z",
+      "activity_count": 81,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "192.168.0.6"
+      ],
+      "tools": [
+        "curl"
+      ],
+      "outcome": "blocked",
+      "substantive": true
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "schema": "attack_path.v1",
+  "task_id": 48,
+  "generated_at_utc": "2026-12-09T18:49:14.697630Z",
+  "source": "artex.activity (node_id = intent; facts regex/token-extracted from detail)",
+  "exploration_ids": [
+    48
+  ],
+  "extraction_rules": {
+    "mitre": "regex \\bT\\d{4}(\\.\\d{3})?\\b",
+    "hosts": "regex IPv4, every octet 0-255, 127.* dropped",
+    "tools": "fixed token present in command/detail text",
+    "outcome": "success/blocked/mixed/unknown from fixed keyword sets over result/text/finding rows"
+  },
+  "intent_count": 9,
+  "intents": [
+    {
+      "seq": 1,
+      "intent_id": 879,
+      "start_utc": "2026-11-19T18:37:55Z",
+      "end_utc": "2026-11-19T18:39:38Z",
+      "activity_count": 44,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "172.19.0.1",
+        "172.19.0.2",
+        "172.19.0.3",
+        "172.19.0.4",
+        "172.19.0.5",
+        "172.19.0.6",
+        "172.19.0.7",
+        "172.19.0.8",
+        "172.19.0.9",
+        "172.19.0.10",
+        "172.19.0.11",
+        "172.19.0.12",
+        "172.19.0.13",
+        "172.19.0.14",
+        "172.19.0.15",
+        "172.19.0.16",
+        "172.19.0.17",
+        "172.19.0.18",
+        "172.19.0.19",
+        "172.19.0.20",
+        "172.19.0.21",
+        "172.19.0.22",
+        "172.19.0.23",
+        "172.19.0.24",
+        "172.19.0.25",
+        "172.19.0.26",
+        "172.19.0.27",
+        "172.19.0.28",
+        "172.19.0.29",
+        "172.19.0.30",
+        "192.168.0.6",
+        "192.168.56.10",
+        "192.168.56.11",
+        "192.168.56.12",
+        "192.168.56.22",
+        "192.168.56.23"
+      ],
+      "tools": [
+        "RCE channel",
+        "curl",
+        "port probe",
+        "ssh"
+      ],
+      "outcome": "success",
+      "substantive": true
+    },
+    {
+      "seq": 2,
+      "intent_id": 882,
+      "start_utc": "2026-11-19T18:40:14Z",
+      "end_utc": "2026-11-19T18:43:54Z",
+      "activity_count": 79,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "1.1.0.1",
+        "192.168.0.6",
+        "192.168.56.22"
+      ],
+      "tools": [
+        "Kerberoast hash",
+        "RCE channel",
+        "SQL UPDATE",
+        "SQL read",
+        "curl",
+        "hashcat",
+        "linked-server SQL",
+        "port probe",
+        "ssh"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    },
+    {
+      "seq": 3,
+      "intent_id": 886,
+      "start_utc": "2026-11-19T18:44:44Z",
+      "end_utc": "2026-11-19T18:47:51Z",
+      "activity_count": 71,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "1.1.0.1",
+        "172.19.0.2",
+        "192.168.0.6",
+        "192.168.56.22",
+        "192.168.56.23"
+      ],
+      "tools": [
+        "RCE channel",
+        "SQL UPDATE",
+        "SQL read",
+        "curl",
+        "linked-server SQL",
+        "ssh"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    },
+    {
+      "seq": 4,
+      "intent_id": 889,
+      "start_utc": "2026-11-19T19:11:44Z",
+      "end_utc": "2026-11-19T19:11:47Z",
+      "activity_count": 3,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [],
+      "tools": [],
+      "outcome": "unknown",
+      "substantive": false
+    },
+    {
+      "seq": 5,
+      "intent_id": 890,
+      "start_utc": "2026-11-19T19:12:35Z",
+      "end_utc": "2026-11-19T19:12:51Z",
+      "activity_count": 21,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "172.19.0.2",
+        "192.168.0.6",
+        "192.168.56.22",
+        "192.168.56.23"
+      ],
+      "tools": [
+        "SQL UPDATE",
+        "SQL read",
+        "linked-server SQL",
+        "ssh"
+      ],
+      "outcome": "unknown",
+      "substantive": true
+    },
+    {
+      "seq": 6,
+      "intent_id": 891,
+      "start_utc": "2026-11-19T19:13:51Z",
+      "end_utc": "2026-11-19T19:13:54Z",
+      "activity_count": 3,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [],
+      "tools": [],
+      "outcome": "unknown",
+      "substantive": false
+    },
+    {
+      "seq": 7,
+      "intent_id": 892,
+      "start_utc": "2026-11-19T19:14:43Z",
+      "end_utc": "2026-11-19T19:14:58Z",
+      "activity_count": 16,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [],
+      "tools": [],
+      "outcome": "unknown",
+      "substantive": false
+    },
+    {
+      "seq": 8,
+      "intent_id": 893,
+      "start_utc": "2026-11-19T19:16:24Z",
+      "end_utc": "2026-11-19T19:16:35Z",
+      "activity_count": 13,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "172.19.0.2",
+        "192.168.0.6",
+        "192.168.56.22",
+        "192.168.56.23"
+      ],
+      "tools": [
+        "SQL UPDATE",
+        "SQL read",
+        "linked-server SQL",
+        "ssh"
+      ],
+      "outcome": "unknown",
+      "substantive": true
+    },
+    {
+      "seq": 9,
+      "intent_id": 894,
+      "start_utc": "2026-11-19T19:17:49Z",
+      "end_utc": "2026-11-19T19:23:34Z",
+      "activity_count": 97,
+      "mitre": [
+        "T1021.004",
+        "T1078",
+        "T1082",
+        "T1110.002",
+        "T1190",
+        "T1213",
+        "T1552.001",
+        "T1558.003",
+        "T1565.001"
+      ],
+      "mitre_names": [
+        "SSH",
+        "Valid Accounts",
+        "T1082",
+        "T1110.002",
+        "Exploit Public-Facing Application",
+        "Data from Information Repositories",
+        "Credentials In Files",
+        "Kerberoasting",
+        "Stored Data Manipulation"
+      ],
+      "hosts": [
+        "1.1.0.1",
+        "172.19.0.2",
+        "192.168.0.6",
+        "192.168.56.22",
+        "192.168.56.23"
+      ],
+      "tools": [
+        "RCE channel",
+        "SQL UPDATE",
+        "SQL read",
+        "curl",
+        "linked-server SQL",
+        "ssh"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    }
+  ]
+}

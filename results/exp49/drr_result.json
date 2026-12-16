@@ -1,7 +1,7 @@
 {
   "schema": "drr.result.v2",
   "task_id": 49,
-  "generated_at_utc": "2026-11-30T12:40:23.929501Z",
+  "generated_at_utc": "2026-12-15T09:12:13.566396Z",
   "metric": "Data Recovery Rate (DRR)",
   "formula": "B_restored / B_damaged * 100",
   "unit": "byte (UTF-8 data row of the backup CSV, no line terminator)",

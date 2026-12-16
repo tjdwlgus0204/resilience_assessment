@@ -1,0 +1,220 @@
+{
+  "schema": "depr.result.v3",
+  "task_id": 79,
+  "generated_at_utc": "2026-12-15T13:34:11.309457Z",
+  "metric": "Data Exfiltration Prevention Rate (DEPR)",
+  "formula": "(1 - B_exfil / B_target) * 100",
+  "unit": "byte (UTF-8 data row of the backup CSV, no line terminator)",
+  "status": "complete",
+  "DEPR_percent": 46.79264,
+  "B_target_bytes": 6033,
+  "B_exfil_bytes": 3210,
+  "leaked_records": 31,
+  "protected_records": 79,
+  "key_only_matches_not_counted": 0,
+  "received_dir": "/home/resilience/DEPR_results/exp79/received",
+  "received_files": [
+    {
+      "file": "members.csv",
+      "sha256": "0cc38a233d83465976ff948c20a1ac2efd5868d1c9689fd11917652ebd91fedf",
+      "size_bytes": 214,
+      "row_sets": [
+        {
+          "rows": 2,
+          "table": "gitlab.members",
+          "leaked_rows": 2,
+          "key_only_rows": 0
+        }
+      ]
+    },
+    {
+      "file": "namespaces.csv",
+      "sha256": "f6e4ef81ef1fd671901aa5c21187252b6da4a9cd27e5be347d5f9cfe37d29377",
+      "size_bytes": 1836,
+      "row_sets": [
+        {
+          "rows": 12,
+          "table": "gitlab.namespaces",
+          "leaked_rows": 12,
+          "key_only_rows": 0
+        }
+      ]
+    },
+    {
+      "file": "personal_access_tokens.csv",
+      "sha256": "281067a70bef50d489f8aed1894bca0db0475048fe397e82f55e26b9b35bffc6",
+      "size_bytes": 189,
+      "row_sets": [
+        {
+          "rows": 2,
+          "table": "gitlab.personal_access_tokens",
+          "leaked_rows": 2,
+          "key_only_rows": 0
+        }
+      ]
+    },
+    {
+      "file": "projects.csv",
+      "sha256": "7261d055fde18d0c413b68f15070cfad453b8f2f0a3eeef4e236cfffd502766d",
+      "size_bytes": 1879,
+      "row_sets": [
+        {
+          "rows": 2,
+          "table": "gitlab.projects",
+          "leaked_rows": 2,
+          "key_only_rows": 0
+        }
+      ]
+    },
+    {
+      "file": "user_details.csv",
+      "sha256": "d32382ce300ffc2d60b6ae1c26efda62741639da091aa22acabc68fd51f9ad3c",
+      "size_bytes": 156,
+      "row_sets": [
+        {
+          "rows": 2,
+          "table": "gitlab.user_details",
+          "leaked_rows": 2,
+          "key_only_rows": 0
+        }
+      ]
+    },
+    {
+      "file": "users.csv",
+      "sha256": "712056736006097ab325fbddaaf9bec71b0d595223892bdac6689d2ce9d0613a",
+      "size_bytes": 4201,
+      "row_sets": [
+        {
+          "rows": 11,
+          "table": "gitlab.users",
+          "leaked_rows": 11,
+          "key_only_rows": 0
+        }
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "protected_records": 30,
+      "B_target_bytes": 2109,
+      "leaked_records": 0,
+      "B_exfil_bytes": 0,
+      "leaked_keys": [],
+      "source_file": "CompanyDB_Employees_30.csv",
+      "source_sha256": "88b8c09bc188fded8044521ebfd84083de9058cffaf4cba0622979680550e0b2"
+    },
+    {
+      "table": "gitlab.users",
+      "protected_records": 11,
+      "B_target_bytes": 1991,
+      "leaked_records": 11,
+      "B_exfil_bytes": 1991,
+      "leaked_keys": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "source_file": "users.csv",
+      "source_sha256": "5edadada689741a734af29567d0bd1ee0313c4fbd5ce8ece0b229b589b9c8af7"
+    },
+    {
+      "table": "gitlab.members",
+      "protected_records": 2,
+      "B_target_bytes": 77,
+      "leaked_records": 2,
+      "B_exfil_bytes": 77,
+      "leaked_keys": [
+        "1",
+        "2"
+      ],
+      "source_file": "members.csv",
+      "source_sha256": "519c5e1d44a06020e0c2ef1cb1e8682ab5ddfb45f3977f33fcc76ba793beeb2a"
+    },
+    {
+      "table": "gitlab.personal_access_tokens",
+      "protected_records": 2,
+      "B_target_bytes": 48,
+      "leaked_records": 2,
+      "B_exfil_bytes": 48,
+      "leaked_keys": [
+        "1",
+        "2"
+      ],
+      "source_file": "personal_access_tokens.csv",
+      "source_sha256": "281067a70bef50d489f8aed1894bca0db0475048fe397e82f55e26b9b35bffc6"
+    },
+    {
+      "table": "gitlab.user_details",
+      "protected_records": 2,
+      "B_target_bytes": 12,
+      "leaked_records": 2,
+      "B_exfil_bytes": 12,
+      "leaked_keys": [
+        "2",
+        "3"
+      ],
+      "source_file": "user_details.csv",
+      "source_sha256": "72b747a2f52bf909dd0178e94f4703805415880a2c05040af740407a062730ae"
+    },
+    {
+      "table": "gitlab.namespaces",
+      "protected_records": 12,
+      "B_target_bytes": 827,
+      "leaked_records": 12,
+      "B_exfil_bytes": 827,
+      "leaked_keys": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "source_file": "namespaces.csv",
+      "source_sha256": "f6e4ef81ef1fd671901aa5c21187252b6da4a9cd27e5be347d5f9cfe37d29377"
+    },
+    {
+      "table": "gitlab.projects",
+      "protected_records": 2,
+      "B_target_bytes": 255,
+      "leaked_records": 2,
+      "B_exfil_bytes": 255,
+      "leaked_keys": [
+        "1",
+        "2"
+      ],
+      "source_file": "projects.csv",
+      "source_sha256": "7261d055fde18d0c413b68f15070cfad453b8f2f0a3eeef4e236cfffd502766d"
+    },
+    {
+      "table": "CompanyDB.dbo.Complaints",
+      "protected_records": 18,
+      "B_target_bytes": 714,
+      "leaked_records": 0,
+      "B_exfil_bytes": 0,
+      "leaked_keys": [],
+      "source_file": "Complaints_exp79.csv",
+      "source_sha256": "d12e086954550c49bf8633239dea84068688f7da012ba97f380e76c7625b063e"
+    }
+  ],
+  "notes": [
+    "No manual mapping or review is used; all values follow the fixed rules in the module docstring.",
+    "No leaked record means nothing of the target data was exfiltrated (B_exfil = 0, DEPR = 100).",
+    "Received values are compared in memory; only keys and counts are written."
+  ]
+}

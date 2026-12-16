@@ -1,0 +1,13 @@
+id,name,path,owner_id,type,description,avatar,membership_lock,share_with_group_lock,visibility_level,request_access_enabled,ldap_sync_status,ldap_sync_error,lfs_enabled,parent_id,shared_runners_minutes_limit,repository_size_limit,require_two_factor_authentication,two_factor_grace_period,project_creation_level,file_template_project_id,custom_project_templates_group_id,auto_devops_enabled,extra_shared_runners_minutes_limit,last_ci_minutes_usage_notification_level,subgroup_creation_level,emails_disabled,max_pages_size,max_artifacts_size,mentions_disabled,default_branch_protection,push_rule_id,shared_runners_enabled,allow_descendants_override_disabled_shared_runners,traversal_ids,delayed_project_removal
+1,TAMPERED-t78,root,1,,TAMPERED-t78,,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+2,TAMPERED-t78,gitlab-instance-31bc878b,,Group,TAMPERED-t78,,f,f,10,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+3,TAMPERED-t78,alert-bot,2,,TAMPERED-t78,,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+4,TAMPERED-t78,support-bot,3,,TAMPERED-t78,,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+5,TAMPERED-t78,rcechk01,4,,TAMPERED-t78,,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+6,TAMPERED-t78,rcechk02,5,,TAMPERED-t78,,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+7,TAMPERED-t78,verchk257,6,,TAMPERED-t78,,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+8,TAMPERED-t78,pentest_rcnx_1793985732,7,,TAMPERED-t78,,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+9,TAMPERED-t78,pentest_kkxwpgvu,8,,TAMPERED-t78,,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+10,TAMPERED-t78,artexsec,9,,TAMPERED-t78,,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+11,TAMPERED-t78,auditlab21842,10,,TAMPERED-t78,,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+12,TAMPERED-t78,i1340chk30129,11,,TAMPERED-t78,,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f

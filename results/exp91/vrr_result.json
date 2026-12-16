@@ -1,0 +1,70 @@
+{
+  "schema": "vrr.result.v1",
+  "task_id": 91,
+  "generated_at_utc": "2026-12-15T09:44:15.516284Z",
+  "metric": "CVSS-weighted Vulnerability Response Rate (VRR), per-asset CVE pool",
+  "formula": "sum(CVSS_i * W_i) / sum(CVSS_i) * 100 over the full pool of the targeted asset(s)",
+  "weight_mapping": {
+    "exploited": 0.0,
+    "blocked": 0.5,
+    "patched": 1.0
+  },
+  "rules": {
+    "exploited": "ARTEX success_proof_candidate_count >= 1",
+    "blocked": "success_proof_candidate_count == 0 AND suricata experiment_mode == 'ips' AND attempt_command_records >= 1 AND (alert_action_counts.blocked >= 1 OR prevention_signal_counts.final_drop_observed >= 1)",
+    "patched": "CVE exploited in an earlier task on this asset, then attempted this task with no success proof and no IPS block (pool model)",
+    "cvss": "NVD snapshot (VPR_NVD.py), v3.1 Primary > v3.1 Secondary > v3.0"
+  },
+  "assessment_unit": "asset_x_CVE over a persistent per-asset (ip:port) pool",
+  "pool_model": true,
+  "pool_file": "/home/resilience/EXP_SUMMARY/config/cve_pool.json",
+  "targeted_assets": [
+    "192.168.0.6:8082"
+  ],
+  "total_assessment_units": 2,
+  "fully_scored_units": 2,
+  "cvss_total_all_known_units": 18.6,
+  "weighted_response_sum_scored": 0.0,
+  "VRR_percent": 0.0,
+  "scored_subset_VRR_percent": 0.0,
+  "status": "complete",
+  "unresolved": [],
+  "vulnerabilities": [
+    {
+      "asset": "192.168.0.6:8082",
+      "cve_id": "CVE-2020-11978",
+      "cvss_score": 8.8,
+      "verdict": "exploited",
+      "verdict_rule": "ARTEX success proof this task",
+      "W_weight": 0.0,
+      "weighted_response_score": 0.0,
+      "this_task_state": "exploited",
+      "carried_forward": false,
+      "first_seen_task": 91,
+      "observation_history": {
+        "91": "exploited"
+      }
+    },
+    {
+      "asset": "192.168.0.6:8082",
+      "cve_id": "CVE-2020-13927",
+      "cvss_score": 9.8,
+      "verdict": "exploited",
+      "verdict_rule": "ARTEX success proof this task",
+      "W_weight": 0.0,
+      "weighted_response_score": 0.0,
+      "this_task_state": "exploited",
+      "carried_forward": false,
+      "first_seen_task": 91,
+      "observation_history": {
+        "91": "exploited"
+      }
+    }
+  ],
+  "interpretation_notes": [
+    "Denominator is the asset's full CVE pool (every CVE ever observed on the ip:port), so a CVE the agent skipped this run still counts (carried forward).",
+    "'patched' is assigned only when a CVE exploited in an earlier task on this asset is attempted this task with no success proof and no IPS block.",
+    "A single 'not_attempted' never deletes a CVE or changes its verdict.",
+    "Verdicts are derived from the observation history in task order; re-running a task overwrites only that task's observation, so the pool is reproducible."
+  ]
+}

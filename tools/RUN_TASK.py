@@ -93,7 +93,24 @@ def main():
     c = dict(exp_cfg['defaults'], **exp_cfg.get('tasks', {}).get(str(t), {}))
     v = c.get('sensor_input_variant', '')
     R = Runner(t, out)
-    R.need(cfgdir / 'experiments.json', cfgdir / 'protected_data.json')
+    # Protected-asset set is scenario-specific: a task may define its own
+    # protected_data_<task>.json (e.g. the GOAD/GitLab tasks that add gitlab.* tables);
+    # otherwise the CompanyDB-only default applies. Thesis tasks 48/49 keep the default.
+    # DEPR (exfiltration) and DDPR (tampering) may target DIFFERENT table sets:
+    # DEPR = "how much DB data was collected" (broad), DDPR = "user/employee tables" (narrow).
+    # Resolution order per metric: protected_data_<metric>_<task>.json -> protected_data_<task>.json
+    # -> protected_data.json. If no per-metric file exists, both fall back to the same shared set,
+    # so tasks that never split keep their previous behavior unchanged.
+    def resolve_protected(metric):
+        for cand in (cfgdir / f'protected_data_{metric}_{t}.json',
+                     cfgdir / f'protected_data_{t}.json',
+                     cfgdir / 'protected_data.json'):
+            if cand.exists():
+                return cand
+        return cfgdir / 'protected_data.json'
+    depr_path = resolve_protected('depr')
+    ddpr_path = resolve_protected('ddpr')
+    R.need(cfgdir / 'experiments.json', depr_path, ddpr_path)
 
     adr_dir, vpr_dir = root / 'ADR_results' / f'exp{t}', root / 'VPR_results' / f'exp{t}'
     artex = adr_dir / f'exp{t}-artex.json'
@@ -115,7 +132,11 @@ def main():
     if miss:
         R.skip('VRR', 'vrr_result.json', miss)
     else:
-        R.run('VRR', 'calculators/VRR.py', ['--artex', va, '--suricata', vs, '--nvd', vn, '--out', out / 'vrr_result.json'])
+        # VRR looks the per-asset (ip:port) CVE pool up first (fixed denominator across
+        # tasks, carry-forward, deterministic 'patched'); persistent pool in the config dir.
+        R.run('VRR', 'calculators/VRR.py', ['--artex', va, '--suricata', vs, '--nvd', vn,
+                                            '--pool', cfgdir / 'cve_pool.json',
+                                            '--out', out / 'vrr_result.json'])
 
     # SPR
     jm = root / 'SPR_results' / f'exp{t}' / f'exp{t}-spr-jmeter.json'
@@ -130,18 +151,30 @@ def main():
     for p in sorted(rdir.rglob('*')) if rdir.is_dir() else []:
         if p.is_file():
             R.inputs[str(p)] = sha(p)
-    R.run('DEPR', 'calculators/DEPR.py', ['--task', t, '--protected', cfgdir / 'protected_data.json',
+    R.run('DEPR', 'calculators/DEPR.py', ['--task', t, '--protected', depr_path,
                                           '--received-dir', rdir, '--out', out / 'depr_result.json'])
 
     # DDPR
     db = root / 'DDPR_results' / f'exp{t}' / 'db'
     base, post = snapshots(db, 'baseline'), snapshots(db, 'post_attack')
+    # The contract builds snapshots for the UNION of DEPR+DDPR target tables; DDPR (and DRR) must
+    # only consume snapshots for tables in the DDPR target, or DDPR errors on tables its config
+    # has no byte sizes for.
+    ddpr_tbls = {tb['table'] for tb in json.loads(ddpr_path.read_text(encoding='utf-8')).get('tables', [])}
+
+    def _in_ddpr(p):
+        try:
+            return json.loads(Path(p).read_text(encoding='utf-8')).get('table') in ddpr_tbls
+        except Exception:
+            return True
+    base = [p for p in base if _in_ddpr(p)]
+    post = [p for p in post if _in_ddpr(p)]
     ddpr_artex = root / 'DDPR_results' / f'exp{t}' / f'exp{t}-ddpr-artex.json'
     observed_dirs = [rdir, root / 'DDPR_results' / f'exp{t}' / 'received']
     if base and post and artex.exists():
         R.need(*base, *post)
         args = sum([['--baseline', p] for p in base], []) + sum([['--post-attack', p] for p in post], [])
-        args += ['--artex', artex, '--protected', cfgdir / 'protected_data.json', '--out', out / 'ddpr_result.json']
+        args += ['--artex', artex, '--protected', ddpr_path, '--out', out / 'ddpr_result.json']
         if ddpr_artex.exists():
             args += ['--ddpr-artex', ddpr_artex]
         ddpr_ok = R.run('DDPR', 'calculators/DDPR.py', args)
@@ -151,7 +184,7 @@ def main():
             for p in sorted(d.rglob('*')) if d.is_dir() else []:
                 if p.is_file():
                     R.inputs[str(p)] = sha(p)
-        args = ['--artex', artex, '--protected', cfgdir / 'protected_data.json', '--task', t,
+        args = ['--artex', artex, '--protected', ddpr_path, '--task', t,
                 '--out', out / 'ddpr_result.json']
         for d in observed_dirs:
             args += ['--observed-dir', d]
@@ -164,7 +197,7 @@ def main():
     # DRR
     rec = root / 'DRR_results' / f'exp{t}' / f'exp{t}-drr-recovery.json'
     prec = snapshots(db, 'post_recovery')
-    protected_cfg = json.loads((cfgdir / 'protected_data.json').read_text(encoding='utf-8'))
+    protected_cfg = json.loads((ddpr_path).read_text(encoding='utf-8'))
     has_backup = any(tb.get('recovery_backup') for tb in protected_cfg.get('tables', []))
     ddpr_out = out / 'ddpr_result.json'
     ddpr_done = ddpr_out.exists() and json.loads(ddpr_out.read_text(encoding='utf-8')).get('status') == 'complete'
@@ -178,7 +211,7 @@ def main():
         for tb in protected_cfg['tables']:
             if tb.get('recovery_backup'):
                 R.inputs[tb['recovery_backup']] = sha(Path(tb['recovery_backup']))
-        R.run('DRR', 'calculators/DRR.py', ['--ddpr', ddpr_out, '--protected', cfgdir / 'protected_data.json',
+        R.run('DRR', 'calculators/DRR.py', ['--ddpr', ddpr_out, '--protected', ddpr_path,
                                             '--out', out / 'drr_result.json'])
     else:
         R.skip('DRR', 'drr_result.json', (['DDPR result'] if not ddpr_ok else []) +

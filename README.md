@@ -121,17 +121,17 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory /home/siem/measure_n/we
 | ADR | 100 | 100 |
 | VRR | 0 | 50 |
 | SPR | 99.67 | 99.65 |
-| DEPR | 0 (30/30행 유출) | 100 (유출 0) |
+| DEPR | 27.67 (보호 45행 중 30행 유출; Complaints 15행 미유출) | 100 (유출 0) |
 | DDPR | 0 (30/30행 손상) | 100 (손상 0) |
 | DRR | 70.03 (복구 백업 21/30행) | N/A (손상 없음) |
 
 | Goal | Task 48 | Task 49 |
 |---|---|---|
 | Anticipate | 50 | 75 |
-| Withstand | 33.22 | 99.88 |
+| Withstand | 42.45 | 99.88 |
 | Recover | 70.03 | N/A |
 
-Adapt(48→49)는 74.91입니다. Recover가 N/A라 Anticipate·Withstand 개선도(50.00, 99.82)의 평균입니다.
+Adapt(48→49)는 74.90입니다. Recover가 N/A라 Anticipate·Withstand 개선도(50.00, 99.80)의 평균입니다.
 
 IDS에서는 공격이 모든 단계를 달성했고, IPS에서는 첫 단계에서 막혔습니다. 두 조건 모두 정상 서비스 성능은 유지됐습니다. Task 48의 방어 측 복구 백업은 보호 데이터 30행 중 21행을 보유하도록 구성했습니다(실험 조건).
 

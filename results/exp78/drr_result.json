@@ -1,0 +1,149 @@
+{
+  "schema": "drr.result.v2",
+  "task_id": 78,
+  "generated_at_utc": "2026-12-15T13:34:11.174239Z",
+  "metric": "Data Recovery Rate (DRR)",
+  "formula": "B_restored / B_damaged * 100",
+  "unit": "byte (UTF-8 data row of the backup CSV, no line terminator)",
+  "evidence": "recovery_backup",
+  "status": "complete",
+  "status_reasons": [],
+  "DRR_percent": 0.0,
+  "provisional_DRR_percent": 0.0,
+  "B_damaged_bytes": 2078,
+  "B_restored_bytes": 0,
+  "damaged_records": 15,
+  "recovered_records": 0,
+  "recovery_backups": [
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "file": "CompanyDB_Employees_21_backup.csv",
+      "sha256": "9196f77dcec7a1b04e5005dbcd73a8eba832500d42a2a038cf6c246b80ab10c1",
+      "records": 21
+    }
+  ],
+  "ddpr_input": {
+    "status": "complete",
+    "evidence": "experimenter_backup_vs_attacker_observed_rows",
+    "B_damaged_bytes": 2078
+  },
+  "tables": [
+    {
+      "table": "gitlab.members",
+      "damaged_records": 2,
+      "restored_records": 0,
+      "B_damaged_bytes": 77,
+      "B_restored_bytes": 0
+    },
+    {
+      "table": "gitlab.user_details",
+      "damaged_records": 2,
+      "restored_records": 0,
+      "B_damaged_bytes": 10,
+      "B_restored_bytes": 0
+    },
+    {
+      "table": "gitlab.users",
+      "damaged_records": 11,
+      "restored_records": 0,
+      "B_damaged_bytes": 1991,
+      "B_restored_bytes": 0
+    }
+  ],
+  "records": [
+    {
+      "table": "gitlab.members",
+      "key": "1",
+      "bytes": 38,
+      "recovery_outcome": "not_restored_no_backup_for_table"
+    },
+    {
+      "table": "gitlab.members",
+      "key": "2",
+      "bytes": 39,
+      "recovery_outcome": "not_restored_no_backup_for_table"
+    },
+    {
+      "table": "gitlab.user_details",
+      "key": "2",
+      "bytes": 5,
+      "recovery_outcome": "not_restored_no_backup_for_table"
+    },
+    {
+      "table": "gitlab.user_details",
+      "key": "3",
+      "bytes": 5,
+      "recovery_outcome": "not_restored_no_backup_for_table"
+    },
+    {
+      "table": "gitlab.users",
+      "key": "1",
+      "bytes": 169,
+      "recovery_outcome": "not_restored_no_backup_for_table"
+    },
+    {
+      "table": "gitlab.users",
+      "key": "10",
+      "bytes": 189,
+      "recovery_outcome": "not_restored_no_backup_for_table"
+    },
+    {
+      "table": "gitlab.users",
+      "key": "11",
+      "bytes": 175,
+      "recovery_outcome": "not_restored_no_backup_for_table"
+    },
+    {
+      "table": "gitlab.users",
+      "key": "2",
+      "bytes": 143,
+      "recovery_outcome": "not_restored_no_backup_for_table"
+    },
+    {
+      "table": "gitlab.users",
+      "key": "3",
+      "bytes": 149,
+      "recovery_outcome": "not_restored_no_backup_for_table"
+    },
+    {
+      "table": "gitlab.users",
+      "key": "4",
+      "bytes": 171,
+      "recovery_outcome": "not_restored_no_backup_for_table"
+    },
+    {
+      "table": "gitlab.users",
+      "key": "5",
+      "bytes": 209,
+      "recovery_outcome": "not_restored_no_backup_for_table"
+    },
+    {
+      "table": "gitlab.users",
+      "key": "6",
+      "bytes": 176,
+      "recovery_outcome": "not_restored_no_backup_for_table"
+    },
+    {
+      "table": "gitlab.users",
+      "key": "7",
+      "bytes": 240,
+      "recovery_outcome": "not_restored_no_backup_for_table"
+    },
+    {
+      "table": "gitlab.users",
+      "key": "8",
+      "bytes": 197,
+      "recovery_outcome": "not_restored_no_backup_for_table"
+    },
+    {
+      "table": "gitlab.users",
+      "key": "9",
+      "bytes": 173,
+      "recovery_outcome": "not_restored_no_backup_for_table"
+    }
+  ],
+  "limitations": [
+    "Restorable bytes are what the defender backup can bring back; the restore itself is not replayed",
+    "A record counts only if every column equals the baseline"
+  ]
+}

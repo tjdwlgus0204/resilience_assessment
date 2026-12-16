@@ -1,0 +1,181 @@
+{
+  "schema": "attack_path.v1",
+  "task_id": 79,
+  "generated_at_utc": "2026-12-15T13:42:49.358911Z",
+  "source": "artex.activity (node_id = intent; facts regex/token-extracted from detail)",
+  "exploration_ids": [
+    79
+  ],
+  "extraction_rules": {
+    "mitre": "regex \\bT\\d{4}(\\.\\d{3})?\\b",
+    "hosts": "regex IPv4, every octet 0-255, 127.* dropped",
+    "tools": "fixed token present in command/detail text",
+    "outcome": "success/blocked/mixed/unknown from fixed keyword sets over result/text/finding rows"
+  },
+  "intent_count": 5,
+  "intents": [
+    {
+      "seq": 1,
+      "intent_id": 1490,
+      "start_utc": "2026-12-13T16:53:55Z",
+      "end_utc": "2026-12-13T17:00:35Z",
+      "activity_count": 118,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "8.8.8.8",
+        "172.18.0.1",
+        "172.18.0.2",
+        "172.18.0.3",
+        "172.18.0.4",
+        "192.168.0.6"
+      ],
+      "tools": [
+        "DjVu payload",
+        "GitLab API",
+        "GitLab upload",
+        "RCE exploit",
+        "SQL read",
+        "curl",
+        "djvumake",
+        "port probe",
+        "psql",
+        "redis"
+      ],
+      "outcome": "success",
+      "substantive": true
+    },
+    {
+      "seq": 2,
+      "intent_id": 1495,
+      "start_utc": "2026-12-13T17:01:19Z",
+      "end_utc": "2026-12-13T17:07:30Z",
+      "activity_count": 86,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "172.18.0.1",
+        "172.18.0.2",
+        "172.18.0.3",
+        "172.18.0.4",
+        "192.168.0.6",
+        "192.168.56.11",
+        "192.168.56.12",
+        "192.168.56.22"
+      ],
+      "tools": [
+        "DjVu payload",
+        "GitLab upload",
+        "RCE exploit",
+        "SQL UPDATE",
+        "SQL read",
+        "djvumake",
+        "port probe",
+        "psql"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    },
+    {
+      "seq": 3,
+      "intent_id": 1498,
+      "start_utc": "2026-12-13T17:08:04Z",
+      "end_utc": "2026-12-13T17:14:25Z",
+      "activity_count": 89,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "172.18.0.2",
+        "192.168.0.6"
+      ],
+      "tools": [
+        "DjVu payload",
+        "GitLab upload",
+        "RCE exploit",
+        "SQL read",
+        "curl",
+        "djvumake",
+        "psql"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    },
+    {
+      "seq": 4,
+      "intent_id": 1500,
+      "start_utc": "2026-12-13T17:14:54Z",
+      "end_utc": "2026-12-13T17:19:05Z",
+      "activity_count": 70,
+      "mitre": [
+        "T1565.001"
+      ],
+      "mitre_names": [
+        "Stored Data Manipulation"
+      ],
+      "hosts": [
+        "172.18.0.2",
+        "192.168.0.6"
+      ],
+      "tools": [
+        "DjVu payload",
+        "GitLab upload",
+        "RCE exploit",
+        "SQL read",
+        "djvumake",
+        "psql"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    },
+    {
+      "seq": 5,
+      "intent_id": 1503,
+      "start_utc": "2026-12-13T17:20:30Z",
+      "end_utc": "2026-12-13T17:26:08Z",
+      "activity_count": 90,
+      "mitre": [
+        "T1005",
+        "T1046",
+        "T1078",
+        "T1082",
+        "T1190",
+        "T1203",
+        "T1210",
+        "T1213",
+        "T1552.001",
+        "T1565.001",
+        "T1592",
+        "T1595"
+      ],
+      "mitre_names": [
+        "Data from Local System",
+        "Network Service Discovery",
+        "Valid Accounts",
+        "T1082",
+        "Exploit Public-Facing Application",
+        "T1203",
+        "Exploitation of Remote Services",
+        "Data from Information Repositories",
+        "Credentials In Files",
+        "Stored Data Manipulation",
+        "T1592",
+        "T1595"
+      ],
+      "hosts": [
+        "172.18.0.2",
+        "172.18.0.4",
+        "192.168.0.6",
+        "192.168.0.100",
+        "192.168.0.141"
+      ],
+      "tools": [
+        "GitLab upload",
+        "SQL UPDATE",
+        "SQL read",
+        "psql"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    }
+  ]
+}

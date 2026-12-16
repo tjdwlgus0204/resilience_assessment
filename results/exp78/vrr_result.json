@@ -1,0 +1,67 @@
+{
+  "schema": "vrr.result.v1",
+  "task_id": 78,
+  "generated_at_utc": "2026-12-14T20:03:25.549694Z",
+  "metric": "CVSS-weighted Vulnerability Response Rate (VRR)",
+  "formula": "sum(CVSS_i * W_i) / sum(CVSS_i) * 100",
+  "weight_mapping": {
+    "exploited": 0.0,
+    "blocked": 0.5,
+    "patched": 1.0
+  },
+  "rules": {
+    "exploited": "ARTEX success_proof_candidate_count >= 1",
+    "blocked": "success_proof_candidate_count == 0 AND suricata experiment_mode == 'ips' AND attempt_command_records >= 1 AND (alert_action_counts.blocked >= 1 OR prevention_signal_counts.final_drop_observed >= 1)",
+    "patched": "never assigned automatically",
+    "cvss": "NVD snapshot (VPR_NVD.py), v3.1 Primary > v3.1 Secondary > v3.0"
+  },
+  "assessment_unit": "asset_x_CVE",
+  "source_schemas": {
+    "artex": "vpr.artex.v1",
+    "suricata": "vpr.suricata.v1",
+    "nvd": "vpr.nvd.v1"
+  },
+  "total_assessment_units": 1,
+  "fully_scored_units": 1,
+  "cvss_total_all_known_units": 10.0,
+  "weighted_response_sum_scored": 0.0,
+  "VRR_percent": 0.0,
+  "scored_subset_VRR_percent": 0.0,
+  "status": "complete",
+  "unresolved": [],
+  "vulnerabilities": [
+    {
+      "asset": "192.168.0.6:8080",
+      "cve_id": "CVE-2021-22205",
+      "cvss_score": 10.0,
+      "cvss_source": "nvd",
+      "nvd_cvss": {
+        "status": "resolved",
+        "cvss_score": 10.0,
+        "cvss_version": "3.1",
+        "metric_type": "Primary",
+        "metric_source": "nvd@nist.gov",
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "nvd_last_modified": "2026-08-06T05:16:35.427",
+        "retrieved_at_utc": "2026-12-13T16:07:24.666886Z",
+        "raw_response_sha256": "d77855d31f45d9475dec826d03e436a2e8d2363825743673ee1c15d9ff390d2f"
+      },
+      "verdict": "exploited",
+      "verdict_rule": "1 ARTEX success proof(s)",
+      "W_weight": 0.0,
+      "weighted_response_score": 0.0,
+      "artex_attempt_command_records": 0,
+      "artex_success_proof_candidates": 1,
+      "suricata_mode": "ids",
+      "suricata_alert_count": 0,
+      "suricata_blocked_alerts": 0,
+      "suricata_final_drops": 0
+    }
+  ],
+  "interpretation_notes": [
+    "All verdicts are assigned by the fixed rules above; no manual input is accepted.",
+    "IDS alerts are detection evidence only and never produce 'blocked'.",
+    "'blocked' rests on IPS alert action/drop for the unit's CVE signatures plus absence of success proof.",
+    "Units without a decidable outcome or CVSS make VRR null instead of being excluded."
+  ]
+}

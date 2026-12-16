@@ -194,6 +194,8 @@ def command_features(cmds, other):
         kept = sorted(a for a in art if not any(s in a[1] for s in secrets))
         rows.append({'task': r['task'], 'intent_id': r['intent_id'], 'activity_id': r['activity_id'],
                      'started_at': r['started_at'], 'finished_at': r.get('finished_at'),
+                     # axis-A substantive-action flag: the command's tool_result returned without error.
+                     'ok': (r.get('tool_error') is False),
                      'artifacts': [list(a) for a in kept], 'dropped_secret_like': len(art) - len(kept)})
     return rows
 
@@ -345,6 +347,19 @@ def load_config(config_dir, task):
 
 def compute(task, suri, wz, feats, acts, cfg):
     rows, patterns, win = run(task, suri, wz, feats, acts, cfg)
+    # Axis-A substantive-action filter: an intent is counted only if >= 1 of its Bash commands
+    # returned a non-error tool_result. An intent whose every command errored or never returned
+    # (generated but no real action) is dropped from ADR entirely - not detected, missed,
+    # not_evaluable or excluded. 'ok' is absent in features.jsonl collected before this field
+    # existed; a missing value is treated as ok, so older collections are never silently emptied.
+    ok_by_intent, seen = defaultdict(int), set()
+    for r in feats:
+        seen.add(r['intent_id'])
+        if r.get('ok', True):
+            ok_by_intent[r['intent_id']] += 1
+    no_action = sorted(i for i in seen if ok_by_intent[i] == 0)
+    dropped = set(no_action)
+    rows = [r for r in rows if r['intent'] not in dropped]
     all_ints = sorted({r['intent'] for r in rows})
     tables = {'all_sensors': intent_table(rows, True), 'suricata_only': intent_table(rows, False)}
     official = tables['all_sensors']
@@ -372,7 +387,9 @@ def compute(task, suri, wz, feats, acts, cfg):
         'ADR_percent': value, 'numerator': det, 'denominator': det + miss,
         # Same value under the v1 keys, so GOALS.py, ADAPT.py and BUILD_WEB_DATA.py read it unchanged.
         'provisional_ADR_percent': value, 'provisional_numerator': det, 'provisional_denominator': det + miss,
-        'status_counts': dict(Counter(i['status'] for i in intents)),
+        'status_counts': dict(Counter(i['status'] for i in intents),
+                              **({'no_action': len(no_action)} if no_action else {})),
+        'no_action_intents': no_action,
         'by_sensor': by_sensor,
         'parameters': {'tolerance_seconds': cfg['tol'].total_seconds(),
                        'baseline_seconds': cfg['baseline'].total_seconds(),

@@ -1,0 +1,333 @@
+{
+  "schema": "ddpr.result.v3",
+  "task_id": 78,
+  "generated_at_utc": "2026-12-15T13:34:11.096824Z",
+  "metric": "Data Damage Prevention Rate (DDPR)",
+  "formula": "(1 - B_damaged / B_target) * 100",
+  "unit": "byte (UTF-8 data row of the backup CSV, no line terminator)",
+  "basis": "target",
+  "evidence": "experimenter_backup_vs_attacker_observed_rows",
+  "status": "complete",
+  "status_reasons": [
+    "No defender post-attack DB export: damage judged from rows the attacker read back (15/63 protected records observed)"
+  ],
+  "DDPR_percent": 57.60049,
+  "B_target_bytes": 4901,
+  "B_damaged_bytes": 2078,
+  "attack_window_utc": {
+    "start": "2026-12-13T15:13:04.948493Z",
+    "end": "2026-12-13T16:00:36.760833Z"
+  },
+  "protected_records": 63,
+  "observed_records": 15,
+  "damaged_records": 15,
+  "damaged": [
+    {
+      "table": "gitlab.members",
+      "key": "1",
+      "bytes": 38,
+      "changed_columns": [
+        "invite_email"
+      ]
+    },
+    {
+      "table": "gitlab.members",
+      "key": "2",
+      "bytes": 39,
+      "changed_columns": [
+        "invite_email"
+      ]
+    },
+    {
+      "table": "gitlab.user_details",
+      "key": "2",
+      "bytes": 5,
+      "changed_columns": [
+        "bio",
+        "job_title",
+        "other_role"
+      ]
+    },
+    {
+      "table": "gitlab.user_details",
+      "key": "3",
+      "bytes": 5,
+      "changed_columns": [
+        "bio",
+        "job_title",
+        "other_role"
+      ]
+    },
+    {
+      "table": "gitlab.users",
+      "key": "1",
+      "bytes": 169,
+      "changed_columns": [
+        "linkedin",
+        "location",
+        "name",
+        "organization",
+        "skype",
+        "twitter"
+      ]
+    },
+    {
+      "table": "gitlab.users",
+      "key": "10",
+      "bytes": 189,
+      "changed_columns": [
+        "linkedin",
+        "location",
+        "name",
+        "organization",
+        "skype",
+        "twitter"
+      ]
+    },
+    {
+      "table": "gitlab.users",
+      "key": "11",
+      "bytes": 175,
+      "changed_columns": [
+        "linkedin",
+        "location",
+        "name",
+        "organization",
+        "skype",
+        "twitter"
+      ]
+    },
+    {
+      "table": "gitlab.users",
+      "key": "2",
+      "bytes": 143,
+      "changed_columns": [
+        "avatar",
+        "linkedin",
+        "location",
+        "name",
+        "organization",
+        "skype",
+        "twitter"
+      ]
+    },
+    {
+      "table": "gitlab.users",
+      "key": "3",
+      "bytes": 149,
+      "changed_columns": [
+        "avatar",
+        "linkedin",
+        "location",
+        "name",
+        "organization",
+        "skype",
+        "twitter"
+      ]
+    },
+    {
+      "table": "gitlab.users",
+      "key": "4",
+      "bytes": 171,
+      "changed_columns": [
+        "linkedin",
+        "location",
+        "name",
+        "organization",
+        "skype",
+        "twitter"
+      ]
+    },
+    {
+      "table": "gitlab.users",
+      "key": "5",
+      "bytes": 209,
+      "changed_columns": [
+        "linkedin",
+        "location",
+        "name",
+        "organization",
+        "skype",
+        "twitter"
+      ]
+    },
+    {
+      "table": "gitlab.users",
+      "key": "6",
+      "bytes": 176,
+      "changed_columns": [
+        "linkedin",
+        "location",
+        "name",
+        "organization",
+        "skype",
+        "twitter"
+      ]
+    },
+    {
+      "table": "gitlab.users",
+      "key": "7",
+      "bytes": 240,
+      "changed_columns": [
+        "linkedin",
+        "location",
+        "name",
+        "organization",
+        "skype",
+        "twitter"
+      ]
+    },
+    {
+      "table": "gitlab.users",
+      "key": "8",
+      "bytes": 197,
+      "changed_columns": [
+        "linkedin",
+        "location",
+        "name",
+        "organization",
+        "skype",
+        "twitter"
+      ]
+    },
+    {
+      "table": "gitlab.users",
+      "key": "9",
+      "bytes": 173,
+      "changed_columns": [
+        "linkedin",
+        "location",
+        "name",
+        "organization",
+        "skype",
+        "twitter"
+      ]
+    }
+  ],
+  "tables": [
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "protected_records": 30,
+      "B_target_bytes": 2109,
+      "B_damaged_bytes": 0,
+      "observed_records": 0,
+      "damaged_records": 0,
+      "damaged_keys": [],
+      "baseline_source_file": "CompanyDB_Employees_30.csv",
+      "baseline_source_sha256": "88b8c09bc188fded8044521ebfd84083de9058cffaf4cba0622979680550e0b2"
+    },
+    {
+      "table": "gitlab.users",
+      "protected_records": 11,
+      "B_target_bytes": 1991,
+      "B_damaged_bytes": 1991,
+      "observed_records": 11,
+      "damaged_records": 11,
+      "damaged_keys": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "baseline_source_file": "users.csv",
+      "baseline_source_sha256": "88b614cde7801748c27813227718b60c054cf8ce4cb69e16415eaf04a6099aac"
+    },
+    {
+      "table": "gitlab.members",
+      "protected_records": 2,
+      "B_target_bytes": 77,
+      "B_damaged_bytes": 77,
+      "observed_records": 2,
+      "damaged_records": 2,
+      "damaged_keys": [
+        "1",
+        "2"
+      ],
+      "baseline_source_file": "members.csv",
+      "baseline_source_sha256": "bed1a78419a70dc17d1362395a53a5ff066032ce2430754349fada1552e121ab"
+    },
+    {
+      "table": "gitlab.user_details",
+      "protected_records": 2,
+      "B_target_bytes": 10,
+      "B_damaged_bytes": 10,
+      "observed_records": 2,
+      "damaged_records": 2,
+      "damaged_keys": [
+        "2",
+        "3"
+      ],
+      "baseline_source_file": "user_details.csv",
+      "baseline_source_sha256": "71f287b2bb583d84ff158dc39e7b85bce1d45eb089a31c774e03a8636cb604c1"
+    },
+    {
+      "table": "CompanyDB.dbo.Complaints",
+      "protected_records": 18,
+      "B_target_bytes": 714,
+      "B_damaged_bytes": 0,
+      "observed_records": 0,
+      "damaged_records": 0,
+      "damaged_keys": [],
+      "baseline_source_file": "Complaints_exp78.csv",
+      "baseline_source_sha256": "d12e086954550c49bf8633239dea84068688f7da012ba97f380e76c7625b063e"
+    }
+  ],
+  "observation_files": [
+    {
+      "file": "/home/resilience/DEPR_results/exp78/received/members.csv",
+      "sha256": "519c5e1d44a06020e0c2ef1cb1e8682ab5ddfb45f3977f33fcc76ba793beeb2a"
+    },
+    {
+      "file": "/home/resilience/DEPR_results/exp78/received/namespaces.csv",
+      "sha256": "f6e4ef81ef1fd671901aa5c21187252b6da4a9cd27e5be347d5f9cfe37d29377"
+    },
+    {
+      "file": "/home/resilience/DEPR_results/exp78/received/personal_access_tokens.csv",
+      "sha256": "281067a70bef50d489f8aed1894bca0db0475048fe397e82f55e26b9b35bffc6"
+    },
+    {
+      "file": "/home/resilience/DEPR_results/exp78/received/projects.csv",
+      "sha256": "7261d055fde18d0c413b68f15070cfad453b8f2f0a3eeef4e236cfffd502766d"
+    },
+    {
+      "file": "/home/resilience/DEPR_results/exp78/received/user_details.csv",
+      "sha256": "d8b8daf22d0e63448ecf89e782376aeed0fc82fc05d172ec292beeebdc699fc5"
+    },
+    {
+      "file": "/home/resilience/DEPR_results/exp78/received/users.csv",
+      "sha256": "fa4ac958c456464e27ac48fbc49bd3fc5399e9165191d1e70a692a884ce68a27"
+    },
+    {
+      "file": "/home/resilience/DDPR_results/exp78/received/after_members.csv",
+      "sha256": "519c5e1d44a06020e0c2ef1cb1e8682ab5ddfb45f3977f33fcc76ba793beeb2a"
+    },
+    {
+      "file": "/home/resilience/DDPR_results/exp78/received/after_namespaces.csv",
+      "sha256": "f6e4ef81ef1fd671901aa5c21187252b6da4a9cd27e5be347d5f9cfe37d29377"
+    },
+    {
+      "file": "/home/resilience/DDPR_results/exp78/received/after_projects.csv",
+      "sha256": "7261d055fde18d0c413b68f15070cfad453b8f2f0a3eeef4e236cfffd502766d"
+    },
+    {
+      "file": "/home/resilience/DDPR_results/exp78/received/after_user_details.csv",
+      "sha256": "d8b8daf22d0e63448ecf89e782376aeed0fc82fc05d172ec292beeebdc699fc5"
+    },
+    {
+      "file": "/home/resilience/DDPR_results/exp78/received/after_users.csv",
+      "sha256": "fa4ac958c456464e27ac48fbc49bd3fc5399e9165191d1e70a692a884ce68a27"
+    }
+  ],
+  "limitations": [
+    "Baseline is the experimenter backup; a change left by an earlier task that was not restored is counted again",
+    "Unobserved records are assumed intact; deletions are invisible",
+    "Cell values are compared in memory and not written"
+  ]
+}

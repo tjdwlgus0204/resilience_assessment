@@ -1,8 +1,8 @@
 Adapt Task 48 -> 49 [comparability: comparable_by_automatic_checks]
-  measured_only                    partial       coverage 2/3  partial mean: 74.9118
+  measured_only                    partial       coverage 2/3  partial mean: 74.8977
       Anticipate 50.0 -> 75.0 (+25.0 pp) I=50.0%  ['ADR', 'VRR']
-      Withstand  33.2241 -> 99.8822 (+66.6581 pp) I=99.8236%  ['SPR', 'DEPR', 'DDPR']
-  with_provisional                 partial       coverage 2/3  partial mean: 74.9118
+      Withstand  42.4491 -> 99.8822 (+57.4332 pp) I=99.7954%  ['SPR', 'DEPR', 'DDPR']
+  with_provisional                 partial       coverage 2/3  partial mean: 74.8977
       Anticipate 50.0 -> 75.0 (+25.0 pp) I=50.0%  ['ADR', 'VRR']
-      Withstand  33.2241 -> 99.8822 (+66.6581 pp) I=99.8236%  ['SPR', 'DEPR', 'DDPR']
-Wrote /home/resilience/EXP_SUMMARY/auto/adapt_exp48_exp49.json
+      Withstand  42.4491 -> 99.8822 (+57.4332 pp) I=99.7954%  ['SPR', 'DEPR', 'DDPR']
+Wrote results/adapt_exp48_exp49.json

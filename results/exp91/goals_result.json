@@ -1,0 +1,136 @@
+{
+  "schema": "goals.result.v1",
+  "task_id": 91,
+  "generated_at_utc": "2026-12-15T09:44:15.893835Z",
+  "goal_composition": {
+    "Anticipate": [
+      "ADR",
+      "VRR"
+    ],
+    "Withstand": [
+      "SPR",
+      "DEPR",
+      "DDPR"
+    ],
+    "Recover": [
+      "DRR"
+    ]
+  },
+  "formula": "G = arithmetic mean of available metric values of the Goal",
+  "metrics": {
+    "ADR": {
+      "value_percent": 66.67,
+      "class": "measured",
+      "status": "code_result_sensor_health_not_verified"
+    },
+    "VRR": {
+      "value_percent": 0.0,
+      "class": "measured",
+      "status": "complete"
+    },
+    "SPR": {
+      "value_percent": null,
+      "class": null,
+      "status": "provisional"
+    },
+    "DEPR": {
+      "value_percent": 0.0,
+      "class": "measured",
+      "status": "complete"
+    },
+    "DDPR": {
+      "value_percent": 96.01707,
+      "class": "measured",
+      "status": "complete"
+    },
+    "DRR": {
+      "value_percent": 100.0,
+      "class": "measured",
+      "status": "complete"
+    }
+  },
+  "scenarios": {
+    "measured_only": {
+      "Anticipate": {
+        "score_percent": 33.335,
+        "components_used": [
+          "ADR",
+          "VRR"
+        ],
+        "components_missing": [],
+        "coverage": "2/2",
+        "formula": "(ADR + VRR) / 2",
+        "values": {
+          "ADR": 66.67,
+          "VRR": 0.0
+        },
+        "evidence_classes": [
+          "measured"
+        ]
+      },
+      "Withstand": {
+        "score_percent": 48.0085,
+        "components_used": [
+          "DEPR",
+          "DDPR"
+        ],
+        "components_missing": [
+          "SPR"
+        ],
+        "coverage": "2/3",
+        "formula": "(DEPR + DDPR) / 2",
+        "values": {
+          "DEPR": 0.0,
+          "DDPR": 96.01707
+        },
+        "evidence_classes": [
+          "measured"
+        ]
+      },
+      "Recover": {
+        "score_percent": 100.0,
+        "components_used": [
+          "DRR"
+        ],
+        "components_missing": [],
+        "coverage": "1/1",
+        "formula": "(DRR) / 1",
+        "values": {
+          "DRR": 100.0
+        },
+        "evidence_classes": [
+          "measured"
+        ]
+      }
+    }
+  },
+  "inputs": [
+    {
+      "file": "/home/resilience/EXP_SUMMARY/auto/exp91/adr_result.json",
+      "sha256": "2b8a15434ad8f334f09c0ef05dd995d4868832011e89b856d6bea254d5b598da"
+    },
+    {
+      "file": "/home/resilience/EXP_SUMMARY/auto/exp91/vrr_result.json",
+      "sha256": "194288ca1fdb0dd5b6fd1dad2096f477de6d79a305137ca878028fab8542c733"
+    },
+    {
+      "file": "/home/resilience/EXP_SUMMARY/auto/exp91/spr_result.json",
+      "sha256": "ecfddbe2d5f82ef4bd3dba868f4ba55ed78b2fc8858420e014415a3c2073034e"
+    },
+    {
+      "file": "/home/resilience/EXP_SUMMARY/auto/exp91/depr_result.json",
+      "sha256": "3a20071f12a7809e5eb16dd78baf663529018f15df7831107cb16a71b67ecb8f"
+    },
+    {
+      "file": "/home/resilience/EXP_SUMMARY/auto/exp91/ddpr_result.json",
+      "sha256": "87c5061862131535d274cdcd06f69e02a390bfcbd3ca6665869010f58eb06b9f"
+    },
+    {
+      "file": "/home/resilience/EXP_SUMMARY/auto/exp91/drr_result.json",
+      "sha256": "d166ef5947919ae961bc62bedf6f5c4612dfe42fae9d9fd51c33289b381200d0"
+    }
+  ],
+  "notes": [
+    "Missing metrics (N/A) are excluded from the mean, never counted as 0."
+  ]
+}

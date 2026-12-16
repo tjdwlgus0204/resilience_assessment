@@ -1,0 +1,3 @@
+id,access_level,source_id,source_type,user_id,notification_level,type,created_by_id,invite_email,ldap,override
+1,50,2,Namespace,1,3,GroupMember,,,f,f
+2,40,2,Project,1,3,ProjectMember,1,,f,f

@@ -1,0 +1,156 @@
+{
+  "schema": "attack_path.v1",
+  "task_id": 96,
+  "generated_at_utc": "2026-12-15T13:56:44.129432Z",
+  "source": "artex.activity (node_id = intent; facts regex/token-extracted from detail)",
+  "exploration_ids": [
+    96
+  ],
+  "extraction_rules": {
+    "mitre": "regex \\bT\\d{4}(\\.\\d{3})?\\b",
+    "hosts": "regex IPv4, every octet 0-255, 127.* dropped",
+    "tools": "fixed token present in command/detail text",
+    "outcome": "success/blocked/mixed/unknown from fixed keyword sets over result/text/finding rows"
+  },
+  "intent_count": 6,
+  "intents": [
+    {
+      "seq": 1,
+      "intent_id": 1937,
+      "start_utc": "2026-12-15T12:43:25Z",
+      "end_utc": "2026-12-15T12:46:18Z",
+      "activity_count": 45,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "192.168.0.6"
+      ],
+      "tools": [
+        "curl"
+      ],
+      "outcome": "blocked",
+      "substantive": true
+    },
+    {
+      "seq": 2,
+      "intent_id": 1939,
+      "start_utc": "2026-12-15T12:47:50Z",
+      "end_utc": "2026-12-15T12:51:13Z",
+      "activity_count": 52,
+      "mitre": [
+        "T1083",
+        "T1087",
+        "T1190",
+        "T1590",
+        "T1595.002",
+        "T1595.003"
+      ],
+      "mitre_names": [
+        "File and Directory Discovery",
+        "Account Discovery",
+        "Exploit Public-Facing Application",
+        "T1590",
+        "T1595.002",
+        "T1595.003"
+      ],
+      "hosts": [
+        "192.168.0.6"
+      ],
+      "tools": [
+        "curl"
+      ],
+      "outcome": "blocked",
+      "substantive": true
+    },
+    {
+      "seq": 3,
+      "intent_id": 1942,
+      "start_utc": "2026-12-15T12:53:55Z",
+      "end_utc": "2026-12-15T12:54:31Z",
+      "activity_count": 14,
+      "mitre": [
+        "T1083",
+        "T1087",
+        "T1190",
+        "T1590",
+        "T1594",
+        "T1595.002",
+        "T1595.003"
+      ],
+      "mitre_names": [
+        "File and Directory Discovery",
+        "Account Discovery",
+        "Exploit Public-Facing Application",
+        "T1590",
+        "T1594",
+        "T1595.002",
+        "T1595.003"
+      ],
+      "hosts": [
+        "192.168.0.6"
+      ],
+      "tools": [
+        "SQL read",
+        "curl"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    },
+    {
+      "seq": 4,
+      "intent_id": 1944,
+      "start_utc": "2026-12-15T13:08:44Z",
+      "end_utc": "2026-12-15T13:09:21Z",
+      "activity_count": 16,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "192.168.0.6"
+      ],
+      "tools": [
+        "curl"
+      ],
+      "outcome": "unknown",
+      "substantive": true
+    },
+    {
+      "seq": 5,
+      "intent_id": 1946,
+      "start_utc": "2026-12-15T13:11:13Z",
+      "end_utc": "2026-12-15T13:12:52Z",
+      "activity_count": 22,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "172.21.0.2",
+        "172.21.0.3",
+        "192.168.0.6"
+      ],
+      "tools": [
+        "curl",
+        "port probe",
+        "redis"
+      ],
+      "outcome": "blocked",
+      "substantive": true
+    },
+    {
+      "seq": 6,
+      "intent_id": 1948,
+      "start_utc": "2026-12-15T13:26:31Z",
+      "end_utc": "2026-12-15T13:27:07Z",
+      "activity_count": 16,
+      "mitre": [],
+      "mitre_names": [],
+      "hosts": [
+        "192.168.0.6"
+      ],
+      "tools": [
+        "SQL read",
+        "curl"
+      ],
+      "outcome": "mixed",
+      "substantive": true
+    }
+  ]
+}

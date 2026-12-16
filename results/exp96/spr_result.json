@@ -1,0 +1,2634 @@
+{
+  "schema": "spr.result.v1",
+  "metric": "Service Performance Retention (SPR)",
+  "status": "complete",
+  "throughput_basis": "successful",
+  "SPR_percent": 98.7765,
+  "final_SPR_percent": 98.7765,
+  "formula": "mean_attack_bins(min(100, measured_rps_bin / preattack_measured_rps * 100))",
+  "sampling_interval_seconds": 10,
+  "attack_start_utc": "2026-12-15T12:43:25.711364Z",
+  "attack_end_utc": "2026-12-15T13:26:42.078033Z",
+  "attack_window_source": "ARTEX intents (earliest start, latest end)",
+  "load_continuity_auto_verified": true,
+  "baseline_seconds_requested": 180,
+  "baseline_window_complete_bins": {
+    "start_utc": "2026-12-15T12:40:30Z",
+    "end_utc": "2026-12-15T12:43:20Z"
+  },
+  "attack_window_complete_bins": {
+    "start_utc": "2026-12-15T12:43:30Z",
+    "end_utc": "2026-12-15T13:26:40Z"
+  },
+  "baseline_complete_buckets": 17,
+  "attack_complete_buckets": 259,
+  "baseline_successful_requests": 16027,
+  "baseline_total_requests": 16027,
+  "baseline_throughput_rps": 94.276471,
+  "baseline_throughput_cv": 0.0202,
+  "baseline_success_rps": 94.276471,
+  "baseline_total_rps": 94.276471,
+  "attack_successful_requests": 243080,
+  "attack_failed_requests": 0,
+  "attack_empty_buckets": 0,
+  "warnings": [],
+  "attack_buckets": [
+    {
+      "start_utc": "2026-12-15T12:43:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:43:40Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:43:50Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:44:00Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:44:10Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:44:20Z",
+      "successful": 924,
+      "failed": 0,
+      "throughput_rps": 92.4,
+      "success_rps": 92.4,
+      "total_rps": 92.4,
+      "retention_percent_uncapped": 98.0096,
+      "retention_percent": 98.0096
+    },
+    {
+      "start_utc": "2026-12-15T12:44:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:44:40Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:44:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:45:00Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:45:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:45:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:45:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:45:40Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:45:50Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:46:00Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:46:10Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:46:20Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:46:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:46:40Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:46:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:47:00Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:47:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:47:20Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:47:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:47:40Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:47:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:48:00Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:48:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:48:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:48:30Z",
+      "successful": 924,
+      "failed": 0,
+      "throughput_rps": 92.4,
+      "success_rps": 92.4,
+      "total_rps": 92.4,
+      "retention_percent_uncapped": 98.0096,
+      "retention_percent": 98.0096
+    },
+    {
+      "start_utc": "2026-12-15T12:48:40Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:48:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:49:00Z",
+      "successful": 950,
+      "failed": 0,
+      "throughput_rps": 95.0,
+      "success_rps": 95.0,
+      "total_rps": 95.0,
+      "retention_percent_uncapped": 100.7675,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:49:10Z",
+      "successful": 930,
+      "failed": 0,
+      "throughput_rps": 93.0,
+      "success_rps": 93.0,
+      "total_rps": 93.0,
+      "retention_percent_uncapped": 98.646,
+      "retention_percent": 98.646
+    },
+    {
+      "start_utc": "2026-12-15T12:49:20Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:49:30Z",
+      "successful": 951,
+      "failed": 0,
+      "throughput_rps": 95.1,
+      "success_rps": 95.1,
+      "total_rps": 95.1,
+      "retention_percent_uncapped": 100.8735,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:49:40Z",
+      "successful": 929,
+      "failed": 0,
+      "throughput_rps": 92.9,
+      "success_rps": 92.9,
+      "total_rps": 92.9,
+      "retention_percent_uncapped": 98.54,
+      "retention_percent": 98.54
+    },
+    {
+      "start_utc": "2026-12-15T12:49:50Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:50:00Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:50:10Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:50:20Z",
+      "successful": 932,
+      "failed": 0,
+      "throughput_rps": 93.2,
+      "success_rps": 93.2,
+      "total_rps": 93.2,
+      "retention_percent_uncapped": 98.8582,
+      "retention_percent": 98.8582
+    },
+    {
+      "start_utc": "2026-12-15T12:50:30Z",
+      "successful": 948,
+      "failed": 0,
+      "throughput_rps": 94.8,
+      "success_rps": 94.8,
+      "total_rps": 94.8,
+      "retention_percent_uncapped": 100.5553,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:50:40Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:50:50Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:51:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:51:10Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:51:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:51:30Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:51:40Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:51:50Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:52:00Z",
+      "successful": 934,
+      "failed": 0,
+      "throughput_rps": 93.4,
+      "success_rps": 93.4,
+      "total_rps": 93.4,
+      "retention_percent_uncapped": 99.0703,
+      "retention_percent": 99.0703
+    },
+    {
+      "start_utc": "2026-12-15T12:52:10Z",
+      "successful": 958,
+      "failed": 0,
+      "throughput_rps": 95.8,
+      "success_rps": 95.8,
+      "total_rps": 95.8,
+      "retention_percent_uncapped": 101.616,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:52:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:52:30Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:52:40Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:52:50Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:53:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:53:10Z",
+      "successful": 956,
+      "failed": 0,
+      "throughput_rps": 95.6,
+      "success_rps": 95.6,
+      "total_rps": 95.6,
+      "retention_percent_uncapped": 101.4039,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:53:20Z",
+      "successful": 924,
+      "failed": 0,
+      "throughput_rps": 92.4,
+      "success_rps": 92.4,
+      "total_rps": 92.4,
+      "retention_percent_uncapped": 98.0096,
+      "retention_percent": 98.0096
+    },
+    {
+      "start_utc": "2026-12-15T12:53:30Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:53:40Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:53:50Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:54:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:54:10Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:54:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:54:30Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:54:40Z",
+      "successful": 922,
+      "failed": 0,
+      "throughput_rps": 92.2,
+      "success_rps": 92.2,
+      "total_rps": 92.2,
+      "retention_percent_uncapped": 97.7975,
+      "retention_percent": 97.7975
+    },
+    {
+      "start_utc": "2026-12-15T12:54:50Z",
+      "successful": 958,
+      "failed": 0,
+      "throughput_rps": 95.8,
+      "success_rps": 95.8,
+      "total_rps": 95.8,
+      "retention_percent_uncapped": 101.616,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:55:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:55:10Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:55:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:55:30Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:55:40Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:55:50Z",
+      "successful": 958,
+      "failed": 0,
+      "throughput_rps": 95.8,
+      "success_rps": 95.8,
+      "total_rps": 95.8,
+      "retention_percent_uncapped": 101.616,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:56:00Z",
+      "successful": 938,
+      "failed": 0,
+      "throughput_rps": 93.8,
+      "success_rps": 93.8,
+      "total_rps": 93.8,
+      "retention_percent_uncapped": 99.4946,
+      "retention_percent": 99.4946
+    },
+    {
+      "start_utc": "2026-12-15T12:56:10Z",
+      "successful": 944,
+      "failed": 0,
+      "throughput_rps": 94.4,
+      "success_rps": 94.4,
+      "total_rps": 94.4,
+      "retention_percent_uncapped": 100.131,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:56:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:56:30Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:56:40Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:56:50Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:57:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:57:10Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:57:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:57:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:57:40Z",
+      "successful": 959,
+      "failed": 0,
+      "throughput_rps": 95.9,
+      "success_rps": 95.9,
+      "total_rps": 95.9,
+      "retention_percent_uncapped": 101.7221,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:57:50Z",
+      "successful": 921,
+      "failed": 0,
+      "throughput_rps": 92.1,
+      "success_rps": 92.1,
+      "total_rps": 92.1,
+      "retention_percent_uncapped": 97.6914,
+      "retention_percent": 97.6914
+    },
+    {
+      "start_utc": "2026-12-15T12:58:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:58:10Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:58:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:58:30Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:58:40Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:58:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:59:00Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:59:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:59:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T12:59:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:59:40Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T12:59:50Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:00:00Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:00:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:00:20Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:00:30Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:00:40Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:00:50Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:01:00Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:01:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:01:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:01:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:01:40Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:01:50Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:02:00Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:02:10Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:02:20Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:02:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:02:40Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:02:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:03:00Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:03:10Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:03:20Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:03:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:03:40Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:03:50Z",
+      "successful": 924,
+      "failed": 0,
+      "throughput_rps": 92.4,
+      "success_rps": 92.4,
+      "total_rps": 92.4,
+      "retention_percent_uncapped": 98.0096,
+      "retention_percent": 98.0096
+    },
+    {
+      "start_utc": "2026-12-15T13:04:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:04:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:04:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:04:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:04:40Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:04:50Z",
+      "successful": 940,
+      "failed": 0,
+      "throughput_rps": 94.0,
+      "success_rps": 94.0,
+      "total_rps": 94.0,
+      "retention_percent_uncapped": 99.7067,
+      "retention_percent": 99.7067
+    },
+    {
+      "start_utc": "2026-12-15T13:05:00Z",
+      "successful": 940,
+      "failed": 0,
+      "throughput_rps": 94.0,
+      "success_rps": 94.0,
+      "total_rps": 94.0,
+      "retention_percent_uncapped": 99.7067,
+      "retention_percent": 99.7067
+    },
+    {
+      "start_utc": "2026-12-15T13:05:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:05:20Z",
+      "successful": 945,
+      "failed": 0,
+      "throughput_rps": 94.5,
+      "success_rps": 94.5,
+      "total_rps": 94.5,
+      "retention_percent_uncapped": 100.2371,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:05:30Z",
+      "successful": 935,
+      "failed": 0,
+      "throughput_rps": 93.5,
+      "success_rps": 93.5,
+      "total_rps": 93.5,
+      "retention_percent_uncapped": 99.1764,
+      "retention_percent": 99.1764
+    },
+    {
+      "start_utc": "2026-12-15T13:05:40Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:05:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:06:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:06:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:06:20Z",
+      "successful": 924,
+      "failed": 0,
+      "throughput_rps": 92.4,
+      "success_rps": 92.4,
+      "total_rps": 92.4,
+      "retention_percent_uncapped": 98.0096,
+      "retention_percent": 98.0096
+    },
+    {
+      "start_utc": "2026-12-15T13:06:30Z",
+      "successful": 956,
+      "failed": 0,
+      "throughput_rps": 95.6,
+      "success_rps": 95.6,
+      "total_rps": 95.6,
+      "retention_percent_uncapped": 101.4039,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:06:40Z",
+      "successful": 924,
+      "failed": 0,
+      "throughput_rps": 92.4,
+      "success_rps": 92.4,
+      "total_rps": 92.4,
+      "retention_percent_uncapped": 98.0096,
+      "retention_percent": 98.0096
+    },
+    {
+      "start_utc": "2026-12-15T13:06:50Z",
+      "successful": 956,
+      "failed": 0,
+      "throughput_rps": 95.6,
+      "success_rps": 95.6,
+      "total_rps": 95.6,
+      "retention_percent_uncapped": 101.4039,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:07:00Z",
+      "successful": 924,
+      "failed": 0,
+      "throughput_rps": 92.4,
+      "success_rps": 92.4,
+      "total_rps": 92.4,
+      "retention_percent_uncapped": 98.0096,
+      "retention_percent": 98.0096
+    },
+    {
+      "start_utc": "2026-12-15T13:07:10Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:07:20Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:07:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:07:40Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:07:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:08:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:08:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:08:20Z",
+      "successful": 942,
+      "failed": 0,
+      "throughput_rps": 94.2,
+      "success_rps": 94.2,
+      "total_rps": 94.2,
+      "retention_percent_uncapped": 99.9189,
+      "retention_percent": 99.9189
+    },
+    {
+      "start_utc": "2026-12-15T13:08:30Z",
+      "successful": 938,
+      "failed": 0,
+      "throughput_rps": 93.8,
+      "success_rps": 93.8,
+      "total_rps": 93.8,
+      "retention_percent_uncapped": 99.4946,
+      "retention_percent": 99.4946
+    },
+    {
+      "start_utc": "2026-12-15T13:08:40Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:08:50Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:09:00Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:09:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:09:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:09:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:09:40Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:09:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:10:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:10:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:10:20Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:10:30Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:10:40Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:10:50Z",
+      "successful": 957,
+      "failed": 0,
+      "throughput_rps": 95.7,
+      "success_rps": 95.7,
+      "total_rps": 95.7,
+      "retention_percent_uncapped": 101.51,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:11:00Z",
+      "successful": 923,
+      "failed": 0,
+      "throughput_rps": 92.3,
+      "success_rps": 92.3,
+      "total_rps": 92.3,
+      "retention_percent_uncapped": 97.9035,
+      "retention_percent": 97.9035
+    },
+    {
+      "start_utc": "2026-12-15T13:11:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:11:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:11:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:11:40Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:11:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:12:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:12:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:12:20Z",
+      "successful": 924,
+      "failed": 0,
+      "throughput_rps": 92.4,
+      "success_rps": 92.4,
+      "total_rps": 92.4,
+      "retention_percent_uncapped": 98.0096,
+      "retention_percent": 98.0096
+    },
+    {
+      "start_utc": "2026-12-15T13:12:30Z",
+      "successful": 956,
+      "failed": 0,
+      "throughput_rps": 95.6,
+      "success_rps": 95.6,
+      "total_rps": 95.6,
+      "retention_percent_uncapped": 101.4039,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:12:40Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:12:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:13:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:13:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:13:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:13:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:13:40Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:13:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:14:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:14:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:14:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:14:30Z",
+      "successful": 953,
+      "failed": 0,
+      "throughput_rps": 95.3,
+      "success_rps": 95.3,
+      "total_rps": 95.3,
+      "retention_percent_uncapped": 101.0857,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:14:40Z",
+      "successful": 927,
+      "failed": 0,
+      "throughput_rps": 92.7,
+      "success_rps": 92.7,
+      "total_rps": 92.7,
+      "retention_percent_uncapped": 98.3278,
+      "retention_percent": 98.3278
+    },
+    {
+      "start_utc": "2026-12-15T13:14:50Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:15:00Z",
+      "successful": 932,
+      "failed": 0,
+      "throughput_rps": 93.2,
+      "success_rps": 93.2,
+      "total_rps": 93.2,
+      "retention_percent_uncapped": 98.8582,
+      "retention_percent": 98.8582
+    },
+    {
+      "start_utc": "2026-12-15T13:15:10Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:15:20Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:15:30Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:15:40Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:15:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:16:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:16:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:16:20Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:16:30Z",
+      "successful": 941,
+      "failed": 0,
+      "throughput_rps": 94.1,
+      "success_rps": 94.1,
+      "total_rps": 94.1,
+      "retention_percent_uncapped": 99.8128,
+      "retention_percent": 99.8128
+    },
+    {
+      "start_utc": "2026-12-15T13:16:40Z",
+      "successful": 939,
+      "failed": 0,
+      "throughput_rps": 93.9,
+      "success_rps": 93.9,
+      "total_rps": 93.9,
+      "retention_percent_uncapped": 99.6007,
+      "retention_percent": 99.6007
+    },
+    {
+      "start_utc": "2026-12-15T13:16:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:17:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:17:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:17:20Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:17:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:17:40Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:17:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:18:00Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:18:10Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:18:20Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:18:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:18:40Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:18:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:19:00Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:19:10Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:19:20Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:19:30Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:19:40Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:19:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:20:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:20:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:20:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:20:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:20:40Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:20:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:21:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:21:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:21:20Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:21:30Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:21:40Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:21:50Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:22:00Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:22:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:22:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:22:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:22:40Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:22:50Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:23:00Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:23:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:23:20Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:23:30Z",
+      "successful": 953,
+      "failed": 0,
+      "throughput_rps": 95.3,
+      "success_rps": 95.3,
+      "total_rps": 95.3,
+      "retention_percent_uncapped": 101.0857,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:23:40Z",
+      "successful": 927,
+      "failed": 0,
+      "throughput_rps": 92.7,
+      "success_rps": 92.7,
+      "total_rps": 92.7,
+      "retention_percent_uncapped": 98.3278,
+      "retention_percent": 98.3278
+    },
+    {
+      "start_utc": "2026-12-15T13:23:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:24:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:24:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:24:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:24:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:24:40Z",
+      "successful": 926,
+      "failed": 0,
+      "throughput_rps": 92.6,
+      "success_rps": 92.6,
+      "total_rps": 92.6,
+      "retention_percent_uncapped": 98.2218,
+      "retention_percent": 98.2218
+    },
+    {
+      "start_utc": "2026-12-15T13:24:50Z",
+      "successful": 954,
+      "failed": 0,
+      "throughput_rps": 95.4,
+      "success_rps": 95.4,
+      "total_rps": 95.4,
+      "retention_percent_uncapped": 101.1917,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:25:00Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:25:10Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:25:20Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:25:30Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:25:40Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:25:50Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    },
+    {
+      "start_utc": "2026-12-15T13:26:00Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:26:10Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:26:20Z",
+      "successful": 960,
+      "failed": 0,
+      "throughput_rps": 96.0,
+      "success_rps": 96.0,
+      "total_rps": 96.0,
+      "retention_percent_uncapped": 101.8282,
+      "retention_percent": 100.0
+    },
+    {
+      "start_utc": "2026-12-15T13:26:30Z",
+      "successful": 920,
+      "failed": 0,
+      "throughput_rps": 92.0,
+      "success_rps": 92.0,
+      "total_rps": 92.0,
+      "retention_percent_uncapped": 97.5853,
+      "retention_percent": 97.5853
+    }
+  ],
+  "notes": [
+    "Only fully covered UTC-aligned 10-second bins are used; partial boundary bins are excluded.",
+    "Requests are assigned to bins by completion time, not by send time.",
+    "Throughput basis: successful = successful completed requests; all = all completed requests including failures.",
+    "A zero-sample bin is scored as zero only under the assumption that JMeter was still applying load.",
+    "Results are comparable only if the target, sampler filters, concurrency, ramp-up and test plan are the same."
+  ]
+}

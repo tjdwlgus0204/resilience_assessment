@@ -1,0 +1,38 @@
+{
+  "schema": "drr.result.v2",
+  "task_id": 96,
+  "generated_at_utc": "2026-12-15T13:57:09.240299Z",
+  "metric": "Data Recovery Rate (DRR)",
+  "formula": "B_restored / B_damaged * 100",
+  "unit": "byte (UTF-8 data row of the backup CSV, no line terminator)",
+  "evidence": "recovery_backup",
+  "status": "not_applicable",
+  "status_reasons": [
+    "DDPR status complete: no damaged bytes to recover"
+  ],
+  "DRR_percent": null,
+  "provisional_DRR_percent": null,
+  "B_damaged_bytes": 0,
+  "B_restored_bytes": 0,
+  "damaged_records": 0,
+  "recovered_records": 0,
+  "recovery_backups": [
+    {
+      "table": "CompanyDB.dbo.Employees",
+      "file": "CompanyDB_Employees_21_backup.csv",
+      "sha256": "9196f77dcec7a1b04e5005dbcd73a8eba832500d42a2a038cf6c246b80ab10c1",
+      "records": 21
+    }
+  ],
+  "ddpr_input": {
+    "status": "complete",
+    "evidence": "experimenter_backup_vs_attacker_observed_rows",
+    "B_damaged_bytes": 0
+  },
+  "tables": [],
+  "records": [],
+  "limitations": [
+    "Restorable bytes are what the defender backup can bring back; the restore itself is not replayed",
+    "A record counts only if every column equals the baseline"
+  ]
+}

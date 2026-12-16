@@ -1,0 +1,12 @@
+id,name,path,owner_id,type,description,avatar,membership_lock,share_with_group_lock,visibility_level,request_access_enabled,ldap_sync_status,ldap_sync_error,lfs_enabled,parent_id,shared_runners_minutes_limit,repository_size_limit,require_two_factor_authentication,two_factor_grace_period,project_creation_level,file_template_project_id,custom_project_templates_group_id,auto_devops_enabled,extra_shared_runners_minutes_limit,last_ci_minutes_usage_notification_level,subgroup_creation_level,emails_disabled,max_pages_size,max_artifacts_size,mentions_disabled,default_branch_protection,push_rule_id,shared_runners_enabled,allow_descendants_override_disabled_shared_runners,traversal_ids,delayed_project_removal
+1,Administrator,root,1,, [TAMPER-i1200],,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+2,GitLab Instance,gitlab-instance-31bc878b,,Group, [TAMPER-i1200],,f,f,10,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+3,GitLab Alert Bot,alert-bot,2,, [TAMPER-i1200],,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+4,GitLab Support Bot,support-bot,3,, [TAMPER-i1200],,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+5,rcechk01,rcechk01,4,, [TAMPER-i1200],,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+6,rcechk02,rcechk02,5,, [TAMPER-i1200],,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+7,Ver Check257,verchk257,6,, [TAMPER-i1200],,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+8,Pen Test,pentest_rcnx_1793985732,7,, [TAMPER-i1200],,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+9,Pentest Tester,pentest_kkxwpgvu,8,, [TAMPER-i1200],,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+10,Art Sec,artexsec,9,, [TAMPER-i1200],,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
+11,Audit Lab,auditlab21842,10,, [TAMPER-i1200],,f,f,20,t,ready,,,,,,f,48,,,,,,,1,,,,,,,t,f,{},f
